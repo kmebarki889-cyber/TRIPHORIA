@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TRIPHORIA - eVisa Rapide pour Passeport Algérien. Visa électronique facile pour 11+ destinations.">
+    <title>eVisa Rapide - TRIPHORIA</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Page Specific CSS -->
+    <style>
+        .page-hero {
+            height: 50vh;
+            min-height: 400px;
+            background: linear-gradient(rgba(26, 42, 74, 0.8), rgba(26, 42, 74, 0.9)), 
+                        url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 80px;
+        }
+        
+        .page-hero-content h1 {
+            font-size: var(--fs-5xl);
+            margin-bottom: var(--spacing-md);
+            color: var(--white);
+        }
+        
+        .page-hero-content p {
+            font-size: var(--fs-xl);
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .evisa-intro {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: var(--spacing-2xl);
+            text-align: center;
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-2xl);
+        }
+        
+        .evisa-intro h2 {
+            color: var(--white);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .evisa-intro-features {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-2xl);
+            flex-wrap: wrap;
+            margin-top: var(--spacing-xl);
+        }
+        
+        .evisa-intro-feature {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .evisa-intro-feature i {
+            color: var(--secondary-color);
+            font-size: var(--fs-xl);
+        }
+        
+        .evisa-countries-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--off-white);
+        }
+        
+        .evisa-countries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--spacing-xl);
+        }
+        
+        .evisa-country-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-base);
+            cursor: pointer;
+        }
+        
+        .evisa-country-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .evisa-country-header {
+            position: relative;
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .evisa-country-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.6));
+        }
+        
+        .evisa-country-flag {
+            position: relative;
+            font-size: 5rem;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .evisa-badge {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            background: var(--success-color);
+            color: var(--white);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-full);
+            font-size: var(--fs-xs);
+            font-weight: var(--fw-semibold);
+        }
+        
+        .evisa-country-body {
+            padding: var(--spacing-xl);
+        }
+        
+        .evisa-country-name {
+            font-size: var(--fs-xl);
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .evisa-country-name small {
+            font-size: var(--fs-sm);
+            color: var(--medium-gray);
+            font-weight: var(--fw-regular);
+        }
+        
+        .evisa-country-info {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .evisa-country-info li {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-xs) 0;
+            font-size: var(--fs-sm);
+            color: var(--dark-gray);
+        }
+        
+        .evisa-country-info li i {
+            color: var(--secondary-color);
+            width: 20px;
+        }
+        
+        .evisa-requirements {
+            background: var(--off-white);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .evisa-requirements-title {
+            font-size: var(--fs-sm);
+            font-weight: var(--fw-semibold);
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .evisa-requirements ul {
+            font-size: var(--fs-sm);
+            color: var(--medium-gray);
+        }
+        
+        .evisa-requirements li {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-xs) 0;
+        }
+        
+        .evisa-requirements li i {
+            color: var(--success-color);
+            font-size: var(--fs-xs);
+        }
+        
+        .evisa-how-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--white);
+        }
+        
+        .evisa-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-3xl);
+        }
+        
+        .evisa-step {
+            text-align: center;
+            position: relative;
+        }
+        
+        .evisa-step::after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: var(--light-gray);
+        }
+        
+        .evisa-step:last-child::after {
+            display: none;
+        }
+        
+        .evisa-step-number {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--spacing-lg);
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: var(--fs-2xl);
+            font-weight: var(--fw-bold);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .evisa-step-title {
+            font-size: var(--fs-lg);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .evisa-step-desc {
+            font-size: var(--fs-sm);
+            color: var(--medium-gray);
+        }
+        
+        .evisa-faq-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--off-white);
+        }
+        
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .faq-question {
+            padding: var(--spacing-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: var(--fw-semibold);
+            color: var(--primary-color);
+            transition: var(--transition-base);
+        }
+        
+        .faq-question:hover {
+            background: var(--off-white);
+        }
+        
+        .faq-question i {
+            transition: var(--transition-base);
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            padding: 0 var(--spacing-lg);
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 var(--spacing-lg) var(--spacing-lg);
+            max-height: 500px;
+        }
+        
+        .faq-answer p {
+            color: var(--medium-gray);
+            font-size: var(--fs-sm);
+            line-height: 1.7;
+        }
+        
+        @media (max-width: 992px) {
+            .evisa-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .evisa-step::after {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .evisa-intro {
+                margin: -30px var(--spacing-md) 0;
+                padding: var(--spacing-xl);
+            }
+            
+            .evisa-intro-features {
+                flex-direction: column;
+                gap: var(--spacing-md);
+            }
+            
+            .evisa-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .evisa-countries-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-hero-content h1 {
+                font-size: var(--fs-3xl);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher" id="langSwitcher">
+        <button class="lang-btn active" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="ar">عربي</button>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/213549182590" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header class="header scrolled" id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-text" style="color: var(--primary-color);">TRIPHORIA</span>
+                    <span class="logo-tagline" style="color: var(--medium-gray);" data-fr="Voyages & Découvertes" data-ar="رحلات واكتشافات">Voyages & Découvertes</span>
+                </a>
+
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Réservations" data-ar="الحجوزات">Réservations <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="hotels.html"><i class="fas fa-hotel"></i> Hôtels</a></li>
+                                <li><a href="flights.html"><i class="fas fa-plane"></i> Vols</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle active" data-fr="Visa" data-ar="التأشيرات">Visa <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="visa.html"><i class="fas fa-passport"></i> Demande de Visa</a></li>
+                                <li><a href="evisa.html"><i class="fas fa-bolt"></i> eVisa Rapide</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="omra.html" class="nav-link">Omra</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle">Voyages <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="trips-algeria.html"><i class="fas fa-flag"></i> Algérie</a></li>
+                                <li><a href="trips-international.html"><i class="fas fa-globe"></i> International</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="about.html" class="nav-link">À Propos</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-right">
+                    <a href="tel:213549182590" class="header-phone" style="color: var(--primary-color);">
+                        <i class="fas fa-phone" style="color: var(--secondary-color);"></i>
+                        <span>213549182590</span>
+                    </a>
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <span style="background: var(--primary-color);"></span>
+                        <span style="background: var(--primary-color);"></span>
+                        <span style="background: var(--primary-color);"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <h1 data-fr="eVisa Rapide" data-ar="تأشيرة إلكترونية سريعة">eVisa Rapide</h1>
+            <p data-fr="Obtenez votre visa électronique facilement pour les destinations accessibles au passeport algérien" data-ar="احصل على تأشيرتك الإلكترونية بسهولة للوجهات المتاحة للجواز الجزائري">Obtenez votre visa électronique facilement pour les destinations accessibles au passeport algérien</p>
+        </div>
+    </section>
+
+    <!-- eVisa Intro -->
+    <div class="container">
+        <div class="evisa-intro">
+            <h2 data-fr="Visa Électronique pour Passeport Algérien" data-ar="تأشيرة إلكترونية للجواز الجزائري">Visa Électronique pour Passeport Algérien</h2>
+            <p data-fr="Demandez votre eVisa en ligne sans vous déplacer. Recevez votre autorisation par email." data-ar="قدم طلب تأشيرتك الإلكترونية عبر الإنترنت دون التنقل. احصل على تصريحك عبر البريد الإلكتروني.">Demandez votre eVisa en ligne sans vous déplacer. Recevez votre autorisation par email.</p>
+            <div class="evisa-intro-features">
+                <div class="evisa-intro-feature">
+                    <i class="fas fa-bolt"></i>
+                    <span data-fr="Traitement Rapide" data-ar="معالجة سريعة">Traitement Rapide</span>
+                </div>
+                <div class="evisa-intro-feature">
+                    <i class="fas fa-file-alt"></i>
+                    <span data-fr="Documents Simples" data-ar="وثائق بسيطة">Documents Simples</span>
+                </div>
+                <div class="evisa-intro-feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <span data-fr="100% Sécurisé" data-ar="آمن 100%">100% Sécurisé</span>
+                </div>
+                <div class="evisa-intro-feature">
+                    <i class="fas fa-headset"></i>
+                    <span data-fr="Assistance 24/7" data-ar="دعم على مدار الساعة">Assistance 24/7</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- eVisa Countries Section -->
+    <section class="evisa-countries-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Destinations eVisa" data-ar="وجهات التأشيرة الإلكترونية">Destinations eVisa</h2>
+                <p class="section-subtitle" data-fr="Cliquez sur un pays pour demander votre visa électronique" data-ar="انقر على بلد لطلب تأشيرتك الإلكترونية">Cliquez sur un pays pour demander votre visa électronique</p>
+            </div>
+            
+            <div class="evisa-countries-grid">
+                
+                <!-- Azerbaijan -->
+                <div class="evisa-country-card" onclick="openEvisaModal('Azerbaïdjan', '🇦🇿', 'https://images.unsplash.com/photo-1568442175403-f0d0e08f3d5f?w=400')">
+                    <div class="evisa-country-header" style="background-image: url('https://images.unsplash.com/photo-1568442175403-f0d0e08f3d5f?w=400');">
+                        <span class="evisa-badge" data-fr="eVisa Rapide" data-ar="تأشيرة سريعة">eVisa Rapide</span>
+                        <div class="evisa-country-flag">🇦🇿</div>
+                    </div>
+                    <div class="evisa-country-body">
+                        <h3 class="evisa-country-name">Azerbaïdjan <small>Azerbaijan</small></h3>
+                        <ul class="evisa-country-info">
+                            <li><i class="fas fa-clock"></i> <span data-fr="Délai: 3-5 jours" data-ar="المدة: 3-5 أيام">Délai: 3-5 jours</span></li>
+                            <li><i class="fas fa-calendar-alt"></i> <span data-fr="Validité: 30 jours" data-ar="الصلاحية: 30 يوم">Validité: 30 jours</span></li>
+                            <li><i class="fas fa-redo"></i> <span data-fr="Entrée: Simple" data-ar="الدخول: مرة واحدة">Entrée: Simple</span></li>
+                        </ul>
+                        <div class="evisa-requirements">
+                            <div class="evisa-requirements-title">
+                                <i class="fas fa-file-alt"></i>
+                                <span data-fr="Documents Requis" data-ar="الوثائق المطلوبة">Documents Requis</span>
+                            </div>
+                            <ul>
+                                <li><i class="fas fa-check"></i> <span data-fr="Passeport valide (+6 mois)" data-ar="جواز سفر صالح (+6 أشهر)">Passeport valide (+6 mois)</span></li>
+                                <li><i class="fas fa-check"></i> <span data-fr="Photo d'identité" data-ar="صورة شخصية">Photo d'identité</span></li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary btn-block">
+                            <i class="fas fa-arrow-right"></i>
+                            <span data-fr="Demander eVisa" data-ar="طلب التأشيرة">Demander eVisa</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Malaysia -->
+                <div class="evisa-country-card" onclick="openEvisaModal('Malaisie', '🇲🇾', 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=400')">
+                    <div class="evisa-country-header" style="background-image: url('https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=400');">
+                        <span class="evisa-badge">eVisa Rapide</span>
+                        <div class="evisa-country-flag">🇲🇾</div>
+                    </div>
+                    <div class="evisa-country-body">
+                        <h3 class="evisa-country-name">Malaisie <small>Malaysia</small></h3>
+                        <ul class="evisa-country-info">
+                            <li><i class="fas fa-clock"></i> Délai: 5-7 jours</li>
+                            <li><i class="fas fa-calendar-alt"></i> Validité: 90 jours</li>
+                            <li><i class="fas fa-redo"></i> Entrée: Simple</li>
+                        </ul>
+                        <div class="evisa-requirements">
+                            <div class="evisa-requirements-title">
+                                <i class="fas fa-file-alt"></i> Documents Requis
+                            </div>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Passeport valide (+6 mois)</li>
+                                <li><i class="fas fa-check"></i> Photo d'identité</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary btn-block">
+                            <i class="fas fa-arrow-right"></i> Demander eVisa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Egypt -->
+                <div class="evisa-country-card" onclick="openEvisaModal('Égypte', '🇪🇬', 'https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=400')">
+                    <div class="evisa-country-header" style="background-image: url('https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=400');">
+                        <span class="evisa-badge">eVisa Rapide</span>
+                        <div class="evisa-country-flag">🇪🇬</div>
+                    </div>
+                    <div class="evisa-country-body">
+                        <h3 class="evisa-country-name">Égypte <small>Egypt</small></h3>
+                        <ul class="evisa-country-info">
+                            <li><i class="fas fa-clock"></i> Délai: 3-5 jours</li>
+                            <li><i class="fas fa-calendar-alt"></i> Validité: 30 jours</li>
+                            <li><i class="fas fa-redo"></i> Entrée: Simple/Multiple</li>
+                        </ul>
+                        <div class="evisa-requirements">
+                            <div class="evisa-requirements-title">
+                                <i class="fas fa-file-alt"></i> Documents Requis
+                            </div>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Passeport valide (+6 mois)</li>
+                                <li><i class="fas fa-check"></i> Photo d'identité</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary btn-block">
+                            <i class="fas fa-arrow-right"></i> Demander eVisa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Jordan -->
+                <div class="evisa-country-card" onclick="openEvisaModal('Jordanie', '🇯🇴', 'https://images.unsplash.com/photo-1580834341580-8c17a3a630ca?w=400')">
+                    <div class="evisa-country-header" style="background-image: url('https://images.unsplash.com/photo-1580834341580-8c17a3a630ca?w=400');">
+                        <span class="evisa-badge">eVisa Rapide</span>
+                        <div class="evisa-country-flag">🇯🇴</div>
+                    </div>
+                    <div class="evisa-country-body">
+                        <h3 class="evisa-country-name">Jordanie <small>Jordan</small></h3>
+                        <ul class="evisa-country-info">
+                            <li><i class="fas fa-clock"></i> Délai: 3-5 jours</li>
+                            <li><i class="fas fa-calendar-alt"></i> Validité: 30 jours</li>
+                            <li><i class="fas fa-redo"></i> Entrée: Simple</li>
+                        </ul>
+                        <div class="evisa-requirements">
+                            <div class="evisa-requirements-title">
+                                <i class="fas fa-file-alt"></i> Documents Requis
+                            </div>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Passeport valide (+6 mois)</li>
+                                <li><i class="fas fa-check"></i> Photo d'identité</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary btn-block">
+                            <i class="fas fa-arrow-right"></i> Demander eVisa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thailand -->
+                <div class="evisa-country-card" onclick="openEvisaModal('Thaïlande', '🇹🇭', 'https://images.unsplash.com/photo-1528181304800-259b08848526?w=400')">
+                    <div class="evisa-country-header" style="background-image: url('https://images.unsplash.com/photo-1528181304800-259b08848526?w=400');">
+                        <span class="evisa-badge">eVisa Rapide</span>
+                        <div class="evisa-country-flag">🇹🇭</div>
+                    </div>
+                    <div class="evisa-country-body">
+                        <h3 class="evisa-country-name">Thaïlande <small>Thailand</small></h3>
+                        <ul class="evisa-country-info">
+                            <li><i class="fas fa-clock"></i> Délai: 5-7 jours</li>
+                            <li><i class="fas fa-calendar-alt"></i> Validité: 60 jours</li>
+                            <li><i class="fas fa-redo"></i> Entrée: Simple</li>
+                        </ul>
+                        <div class="evisa-requirements">
+                            <div class="evisa-requirements-title">
+                                <i class="fas fa-file-alt"></i> Documents Requis
+                            </div>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Passeport valide (+6 mois)</li>
+                                <li><i class="fas fa-check"></i> Photo d'identité</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary btn-block">
+                            <i class="fas fa-arrow-right"></i> Demander eVisa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Indonesia -->
+                <div class="evisa-country-card" onclick="openEvisaModal('Indonésie', '🇮🇩', 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400')">
+                    <div class="evisa-country-header" style="background-image: url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400');">
+                        <span class="evisa-badge">eVisa Rapide</span>
+                        <div class="evisa-country-flag">🇮🇩</div>
+                    </div>
+                    <div class="evisa-country-body">
+                        <h3 class="evisa-country-name">Indonésie <small>Indonesia</small></h3>
+                        <ul class="evisa-country-info">
+                            <li><i class="fas fa-clock"></i> Délai: 3-5 jours</li>
+                            <li><i class="fas fa-calendar-alt"></i> Validité: 30 jours</li>
+                            <li><i class="fas fa-redo"></i> Entrée: Simple</li>
+                        </ul>
+                        <div class="evisa-requirements">
+                            <div class="evisa-requirements-title">
+                                <i class="fas fa-file-alt"></i> Documents Requis
+                            </div>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Passeport valide (+6 mois)</li>
+                                <li><i class="fas fa-check"></i> Photo d'identité</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary btn-block">
+                            <i class="fas fa-arrow-right"></i> Demander eVisa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kenya -->
+                <div class="evisa-country-card" onclick="openEvisaModal('Kenya', '🇰🇪', 'https://images.unsplash.com/photo-1489392191049-fc10c97e64b6?w=400')">
+                    <div class="evisa-country-header" style="background-image: url('https://images.unsplash.com/photo-1489392191049-fc10c97e64b6?w=400');">
+                        <span class="evisa-badge">eVisa Rapide</span>
+                        <div class="evisa-country-flag">🇰🇪</div>
+                    </div>
+                    <div class="evisa-country-body">
+                        <h3 class="evisa-country-name">Kenya <small>Kenya</small></h3>
+                        <ul class="evisa-country-info">
+                            <li><i class="fas fa-clock"></i> Délai: 3-7 jours</li>
+                            <li><i class="fas fa-calendar-alt"></i> Validité: 90 jours</li>
+                            <li><i class="fas fa-redo"></i> Entrée: Simple</li>
+                        </ul>
+                        <div class="evisa-requirements">
+                            <div class="evisa-requirements-title">
+                                <i class="fas fa-file-alt"></i> Documents Requis
+                            </div>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Passeport valide (+6 mois)</li>
+                                <li><i class="fas fa-check"></i> Photo d'identité</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary btn-block">
+                            <i class="fas fa-arrow-right"></i> Demander eVisa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ethiopia -->
+                <div class="evisa-country-card" onclick="openEvisaModal('Éthiopie', '🇪🇹', 'https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=400')">
+                    <div class="evisa-country-header" style="background-image: url('https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=400');">
+                        <span class="evisa-badge">eVisa Rapide</span>
+                        <div class="evisa-country-flag">🇪🇹</div>
+                    </div>
+                    <div class="evisa-country-body">
+                        <h3 class="evisa-country-name">Éthiopie <small>Ethiopia</small></h3>
+                        <ul class="evisa-country-info">
+                            <li><i class="fas fa-clock"></i> Délai: 1-3 jours</li>
+                            <li><i class="fas fa-calendar-alt"></i> Validité: 30 jours</li>
+                            <li><i class="fas fa-redo"></i> Entrée: Simple</li>
+                        </ul>
+                        <div class="evisa-requirements">
+                            <div class="evisa-requirements-title">
+                                <i class="fas fa-file-alt"></i> Documents Requis
+                            </div>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Passeport valide (+6 mois)</li>
+                                <li><i class="fas fa-check"></i> Photo d'identité</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary btn-block">
+                            <i class="fas fa-arrow-right"></i> Demander eVisa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Qatar -->
+                <div class="evisa-country-card" onclick="openEvisaModal('Qatar', '🇶🇦', 'https://images.unsplash.com/photo-1559564484-e48b3e040ff4?w=400')">
+                    <div class="evisa-country-header" style="background-image: url('https://images.unsplash.com/photo-1559564484-e48b3e040ff4?w=400');">
+                        <span class="evisa-badge">eVisa Rapide</span>
+                        <div class="evisa-country-flag">🇶🇦</div>
+                    </div>
+                    <div class="evisa-country-body">
+                        <h3 class="evisa-country-name">Qatar <small>Qatar</small></h3>
+                        <ul class="evisa-country-info">
+                            <li><i class="fas fa-clock"></i> Délai: 3-5 jours</li>
+                            <li><i class="fas fa-calendar-alt"></i> Validité: 30 jours</li>
+                            <li><i class="fas fa-redo"></i> Entrée: Simple</li>
+                        </ul>
+                        <div class="evisa-requirements">
+                            <div class="evisa-requirements-title">
+                                <i class="fas fa-file-alt"></i> Documents Requis
+                            </div>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Passeport valide (+6 mois)</li>
+                                <li><i class="fas fa-check"></i> Photo d'identité</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary btn-block">
+                            <i class="fas fa-arrow-right"></i> Demander eVisa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Oman -->
+                <div class="evisa-country-card" onclick="openEvisaModal('Oman', '🇴🇲', 'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400')">
+                    <div class="evisa-country-header" style="background-image: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400');">
+                        <span class="evisa-badge">eVisa Rapide</span>
+                        <div class="evisa-country-flag">🇴🇲</div>
+                    </div>
+                    <div class="evisa-country-body">
+                        <h3 class="evisa-country-name">Oman <small>Oman</small></h3>
+                        <ul class="evisa-country-info">
+                            <li><i class="fas fa-clock"></i> Délai: 3-5 jours</li>
+                            <li><i class="fas fa-calendar-alt"></i> Validité: 30 jours</li>
+                            <li><i class="fas fa-redo"></i> Entrée: Simple</li>
+                        </ul>
+                        <div class="evisa-requirements">
+                            <div class="evisa-requirements-title">
+                                <i class="fas fa-file-alt"></i> Documents Requis
+                            </div>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Passeport valide (+6 mois)</li>
+                                <li><i class="fas fa-check"></i> Photo d'identité</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary btn-block">
+                            <i class="fas fa-arrow-right"></i> Demander eVisa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bahrain -->
+                <div class="evisa-country-card" onclick="openEvisaModal('Bahreïn', '🇧🇭', 'https://images.unsplash.com/photo-1568178324809-8e7b51d6e3ec?w=400')">
+                    <div class="evisa-country-header" style="background-image: url('https://images.unsplash.com/photo-1568178324809-8e7b51d6e3ec?w=400');">
+                        <span class="evisa-badge">eVisa Rapide</span>
+                        <div class="evisa-country-flag">🇧🇭</div>
+                    </div>
+                    <div class="evisa-country-body">
+                        <h3 class="evisa-country-name">Bahreïn <small>Bahrain</small></h3>
+                        <ul class="evisa-country-info">
+                            <li><i class="fas fa-clock"></i> Délai: 1-3 jours</li>
+                            <li><i class="fas fa-calendar-alt"></i> Validité: 14-30 jours</li>
+                            <li><i class="fas fa-redo"></i> Entrée: Simple/Multiple</li>
+                        </ul>
+                        <div class="evisa-requirements">
+                            <div class="evisa-requirements-title">
+                                <i class="fas fa-file-alt"></i> Documents Requis
+                            </div>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Passeport valide (+6 mois)</li>
+                                <li><i class="fas fa-check"></i> Photo d'identité</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary btn-block">
+                            <i class="fas fa-arrow-right"></i> Demander eVisa
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section class="evisa-how-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Comment Ça Marche?" data-ar="كيف يعمل؟">Comment Ça Marche?</h2>
+                <p class="section-subtitle" data-fr="Obtenez votre eVisa en 4 étapes simples" data-ar="احصل على تأشيرتك الإلكترونية في 4 خطوات بسيطة">Obtenez votre eVisa en 4 étapes simples</p>
+            </div>
+            
+            <div class="evisa-steps">
+                <div class="evisa-step">
+                    <div class="evisa-step-number">1</div>
+                    <h3 class="evisa-step-title" data-fr="Choisissez le Pays" data-ar="اختر البلد">Choisissez le Pays</h3>
+                    <p class="evisa-step-desc" data-fr="Sélectionnez votre destination parmi nos pays eVisa disponibles" data-ar="اختر وجهتك من بين دول التأشيرة الإلكترونية المتاحة">Sélectionnez votre destination parmi nos pays eVisa disponibles</p>
+                </div>
+                <div class="evisa-step">
+                    <div class="evisa-step-number">2</div>
+                    <h3 class="evisa-step-title" data-fr="Remplissez le Formulaire" data-ar="املأ النموذج">Remplissez le Formulaire</h3>
+                    <p class="evisa-step-desc" data-fr="Complétez vos informations et téléchargez vos documents" data-ar="أكمل معلوماتك وحمّل وثائقك">Complétez vos informations et téléchargez vos documents</p>
+                </div>
+                <div class="evisa-step">
+                    <div class="evisa-step-number">3</div>
+                    <h3 class="evisa-step-title" data-fr="Nous Traitons" data-ar="نحن نعالج">Nous Traitons</h3>
+                    <p class="evisa-step-desc" data-fr="Notre équipe soumet votre demande et suit le processus" data-ar="فريقنا يقدم طلبك ويتابع العملية">Notre équipe soumet votre demande et suit le processus</p>
+                </div>
+                <div class="evisa-step">
+                    <div class="evisa-step-number">4</div>
+                    <h3 class="evisa-step-title" data-fr="Recevez votre eVisa" data-ar="استلم تأشيرتك">Recevez votre eVisa</h3>
+                    <p class="evisa-step-desc" data-fr="Recevez votre visa électronique par email - Prêt à voyager!" data-ar="استلم تأشيرتك الإلكترونية عبر البريد - جاهز للسفر!">Recevez votre visa électronique par email - Prêt à voyager!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="evisa-faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Questions Fréquentes" data-ar="الأسئلة الشائعة">Questions Fréquentes</h2>
+            </div>
+            
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span data-fr="Qu'est-ce qu'un eVisa?" data-ar="ما هي التأشيرة الإلكترونية؟">Qu'est-ce qu'un eVisa?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-fr="Un eVisa (visa électronique) est une autorisation de voyage officielle délivrée en ligne. Vous n'avez pas besoin de vous rendre à l'ambassade. Le visa est envoyé par email et vous l'imprimez pour votre voyage." data-ar="التأشيرة الإلكترونية هي تصريح سفر رسمي يصدر عبر الإنترنت. لا تحتاج للذهاب إلى السفارة. يتم إرسال التأشيرة عبر البريد الإلكتروني وتطبعها لرحلتك.">Un eVisa (visa électronique) est une autorisation de voyage officielle délivrée en ligne. Vous n'avez pas besoin de vous rendre à l'ambassade. Le visa est envoyé par email et vous l'imprimez pour votre voyage.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span data-fr="Combien de temps faut-il pour obtenir un eVisa?" data-ar="كم من الوقت يستغرق الحصول على التأشيرة الإلكترونية؟">Combien de temps faut-il pour obtenir un eVisa?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-fr="Le délai varie selon le pays de destination, généralement entre 1 et 7 jours ouvrables. Certains pays comme Bahreïn et l'Éthiopie offrent un traitement très rapide (1-3 jours)." data-ar="تختلف المدة حسب بلد الوجهة، عادة بين 1 و7 أيام عمل. بعض الدول مثل البحرين وإثيوبيا تقدم معالجة سريعة جداً (1-3 أيام).">Le délai varie selon le pays de destination, généralement entre 1 et 7 jours ouvrables. Certains pays comme Bahreïn et l'Éthiopie offrent un traitement très rapide (1-3 jours).</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span data-fr="Quels documents sont nécessaires?" data-ar="ما هي الوثائق المطلوبة؟">Quels documents sont nécessaires?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-fr="Pour la plupart des eVisas, vous aurez besoin d'une copie de votre passeport (valide au moins 6 mois) et d'une photo d'identité récente format passeport. Certains pays peuvent demander des documents supplémentaires." data-ar="لمعظم التأشيرات الإلكترونية، ستحتاج إلى نسخة من جواز سفرك (صالح لمدة 6 أشهر على الأقل) وصورة شخصية حديثة بحجم جواز السفر. قد تطلب بعض الدول وثائق إضافية.">Pour la plupart des eVisas, vous aurez besoin d'une copie de votre passeport (valide au moins 6 mois) et d'une photo d'identité récente format passeport. Certains pays peuvent demander des documents supplémentaires.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span data-fr="Mon eVisa peut-il être refusé?" data-ar="هل يمكن رفض تأشيرتي الإلكترونية؟">Mon eVisa peut-il être refusé?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-fr="Oui, une demande peut être refusée pour diverses raisons (documents incomplets, informations incorrectes, restrictions de voyage). Notre équipe vérifie soigneusement votre dossier avant soumission pour maximiser vos chances d'approbation." data-ar="نعم، يمكن رفض الطلب لأسباب مختلفة (وثائق ناقصة، معلومات غير صحيحة، قيود السفر). فريقنا يتحقق بعناية من ملفك قبل التقديم لزيادة فرص الموافقة.">Oui, une demande peut être refusée pour diverses raisons (documents incomplets, informations incorrectes, restrictions de voyage). Notre équipe vérifie soigneusement votre dossier avant soumission pour maximiser vos chances d'approbation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-logo">TRIPHORIA</h3>
+                    <p class="footer-about">Votre partenaire de confiance pour des voyages inoubliables.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Liens Rapides</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="visa.html">Visa</a></li>
+                        <li><a href="evisa.html">eVisa</a></li>
+                        <li><a href="omra.html">Omra</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="hotels.html">Hôtels</a></li>
+                        <li><a href="flights.html">Vols</a></li>
+                        <li><a href="trips-algeria.html">Voyages Algérie</a></li>
+                        <li><a href="trips-international.html">Voyages International</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 420 Rue Oued Kouba, Annaba, 23000</li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:213549182590">213549182590</a></li>
+                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/213549182590">213549182590</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:KMEBARKI889@GMAIL.COM">KMEBARKI889@GMAIL.COM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 TRIPHORIA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- eVisa Application Modal -->
+    <div class="modal" id="evisaModal">
+        <div class="modal-overlay" onclick="closeEvisaModal()"></div>
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeEvisaModal()">&times;</button>
+            <div class="modal-header">
+                <span class="modal-flag" id="evisaModalFlag"></span>
+                <h2 class="modal-title" id="evisaModalTitle"></h2>
+            </div>
+            <div class="modal-body">
+                <form id="evisaForm">
+                    <input type="hidden" name="country" id="evisaCountry">
+                    
+                    <div class="form-section">
+                        <h3 class="form-section-title" data-fr="Informations Personnelles" data-ar="المعلومات الشخصية">Informations Personnelles</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-fr="Prénom" data-ar="الاسم">Prénom <span class="required">*</span></label>
+                                <input type="text" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label data-fr="Nom" data-ar="اللقب">Nom <span class="required">*</span></label>
+                                <input type="text" name="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-fr="Email" data-ar="البريد الإلكتروني">Email <span class="required">*</span></label>
+                                <input type="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label data-fr="Téléphone" data-ar="الهاتف">Téléphone <span class="required">*</span></label>
+                                <input type="tel" name="phone" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-fr="Date de Voyage Prévue" data-ar="تاريخ السفر المتوقع">Date de Voyage <span class="required">*</span></label>
+                                <input type="date" name="travelDate" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="form-section-title" data-fr="Documents" data-ar="الوثائق">Documents</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-fr="Passeport (PDF/Image)" data-ar="جواز السفر">Passeport <span class="required">*</span></label>
+                                <input type="file" name="passport" accept=".pdf,.jpg,.jpeg,.png" required>
+                            </div>
+                            <div class="form-group">
+                                <label data-fr="Photo d'Identité" data-ar="صورة شخصية">Photo d'Identité <span class="required">*</span></label>
+                                <input type="file" name="photo" accept=".jpg,.jpeg,.png" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fab fa-whatsapp"></i>
+                        <span data-fr="Envoyer la Demande" data-ar="إرسال الطلب">Envoyer la Demande</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+    
+    <!-- Page Specific JavaScript -->
+    <script>
+        // Open eVisa Modal
+        function openEvisaModal(country, flag, image) {
+            document.getElementById('evisaModalFlag').textContent = flag;
+            document.getElementById('evisaModalTitle').textContent = 'eVisa - ' + country;
+            document.getElementById('evisaCountry').value = country;
+            document.getElementById('evisaModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Set min date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelector('#evisaForm input[name="travelDate"]').min = today;
+        }
+        
+        // Close eVisa Modal
+        function closeEvisaModal() {
+            document.getElementById('evisaModal').classList.remove('active');
+            document.body.style.overflow = '';
+            document.getElementById('evisaForm').reset();
+        }
+        
+        // Handle eVisa Form Submission
+        document.getElementById('evisaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            
+            let message = `⚡ *DEMANDE eVISA RAPIDE*\n\n`;
+            message += `🌍 *Pays:* ${formData.get('country')}\n\n`;
+            message += `👤 *Informations:*\n`;
+            message += `• Prénom: ${formData.get('firstName')}\n`;
+            message += `• Nom: ${formData.get('lastName')}\n`;
+            message += `• Email: ${formData.get('email')}\n`;
+            message += `• Téléphone: ${formData.get('phone')}\n`;
+            message += `• Date de voyage: ${formData.get('travelDate')}\n\n`;
+            message += `📎 *Documents:* À envoyer après ce message\n\n`;
+            message += `---\n_Demande eVisa via TRIPHORIA_`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/213549182590?text=${encodedMessage}`, '_blank');
+            
+            closeEvisaModal();
+        });
+        
+        // Toggle FAQ
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            faqItem.classList.toggle('active');
+        }
+        
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeEvisaModal();
+            }
+        });
+    </script>
+</body>
+</html>

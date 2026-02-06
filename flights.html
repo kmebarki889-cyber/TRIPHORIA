@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TRIPHORIA - Réservation de Vols. Billets d'avion pas chers pour l'Algérie et le monde entier.">
+    <title>Réservation de Vols - TRIPHORIA</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Page Specific CSS -->
+    <style>
+        .flights-hero {
+            height: 60vh;
+            min-height: 450px;
+            background: linear-gradient(rgba(26, 42, 74, 0.6), rgba(26, 42, 74, 0.7)), 
+                        url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .flights-search-box {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-2xl);
+            box-shadow: var(--shadow-2xl);
+            margin-top: -80px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .trip-type-selector {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+            justify-content: center;
+        }
+        
+        .trip-type-btn {
+            padding: var(--spacing-md) var(--spacing-xl);
+            background: var(--off-white);
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: var(--transition-base);
+            font-weight: var(--fw-medium);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .trip-type-btn:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .trip-type-btn.active {
+            background: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+        
+        .popular-routes {
+            padding: var(--spacing-4xl) 0;
+            background: var(--off-white);
+        }
+        
+        .routes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-xl);
+        }
+        
+        .route-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-base);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .route-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: var(--transition-base);
+        }
+        
+        .route-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .route-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .route-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .route-cities {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+        
+        .route-city {
+            font-size: var(--fs-xl);
+            font-weight: var(--fw-bold);
+            color: var(--primary-color);
+        }
+        
+        .route-icon {
+            color: var(--secondary-color);
+            font-size: var(--fs-lg);
+        }
+        
+        .route-badge {
+            background: var(--danger-color);
+            color: var(--white);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-full);
+            font-size: var(--fs-xs);
+            font-weight: var(--fw-semibold);
+        }
+        
+        .route-info {
+            display: flex;
+            gap: var(--spacing-lg);
+            color: var(--medium-gray);
+            font-size: var(--fs-sm);
+        }
+        
+        .route-info-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+        
+        .route-info-item i {
+            color: var(--secondary-color);
+        }
+        
+        .airlines-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--white);
+        }
+        
+        .airlines-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: var(--spacing-xl);
+        }
+        
+        .airline-card {
+            background: var(--white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--light-gray);
+            text-align: center;
+            transition: var(--transition-base);
+            cursor: pointer;
+        }
+        
+        .airline-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .airline-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--spacing-sm);
+            background: var(--off-white);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--fs-2xl);
+        }
+        
+        .airline-name {
+            font-size: var(--fs-sm);
+            font-weight: var(--fw-semibold);
+            color: var(--dark-gray);
+        }
+        
+        .tips-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--gradient-primary);
+            color: var(--white);
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-xl);
+        }
+        
+        .tip-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .tip-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--secondary-color);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--spacing-md);
+            font-size: var(--fs-xl);
+        }
+        
+        .tip-title {
+            font-size: var(--fs-lg);
+            font-weight: var(--fw-semibold);
+            margin-bottom: var(--spacing-sm);
+            color: var(--white);
+        }
+        
+        .tip-desc {
+            font-size: var(--fs-sm);
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 992px) {
+            .routes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .airlines-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .airlines-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .trip-type-selector {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher" id="langSwitcher">
+        <button class="lang-btn active" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="ar">عربي</button>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/213549182590" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-text">TRIPHORIA</span>
+                    <span class="logo-tagline" data-fr="Voyages & Découvertes" data-ar="رحلات واكتشافات">Voyages & Découvertes</span>
+                </a>
+
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle active" data-fr="Réservations" data-ar="الحجوزات">Réservations <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="hotels.html"><i class="fas fa-hotel"></i> Hôtels</a></li>
+                                <li><a href="flights.html"><i class="fas fa-plane"></i> Vols</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Visa" data-ar="التأشيرات">Visa <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="visa.html"><i class="fas fa-passport"></i> Demande de Visa</a></li>
+                                <li><a href="evisa.html"><i class="fas fa-bolt"></i> eVisa Rapide</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="omra.html" class="nav-link" data-fr="Omra" data-ar="العمرة">Omra</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Voyages" data-ar="الرحلات">Voyages <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="trips-algeria.html"><i class="fas fa-flag"></i> Algérie</a></li>
+                                <li><a href="trips-international.html"><i class="fas fa-globe"></i> International</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="about.html" class="nav-link">À Propos</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-right">
+                    <a href="tel:213549182590" class="header-phone">
+                        <i class="fas fa-phone"></i>
+                        <span>213549182590</span>
+                    </a>
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Flights Hero -->
+    <section class="flights-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-fr="Réservez Votre Vol" data-ar="احجز رحلتك">Réservez Votre Vol</h1>
+                <p data-fr="Trouvez les meilleurs tarifs pour vos vols nationaux et internationaux" data-ar="احصل على أفضل الأسعار لرحلاتك الداخلية والدولية">Trouvez les meilleurs tarifs pour vos vols nationaux et internationaux</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flight Search Box -->
+    <div class="container">
+        <div class="flights-search-box">
+            <div class="search-header">
+                <h2 data-fr="Rechercher un Vol" data-ar="البحث عن رحلة">Rechercher un Vol</h2>
+                <p data-fr="Comparez et réservez les meilleurs vols" data-ar="قارن واحجز أفضل الرحلات">Comparez et réservez les meilleurs vols</p>
+            </div>
+            
+            <!-- Trip Type Selector -->
+            <div class="trip-type-selector">
+                <button class="trip-type-btn active" data-type="roundtrip">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span data-fr="Aller-Retour" data-ar="ذهاب وإياب">Aller-Retour</span>
+                </button>
+                <button class="trip-type-btn" data-type="oneway">
+                    <i class="fas fa-long-arrow-alt-right"></i>
+                    <span data-fr="Aller Simple" data-ar="ذهاب فقط">Aller Simple</span>
+                </button>
+            </div>
+            
+            <form id="flightSearchFormMain">
+                <input type="hidden" name="tripType" id="tripTypeInput" value="roundtrip">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-fr="Départ de" data-ar="المغادرة من">Départ de</label>
+                        <input type="text" name="departure" placeholder="Ville ou Aéroport" required list="airports">
+                        <datalist id="airports">
+                            <option value="Alger (ALG)">
+                            <option value="Oran (ORN)">
+                            <option value="Constantine (CZL)">
+                            <option value="Annaba (AAE)">
+                            <option value="Paris (CDG)">
+                            <option value="Istanbul (IST)">
+                            <option value="Dubai (DXB)">
+                            <option value="Tunis (TUN)">
+                        </datalist>
+                    </div>
+                    <div class="form-group">
+                        <label data-fr="Destination" data-ar="الوجهة">Destination</label>
+                        <input type="text" name="arrival" placeholder="Ville ou Aéroport" required list="airports">
+                    </div>
+                    <div class="form-group">
+                        <label data-fr="Date Départ" data-ar="تاريخ المغادرة">Date Départ</label>
+                        <input type="date" name="departDate" id="departDate" required>
+                    </div>
+                    <div class="form-group" id="returnDateGroup">
+                        <label data-fr="Date Retour" data-ar="تاريخ العودة">Date Retour</label>
+                        <input type="date" name="returnDate" id="returnDate">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-fr="Adultes" data-ar="البالغين">Adultes</label>
+                        <select name="adults" required>
+                            <option value="1" selected>1 Adulte</option>
+                            <option value="2">2 Adultes</option>
+                            <option value="3">3 Adultes</option>
+                            <option value="4">4 Adultes</option>
+                            <option value="5+">5+ Adultes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-fr="Enfants (2-11 ans)" data-ar="الأطفال (2-11 سنة)">Enfants (2-11 ans)</label>
+                        <select name="children" id="flightChildrenMain">
+                            <option value="0">0 Enfant</option>
+                            <option value="1">1 Enfant</option>
+                            <option value="2">2 Enfants</option>
+                            <option value="3">3 Enfants</option>
+                            <option value="4">4 Enfants</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-fr="Bébés (0-2 ans)" data-ar="الرضع (0-2 سنة)">Bébés (0-2 ans)</label>
+                        <select name="infants">
+                            <option value="0">0 Bébé</option>
+                            <option value="1">1 Bébé</option>
+                            <option value="2">2 Bébés</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-fr="Classe" data-ar="الدرجة">Classe</label>
+                        <select name="class" required>
+                            <option value="economy" data-fr="Économique" data-ar="اقتصادية">Économique</option>
+                            <option value="business" data-fr="Affaires" data-ar="أعمال">Affaires</option>
+                            <option value="first" data-fr="Première Classe" data-ar="أولى">Première Classe</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Children Ages (Dynamic) -->
+                <div class="form-row children-ages" id="flightChildrenAgesMain" style="display: none;">
+                    <!-- Ages will be added dynamically -->
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-fr="Nom Complet" data-ar="الاسم الكامل">Nom Complet</label>
+                        <input type="text" name="fullname" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-fr="Téléphone" data-ar="الهاتف">Téléphone</label>
+                        <input type="tel" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-fr="Email" data-ar="البريد الإلكتروني">Email</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-search"></i>
+                            <span data-fr="Rechercher des Vols" data-ar="البحث عن رحلات">Rechercher des Vols</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Popular Routes -->
+    <section class="popular-routes">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Routes Populaires" data-ar="مسارات شائعة">Routes Populaires</h2>
+                <p class="section-subtitle" data-fr="Les destinations les plus recherchées" data-ar="الوجهات الأكثر بحثاً">Les destinations les plus recherchées</p>
+            </div>
+            
+            <div class="routes-grid">
+                <div class="route-card" onclick="fillRoute('Alger (ALG)', 'Paris (CDG)')">
+                    <div class="route-header">
+                        <div class="route-cities">
+                            <span class="route-city">ALG</span>
+                            <i class="fas fa-plane route-icon"></i>
+                            <span class="route-city">CDG</span>
+                        </div>
+                        <span class="route-badge" data-fr="Populaire" data-ar="شائع">Populaire</span>
+                    </div>
+                    <h3>Alger - Paris</h3>
+                    <div class="route-info">
+                        <div class="route-info-item">
+                            <i class="fas fa-clock"></i>
+                            <span data-fr="2h 30min" data-ar="2س 30د">2h 30min</span>
+                        </div>
+                        <div class="route-info-item">
+                            <i class="fas fa-plane-departure"></i>
+                            <span data-fr="Vols quotidiens" data-ar="رحلات يومية">Vols quotidiens</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="route-card" onclick="fillRoute('Alger (ALG)', 'Istanbul (IST)')">
+                    <div class="route-header">
+                        <div class="route-cities">
+                            <span class="route-city">ALG</span>
+                            <i class="fas fa-plane route-icon"></i>
+                            <span class="route-city">IST</span>
+                        </div>
+                    </div>
+                    <h3>Alger - Istanbul</h3>
+                    <div class="route-info">
+                        <div class="route-info-item">
+                            <i class="fas fa-clock"></i>
+                            <span data-fr="3h 15min" data-ar="3س 15د">3h 15min</span>
+                        </div>
+                        <div class="route-info-item">
+                            <i class="fas fa-plane-departure"></i>
+                            <span data-fr="Plusieurs vols" data-ar="رحلات متعددة">Plusieurs vols</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="route-card" onclick="fillRoute('Alger (ALG)', 'Dubai (DXB)')">
+                    <div class="route-header">
+                        <div class="route-cities">
+                            <span class="route-city">ALG</span>
+                            <i class="fas fa-plane route-icon"></i>
+                            <span class="route-city">DXB</span>
+                        </div>
+                    </div>
+                    <h3>Alger - Dubai</h3>
+                    <div class="route-info">
+                        <div class="route-info-item">
+                            <i class="fas fa-clock"></i>
+                            <span data-fr="6h 00min" data-ar="6س 00د">6h 00min</span>
+                        </div>
+                        <div class="route-info-item">
+                            <i class="fas fa-plane-departure"></i>
+                            <span data-fr="Vols réguliers" data-ar="رحلات منتظمة">Vols réguliers</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="route-card" onclick="fillRoute('Oran (ORN)', 'Paris (CDG)')">
+                    <div class="route-header">
+                        <div class="route-cities">
+                            <span class="route-city">ORN</span>
+                            <i class="fas fa-plane route-icon"></i>
+                            <span class="route-city">CDG</span>
+                        </div>
+                    </div>
+                    <h3>Oran - Paris</h3>
+                    <div class="route-info">
+                        <div class="route-info-item">
+                            <i class="fas fa-clock"></i>
+                            <span data-fr="2h 20min" data-ar="2س 20د">2h 20min</span>
+                        </div>
+                        <div class="route-info-item">
+                            <i class="fas fa-plane-departure"></i>
+                            <span data-fr="Vols quotidiens" data-ar="رحلات يومية">Vols quotidiens</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="route-card" onclick="fillRoute('Constantine (CZL)', 'Paris (CDG)')">
+                    <div class="route-header">
+                        <div class="route-cities">
+                            <span class="route-city">CZL</span>
+                            <i class="fas fa-plane route-icon"></i>
+                            <span class="route-city">CDG</span>
+                        </div>
+                    </div>
+                    <h3>Constantine - Paris</h3>
+                    <div class="route-info">
+                        <div class="route-info-item">
+                            <i class="fas fa-clock"></i>
+                            <span data-fr="2h 35min" data-ar="2س 35د">2h 35min</span>
+                        </div>
+                        <div class="route-info-item">
+                            <i class="fas fa-plane-departure"></i>
+                            <span data-fr="Vols réguliers" data-ar="رحلات منتظمة">Vols réguliers</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="route-card" onclick="fillRoute('Annaba (AAE)', 'Paris (CDG)')">
+                    <div class="route-header">
+                        <div class="route-cities">
+                            <span class="route-city">AAE</span>
+                            <i class="fas fa-plane route-icon"></i>
+                            <span class="route-city">CDG</span>
+                        </div>
+                    </div>
+                    <h3>Annaba - Paris</h3>
+                    <div class="route-info">
+                        <div class="route-info-item">
+                            <i class="fas fa-clock"></i>
+                            <span data-fr="2h 40min" data-ar="2س 40د">2h 40min</span>
+                        </div>
+                        <div class="route-info-item">
+                            <i class="fas fa-plane-departure"></i>
+                            <span data-fr="Vols réguliers" data-ar="رحلات منتظمة">Vols réguliers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Airlines Section -->
+    <section class="airlines-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Compagnies Aériennes Partenaires" data-ar="شركات الطيران الشريكة">Compagnies Aériennes Partenaires</h2>
+            </div>
+            
+            <div class="airlines-grid">
+                <div class="airline-card">
+                    <div class="airline-logo">✈️</div>
+                    <p class="airline-name">Air Algérie</p>
+                </div>
+                <div class="airline-card">
+                    <div class="airline-logo">✈️</div>
+                    <p class="airline-name">Air France</p>
+                </div>
+                <div class="airline-card">
+                    <div class="airline-logo">✈️</div>
+                    <p class="airline-name">Turkish Airlines</p>
+                </div>
+                <div class="airline-card">
+                    <div class="airline-logo">✈️</div>
+                    <p class="airline-name">Emirates</p>
+                </div>
+                <div class="airline-card">
+                    <div class="airline-logo">✈️</div>
+                    <p class="airline-name">Qatar Airways</p>
+                </div>
+                <div class="airline-card">
+                    <div class="airline-logo">✈️</div>
+                    <p class="airline-name">Tunisair</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Tips -->
+    <section class="tips-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" style="color: var(--white);" data-fr="Conseils de Voyage" data-ar="نصائح السفر">Conseils de Voyage</h2>
+            </div>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3 class="tip-title" data-fr="Réservez à l'Avance" data-ar="احجز مسبقاً">Réservez à l'Avance</h3>
+                    <p class="tip-desc" data-fr="Les meilleurs tarifs sont généralement disponibles 2-3 mois avant le départ. Réservez tôt pour économiser!" data-ar="أفضل الأسعار متوفرة عادة قبل 2-3 أشهر من المغادرة. احجز مبكراً لتوفير المال!">Les meilleurs tarifs sont généralement disponibles 2-3 mois avant le départ. Réservez tôt pour économiser!</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-suitcase-rolling"></i>
+                    </div>
+                    <h3 class="tip-title" data-fr="Voyagez Léger" data-ar="سافر بخفة">Voyagez Léger</h3>
+                    <p class="tip-desc" data-fr="Vérifiez les limites de bagages de votre compagnie aérienne. Les bagages supplémentaires coûtent cher!" data-ar="تحقق من حدود الأمتعة لشركة الطيران الخاصة بك. الأمتعة الإضافية مكلفة!">Vérifiez les limites de bagages de votre compagnie aérienne. Les bagages supplémentaires coûtent cher!</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-passport"></i>
+                    </div>
+                    <h3 class="tip-title" data-fr="Documents à Jour" data-ar="وثائق محدثة">Documents à Jour</h3>
+                    <p class="tip-desc" data-fr="Assurez-vous que votre passeport est valide au moins 6 mois après votre date de retour prévue." data-ar="تأكد من أن جواز سفرك صالح لمدة 6 أشهر على الأقل بعد تاريخ عودتك المتوقع.">Assurez-vous que votre passeport est valide au moins 6 mois après votre date de retour prévue.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-logo">TRIPHORIA</h3>
+                    <p class="footer-about">Votre partenaire de confiance pour des voyages inoubliables.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Liens Rapides</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="hotels.html">Hôtels</a></li>
+                        <li><a href="flights.html">Vols</a></li>
+                        <li><a href="visa.html">Visa</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="omra.html">Omra</a></li>
+                        <li><a href="trips-algeria.html">Voyages Algérie</a></li>
+                        <li><a href="trips-international.html">Voyages International</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 420 Rue Oued Kouba, Annaba</li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:213549182590">213549182590</a></li>
+                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/213549182590">213549182590</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:KMEBARKI889@GMAIL.COM">KMEBARKI889@GMAIL.COM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 TRIPHORIA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+    
+    <!-- Page Specific JavaScript -->
+    <script>
+        // Trip Type Toggle
+        document.querySelectorAll('.trip-type-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.trip-type-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const tripType = this.dataset.type;
+                document.getElementById('tripTypeInput').value = tripType;
+                
+                const returnDateGroup = document.getElementById('returnDateGroup');
+                const returnDateInput = document.getElementById('returnDate');
+                
+                if (tripType === 'oneway') {
+                    returnDateGroup.style.display = 'none';
+                    returnDateInput.required = false;
+                } else {
+                    returnDateGroup.style.display = 'block';
+                    returnDateInput.required = true;
+                }
+            });
+        });
+        
+        // Set min dates
+        const today = new Date().toISOString().split('T')[0];
+        const departDateInput = document.getElementById('departDate');
+        const returnDateInput = document.getElementById('returnDate');
+        
+        departDateInput.min = today;
+        returnDateInput.min = today;
+        
+        departDateInput.addEventListener('change', function() {
+            returnDateInput.min = this.value;
+            if (returnDateInput.value && new Date(returnDateInput.value) < new Date(this.value)) {
+                returnDateInput.value = '';
+            }
+        });
+        
+        // Fill route on click
+        function fillRoute(departure, arrival) {
+            document.querySelector('input[name="departure"]').value = departure;
+            document.querySelector('input[name="arrival"]').value = arrival;
+            document.querySelector('.flights-search-box').scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+        
+        // Handle children age fields
+        const childrenSelect = document.getElementById('flightChildrenMain');
+        const childrenAgesContainer = document.getElementById('flightChildrenAgesMain');
+        
+        childrenSelect.addEventListener('change', function() {
+            const count = parseInt(this.value);
+            childrenAgesContainer.innerHTML = '';
+            
+            if (count === 0) {
+                childrenAgesContainer.style.display = 'none';
+                return;
+            }
+            
+            childrenAgesContainer.style.display = 'flex';
+            
+            for (let i = 1; i <= count; i++) {
+                const formGroup = document.createElement('div');
+                formGroup.className = 'form-group';
+                
+                const label = document.createElement('label');
+                label.textContent = `Âge enfant ${i}`;
+                
+                const select = document.createElement('select');
+                select.name = `childAge${i}`;
+                select.required = true;
+                
+                const defaultOption = document.createElement('option');
+                defaultOption.value = '';
+                defaultOption.textContent = 'Âge';
+                select.appendChild(defaultOption);
+                
+                for (let age = 2; age <= 11; age++) {
+                    const option = document.createElement('option');
+                    option.value = age;
+                    option.textContent = `${age} ans`;
+                    select.appendChild(option);
+                }
+                
+                formGroup.appendChild(label);
+                formGroup.appendChild(select);
+                childrenAgesContainer.appendChild(formGroup);
+            }
+        });
+        
+        // Handle form submission
+        document.getElementById('flightSearchFormMain').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const tripType = formData.get('tripType') === 'roundtrip' ? 'Aller-Retour' : 'Aller Simple';
+            
+            let message = `✈️ *NOUVELLE DEMANDE RÉSERVATION VOL*\n\n`;
+            message += `🎫 *Type:* ${tripType}\n`;
+            message += `🛫 *Départ:* ${formData.get('departure')}\n`;
+            message += `🛬 *Destination:* ${formData.get('arrival')}\n`;
+            message += `📅 *Date départ:* ${formData.get('departDate')}\n`;
+            
+            if (formData.get('tripType') === 'roundtrip' && formData.get('returnDate')) {
+                message += `📅 *Date retour:* ${formData.get('returnDate')}\n`;
+            }
+            
+            message += `💺 *Classe:* ${formData.get('class')}\n\n`;
+            
+            message += `👥 *Passagers:*\n`;
+            message += `• Adultes: ${formData.get('adults')}\n`;
+            message += `• Enfants (2-11): ${formData.get('children')}\n`;
+            message += `• Bébés (0-2): ${formData.get('infants')}\n\n`;
+            
+            message += `👤 *Client:* ${formData.get('fullname')}\n`;
+            message += `📞 *Téléphone:* ${formData.get('phone')}\n`;
+            message += `📧 *Email:* ${formData.get('email')}\n\n`;
+            
+            message += `---\n_Demande via TRIPHORIA Flights_`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/213549182590?text=${encodedMessage}`, '_blank');
+            
+            this.reset();
+            childrenAgesContainer.innerHTML = '';
+            childrenAgesContainer.style.display = 'none';
+            document.getElementById('returnDateGroup').style.display = 'block';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TRIPHORIA - Packages Omra. Économique, VIP et Spécial Ramadan. Réservez votre voyage spirituel vers Mecca et Médine.">
+    <title>Packages Omra - TRIPHORIA</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Page Specific CSS -->
+    <style>
+        .omra-hero {
+            height: 70vh;
+            min-height: 500px;
+            background: linear-gradient(rgba(26, 42, 74, 0.7), rgba(26, 42, 74, 0.8)), 
+                        url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .omra-hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, var(--white), transparent);
+        }
+        
+        .omra-hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .omra-hero-content h1 {
+            font-size: var(--fs-6xl);
+            margin-bottom: var(--spacing-lg);
+            color: var(--white);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .omra-hero-content p {
+            font-size: var(--fs-xl);
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto var(--spacing-2xl);
+        }
+        
+        .omra-hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-3xl);
+            flex-wrap: wrap;
+            margin-top: var(--spacing-2xl);
+        }
+        
+        .omra-stat {
+            text-align: center;
+        }
+        
+        .omra-stat-number {
+            font-size: var(--fs-4xl);
+            font-weight: var(--fw-bold);
+            color: var(--secondary-color);
+            display: block;
+        }
+        
+        .omra-stat-label {
+            font-size: var(--fs-sm);
+            opacity: 0.9;
+        }
+        
+        .packages-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--white);
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-4xl);
+        }
+        
+        .package-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            transition: var(--transition-base);
+            position: relative;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-2xl);
+        }
+        
+        .package-card.featured {
+            border: 3px solid var(--secondary-color);
+            transform: scale(1.05);
+        }
+        
+        .package-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+        
+        .package-badge {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            background: var(--danger-color);
+            color: var(--white);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-full);
+            font-size: var(--fs-xs);
+            font-weight: var(--fw-semibold);
+            z-index: 1;
+        }
+        
+        .package-header {
+            position: relative;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            padding: var(--spacing-xl);
+        }
+        
+        .package-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+        }
+        
+        .package-type {
+            position: relative;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            background: var(--white);
+            color: var(--primary-color);
+            border-radius: var(--radius-full);
+            font-weight: var(--fw-semibold);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .package-type.vip {
+            background: linear-gradient(135deg, #c9a227, #f5d76e);
+            color: var(--white);
+        }
+        
+        .package-type.ramadan {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: var(--white);
+        }
+        
+        .package-body {
+            padding: var(--spacing-xl);
+        }
+        
+        .package-title {
+            font-size: var(--fs-2xl);
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .package-title i {
+            color: var(--secondary-color);
+        }
+        
+        .package-description {
+            color: var(--medium-gray);
+            margin-bottom: var(--spacing-lg);
+            font-size: var(--fs-sm);
+        }
+        
+        .package-features {
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .package-features li {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm) 0;
+            font-size: var(--fs-sm);
+        }
+        
+        .package-features li i {
+            color: var(--success-color);
+            font-size: var(--fs-sm);
+        }
+        
+        .package-duration {
+            background: var(--off-white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .package-duration-title {
+            font-size: var(--fs-sm);
+            color: var(--medium-gray);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .duration-options {
+            display: flex;
+            gap: var(--spacing-sm);
+            justify-content: space-between;
+        }
+        
+        .duration-option {
+            flex: 1;
+            padding: var(--spacing-md);
+            background: var(--white);
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius-md);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+        
+        .duration-option:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .duration-option.selected {
+            background: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+        
+        .duration-option-days {
+            font-size: var(--fs-lg);
+            font-weight: var(--fw-bold);
+        }
+        
+        .duration-option-label {
+            font-size: var(--fs-xs);
+        }
+        
+        .package-footer {
+            border-top: 1px solid var(--light-gray);
+            padding-top: var(--spacing-lg);
+        }
+        
+        .booking-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--off-white);
+        }
+        
+        .booking-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-2xl);
+            overflow: hidden;
+        }
+        
+        .booking-header {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: var(--spacing-2xl);
+            text-align: center;
+        }
+        
+        .booking-header h2 {
+            color: var(--white);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .booking-body {
+            padding: var(--spacing-2xl);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-lg);
+        }
+        
+        .form-grid .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .included-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--white);
+        }
+        
+        .included-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-xl);
+        }
+        
+        .included-item {
+            text-align: center;
+        }
+        
+        .included-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--spacing-md);
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: var(--fs-2xl);
+        }
+        
+        .included-title {
+            font-size: var(--fs-lg);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .included-desc {
+            font-size: var(--fs-sm);
+            color: var(--medium-gray);
+        }
+        
+        .testimonials-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--off-white);
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-xl);
+        }
+        
+        .testimonial-card {
+            background: var(--white);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .testimonial-stars {
+            color: var(--warning-color);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: var(--dark-gray);
+            margin-bottom: var(--spacing-lg);
+            font-size: var(--fs-sm);
+            line-height: 1.7;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+        
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-full);
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: var(--fw-bold);
+        }
+        
+        .testimonial-author-info {
+            flex: 1;
+        }
+        
+        .testimonial-author-name {
+            font-weight: var(--fw-semibold);
+            display: block;
+        }
+        
+        .testimonial-author-date {
+            font-size: var(--fs-xs);
+            color: var(--medium-gray);
+        }
+        
+        .cta-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--gradient-primary);
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .cta-section h2 {
+            color: var(--white);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .cta-section p {
+            font-size: var(--fs-lg);
+            opacity: 0.9;
+            margin-bottom: var(--spacing-xl);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 992px) {
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .package-card.featured {
+                transform: none;
+            }
+            
+            .included-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .omra-hero-content h1 {
+                font-size: var(--fs-4xl);
+            }
+            
+            .omra-hero-stats {
+                gap: var(--spacing-xl);
+            }
+            
+            .included-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .duration-options {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher" id="langSwitcher">
+        <button class="lang-btn active" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="ar">عربي</button>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/213549182590" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-text">TRIPHORIA</span>
+                    <span class="logo-tagline" data-fr="Voyages & Découvertes" data-ar="رحلات واكتشافات">Voyages & Découvertes</span>
+                </a>
+
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Réservations" data-ar="الحجوزات">Réservations <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="hotels.html"><i class="fas fa-hotel"></i> Hôtels</a></li>
+                                <li><a href="flights.html"><i class="fas fa-plane"></i> Vols</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Visa" data-ar="التأشيرات">Visa <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="visa.html"><i class="fas fa-passport"></i> Demande de Visa</a></li>
+                                <li><a href="evisa.html"><i class="fas fa-bolt"></i> eVisa Rapide</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="omra.html" class="nav-link active" data-fr="Omra" data-ar="العمرة">Omra</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Voyages" data-ar="الرحلات">Voyages <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="trips-algeria.html"><i class="fas fa-flag"></i> Algérie</a></li>
+                                <li><a href="trips-international.html"><i class="fas fa-globe"></i> International</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="about.html" class="nav-link">À Propos</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-right">
+                    <a href="tel:213549182590" class="header-phone">
+                        <i class="fas fa-phone"></i>
+                        <span>213549182590</span>
+                    </a>
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Omra Hero -->
+    <section class="omra-hero">
+        <div class="omra-hero-content">
+            <h1 data-fr="Packages Omra" data-ar="باقات العمرة">Packages Omra</h1>
+            <p data-fr="Vivez une expérience spirituelle inoubliable avec TRIPHORIA. Des packages adaptés à tous les budgets, avec hébergement proche du Haram." data-ar="عش تجربة روحانية لا تُنسى مع تريفوريا. باقات مناسبة لجميع الميزانيات، مع إقامة قريبة من الحرم.">Vivez une expérience spirituelle inoubliable avec TRIPHORIA. Des packages adaptés à tous les budgets, avec hébergement proche du Haram.</p>
+            
+            <div class="omra-hero-stats">
+                <div class="omra-stat">
+                    <span class="omra-stat-number">500+</span>
+                    <span class="omra-stat-label" data-fr="Pèlerins Satisfaits" data-ar="حاج راضٍ">Pèlerins Satisfaits</span>
+                </div>
+                <div class="omra-stat">
+                    <span class="omra-stat-number">15+</span>
+                    <span class="omra-stat-label" data-fr="Années d'Expérience" data-ar="سنوات الخبرة">Années d'Expérience</span>
+                </div>
+                <div class="omra-stat">
+                    <span class="omra-stat-number">100%</span>
+                    <span class="omra-stat-label" data-fr="Service de Qualité" data-ar="خدمة ذات جودة">Service de Qualité</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="packages-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Nos Packages Omra" data-ar="باقاتنا للعمرة">Nos Packages Omra</h2>
+                <p class="section-subtitle" data-fr="Choisissez le package qui correspond à vos besoins et votre budget" data-ar="اختر الباقة التي تناسب احتياجاتك وميزانيتك">Choisissez le package qui correspond à vos besoins et votre budget</p>
+            </div>
+            
+            <div class="packages-grid">
+                <!-- Economic Package -->
+                <div class="package-card">
+                    <div class="package-header" style="background-image: url('https://images.unsplash.com/photo-1564769625905-50e93615e769?w=600');">
+                        <span class="package-type" data-fr="Économique" data-ar="اقتصادي">Économique</span>
+                    </div>
+                    <div class="package-body">
+                        <h3 class="package-title">
+                            <i class="fas fa-star"></i>
+                            <span data-fr="Package Économique" data-ar="الباقة الاقتصادية">Package Économique</span>
+                        </h3>
+                        <p class="package-description" data-fr="Idéal pour les pèlerins recherchant un excellent rapport qualité-prix" data-ar="مثالي للحجاج الباحثين عن قيمة ممتازة مقابل السعر">Idéal pour les pèlerins recherchant un excellent rapport qualité-prix</p>
+                        
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> <span data-fr="Hôtel 3 étoiles (800m du Haram)" data-ar="فندق 3 نجوم (800م من الحرم)">Hôtel 3 étoiles (800m du Haram)</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Vol aller-retour direct" data-ar="رحلة ذهاب وإياب مباشرة">Vol aller-retour direct</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Transferts aéroport-hôtel" data-ar="نقل من المطار للفندق">Transferts aéroport-hôtel</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Petit-déjeuner inclus" data-ar="الإفطار مشمول">Petit-déjeuner inclus</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Guide spirituel francophone" data-ar="مرشد ديني ناطق بالفرنسية">Guide spirituel francophone</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Assistance 24/7" data-ar="مساعدة على مدار الساعة">Assistance 24/7</span></li>
+                        </ul>
+                        
+                        <div class="package-duration">
+                            <p class="package-duration-title" data-fr="Durée du séjour" data-ar="مدة الإقامة">Durée du séjour</p>
+                            <div class="duration-options">
+                                <div class="duration-option" data-duration="15">
+                                    <span class="duration-option-days">15</span>
+                                    <span class="duration-option-label" data-fr="Jours" data-ar="يوم">Jours</span>
+                                </div>
+                                <div class="duration-option selected" data-duration="21">
+                                    <span class="duration-option-days">21</span>
+                                    <span class="duration-option-label" data-fr="Jours" data-ar="يوم">Jours</span>
+                                </div>
+                                <div class="duration-option" data-duration="30">
+                                    <span class="duration-option-days">30</span>
+                                    <span class="duration-option-label" data-fr="Jours" data-ar="يوم">Jours</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="package-footer">
+                            <button class="btn btn-primary btn-block" onclick="scrollToBooking('economic')">
+                                <i class="fas fa-kaaba"></i>
+                                <span data-fr="Réserver ce Package" data-ar="احجز هذه الباقة">Réserver ce Package</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIP Package -->
+                <div class="package-card featured">
+                    <span class="package-badge" data-fr="Recommandé" data-ar="موصى به">Recommandé</span>
+                    <div class="package-header" style="background-image: url('https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?w=600');">
+                        <span class="package-type vip">VIP</span>
+                    </div>
+                    <div class="package-body">
+                        <h3 class="package-title">
+                            <i class="fas fa-crown"></i>
+                            <span data-fr="Package VIP" data-ar="باقة VIP">Package VIP</span>
+                        </h3>
+                        <p class="package-description" data-fr="L'excellence et le confort pour une expérience spirituelle exceptionnelle" data-ar="التميز والراحة لتجربة روحانية استثنائية">L'excellence et le confort pour une expérience spirituelle exceptionnelle</p>
+                        
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> <span data-fr="Hôtel 5 étoiles (100m du Haram)" data-ar="فندق 5 نجوم (100م من الحرم)">Hôtel 5 étoiles (100m du Haram)</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Vol direct en classe affaires" data-ar="رحلة مباشرة بدرجة رجال الأعمال">Vol direct en classe affaires</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Transferts privés VIP" data-ar="نقل خاص VIP">Transferts privés VIP</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Pension complète (3 repas)" data-ar="إقامة كاملة (3 وجبات)">Pension complète (3 repas)</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Guide spirituel privé" data-ar="مرشد ديني خاص">Guide spirituel privé</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Visites Mecca & Médine" data-ar="زيارات مكة والمدينة">Visites Mecca & Médine</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Kit Omra offert" data-ar="طقم العمرة مجاني">Kit Omra offert</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Assistance VIP 24/7" data-ar="مساعدة VIP على مدار الساعة">Assistance VIP 24/7</span></li>
+                        </ul>
+                        
+                        <div class="package-duration">
+                            <p class="package-duration-title" data-fr="Durée du séjour" data-ar="مدة الإقامة">Durée du séjour</p>
+                            <div class="duration-options">
+                                <div class="duration-option" data-duration="15">
+                                    <span class="duration-option-days">15</span>
+                                    <span class="duration-option-label" data-fr="Jours" data-ar="يوم">Jours</span>
+                                </div>
+                                <div class="duration-option selected" data-duration="21">
+                                    <span class="duration-option-days">21</span>
+                                    <span class="duration-option-label" data-fr="Jours" data-ar="يوم">Jours</span>
+                                </div>
+                                <div class="duration-option" data-duration="30">
+                                    <span class="duration-option-days">30</span>
+                                    <span class="duration-option-label" data-fr="Jours" data-ar="يوم">Jours</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="package-footer">
+                            <button class="btn btn-primary btn-block" onclick="scrollToBooking('vip')">
+                                <i class="fas fa-kaaba"></i>
+                                <span data-fr="Réserver ce Package" data-ar="احجز هذه الباقة">Réserver ce Package</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ramadan Package -->
+                <div class="package-card">
+                    <div class="package-header" style="background-image: url('https://images.unsplash.com/photo-1590076084526-d3d18d468ce4?w=600');">
+                        <span class="package-type ramadan" data-fr="Ramadan" data-ar="رمضان">Ramadan</span>
+                    </div>
+                    <div class="package-body">
+                        <h3 class="package-title">
+                            <i class="fas fa-moon"></i>
+                            <span data-fr="Spécial Ramadan" data-ar="خاص رمضان">Spécial Ramadan</span>
+                        </h3>
+                        <p class="package-description" data-fr="Vivez le Ramadan dans les lieux saints avec un programme spirituel enrichi" data-ar="عش رمضان في الأماكن المقدسة مع برنامج روحاني مثري">Vivez le Ramadan dans les lieux saints avec un programme spirituel enrichi</p>
+                        
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> <span data-fr="Hôtel 4-5 étoiles (300m du Haram)" data-ar="فندق 4-5 نجوم (300م من الحرم)">Hôtel 4-5 étoiles (300m du Haram)</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Vol aller-retour direct" data-ar="رحلة ذهاب وإياب مباشرة">Vol aller-retour direct</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Transferts inclus" data-ar="النقل مشمول">Transferts inclus</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Iftar & Suhoor au buffet" data-ar="إفطار وسحور بوفيه">Iftar & Suhoor au buffet</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Programme Tarawih organisé" data-ar="برنامج تراويح منظم">Programme Tarawih organisé</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Conférences spirituelles" data-ar="محاضرات دينية">Conférences spirituelles</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Guide spécialiste Ramadan" data-ar="مرشد متخصص في رمضان">Guide spécialiste Ramadan</span></li>
+                        </ul>
+                        
+                        <div class="package-duration">
+                            <p class="package-duration-title" data-fr="Durée du séjour" data-ar="مدة الإقامة">Durée du séjour</p>
+                            <div class="duration-options">
+                                <div class="duration-option" data-duration="15">
+                                    <span class="duration-option-days">15</span>
+                                    <span class="duration-option-label" data-fr="Jours" data-ar="يوم">Jours</span>
+                                </div>
+                                <div class="duration-option selected" data-duration="21">
+                                    <span class="duration-option-days">21</span>
+                                    <span class="duration-option-label" data-fr="Jours" data-ar="يوم">Jours</span>
+                                </div>
+                                <div class="duration-option" data-duration="30">
+                                    <span class="duration-option-days">30</span>
+                                    <span class="duration-option-label" data-fr="Jours" data-ar="يوم">Jours</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="package-footer">
+                            <button class="btn btn-primary btn-block" onclick="scrollToBooking('ramadan')">
+                                <i class="fas fa-kaaba"></i>
+                                <span data-fr="Réserver ce Package" data-ar="احجز هذه الباقة">Réserver ce Package</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Included Section -->
+    <section class="included-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Inclus dans Tous les Packages" data-ar="مشمول في جميع الباقات">Inclus dans Tous les Packages</h2>
+            </div>
+            
+            <div class="included-grid">
+                <div class="included-item">
+                    <div class="included-icon">
+                        <i class="fas fa-passport"></i>
+                    </div>
+                    <h3 class="included-title" data-fr="Visa Omra" data-ar="تأشيرة العمرة">Visa Omra</h3>
+                    <p class="included-desc" data-fr="Traitement complet du visa" data-ar="معالجة كاملة للتأشيرة">Traitement complet du visa</p>
+                </div>
+                <div class="included-item">
+                    <div class="included-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3 class="included-title" data-fr="Vols Directs" data-ar="رحلات مباشرة">Vols Directs</h3>
+                    <p class="included-desc" data-fr="Aller-retour sans escale" data-ar="ذهاب وإياب بدون توقف">Aller-retour sans escale</p>
+                </div>
+                <div class="included-item">
+                    <div class="included-icon">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <h3 class="included-title" data-fr="Transport" data-ar="النقل">Transport</h3>
+                    <p class="included-desc" data-fr="Tous les transferts inclus" data-ar="جميع التنقلات مشمولة">Tous les transferts inclus</p>
+                </div>
+                <div class="included-item">
+                    <div class="included-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3 class="included-title" data-fr="Hébergement" data-ar="الإقامة">Hébergement</h3>
+                    <p class="included-desc" data-fr="Proche du Haram" data-ar="قريب من الحرم">Proche du Haram</p>
+                </div>
+                <div class="included-item">
+                    <div class="included-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="included-title" data-fr="Guide Spirituel" data-ar="مرشد ديني">Guide Spirituel</h3>
+                    <p class="included-desc" data-fr="Accompagnement religieux" data-ar="مرافقة دينية">Accompagnement religieux</p>
+                </div>
+                <div class="included-item">
+                    <div class="included-icon">
+                        <i class="fas fa-sim-card"></i>
+                    </div>
+                    <h3 class="included-title" data-fr="Carte SIM" data-ar="شريحة اتصال">Carte SIM</h3>
+                    <p class="included-desc" data-fr="Internet & appels locaux" data-ar="انترنت ومكالمات محلية">Internet & appels locaux</p>
+                </div>
+                <div class="included-item">
+                    <div class="included-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3 class="included-title" data-fr="Kit Omra" data-ar="طقم العمرة">Kit Omra</h3>
+                    <p class="included-desc" data-fr="Ihram, tapis, sac..." data-ar="إحرام، سجادة، حقيبة...">Ihram, tapis, sac...</p>
+                </div>
+                <div class="included-item">
+                    <div class="included-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="included-title" data-fr="Assistance 24/7" data-ar="دعم 24/7">Assistance 24/7</h3>
+                    <p class="included-desc" data-fr="Support continu" data-ar="دعم مستمر">Support continu</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking-section" id="bookingSection">
+        <div class="container">
+            <div class="booking-container">
+                <div class="booking-header">
+                    <h2 data-fr="Réservez Votre Omra" data-ar="احجز عمرتك">Réservez Votre Omra</h2>
+                    <p data-fr="Remplissez ce formulaire et nous vous contacterons sous 24h" data-ar="املأ هذا النموذج وسنتصل بك خلال 24 ساعة">Remplissez ce formulaire et nous vous contacterons sous 24h</p>
+                </div>
+                
+                <div class="booking-body">
+                    <form id="omraBookingForm">
+                        <!-- Package Selection -->
+                        <div class="form-section">
+                            <h3 class="form-section-title" data-fr="Sélection du Package" data-ar="اختيار الباقة">
+                                <i class="fas fa-box"></i> Sélection du Package
+                            </h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label data-fr="Type de Package" data-ar="نوع الباقة">Type de Package <span class="required">*</span></label>
+                                    <select name="package" id="packageSelect" required>
+                                        <option value="" data-fr="Choisir un package" data-ar="اختر باقة">Choisir un package</option>
+                                        <option value="economic" data-fr="Package Économique" data-ar="الباقة الاقتصادية">Package Économique</option>
+                                        <option value="vip" data-fr="Package VIP" data-ar="باقة VIP">Package VIP</option>
+                                        <option value="ramadan" data-fr="Spécial Ramadan" data-ar="خاص رمضان">Spécial Ramadan</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Durée" data-ar="المدة">Durée <span class="required">*</span></label>
+                                    <select name="duration" required>
+                                        <option value="15" data-fr="15 Jours" data-ar="15 يوم">15 Jours</option>
+                                        <option value="21" selected data-fr="21 Jours" data-ar="21 يوم">21 Jours</option>
+                                        <option value="30" data-fr="30 Jours" data-ar="30 يوم">30 Jours</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Date de Départ Souhaitée" data-ar="تاريخ المغادرة المطلوب">Date de Départ Souhaitée <span class="required">*</span></label>
+                                    <input type="date" name="departureDate" id="omraDepartDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Nombre de Voyageurs" data-ar="عدد المسافرين">Nombre de Voyageurs <span class="required">*</span></label>
+                                    <select name="travelers" required>
+                                        <option value="1">1 Personne</option>
+                                        <option value="2">2 Personnes</option>
+                                        <option value="3">3 Personnes</option>
+                                        <option value="4">4 Personnes</option>
+                                        <option value="5">5 Personnes</option>
+                                        <option value="6+">Plus de 5</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Personal Information -->
+                        <div class="form-section">
+                            <h3 class="form-section-title" data-fr="Informations Personnelles" data-ar="المعلومات الشخصية">
+                                <i class="fas fa-user"></i> Informations Personnelles
+                            </h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label data-fr="Nom Complet" data-ar="الاسم الكامل">Nom Complet <span class="required">*</span></label>
+                                    <input type="text" name="fullname" required placeholder="Votre nom complet">
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Numéro de Passeport" data-ar="رقم جواز السفر">Numéro de Passeport <span class="required">*</span></label>
+                                    <input type="text" name="passport" required placeholder="Numéro de passeport">
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Téléphone" data-ar="الهاتف">Téléphone <span class="required">*</span></label>
+                                    <input type="tel" name="phone" required placeholder="+213 XXX XXX XXX">
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Email" data-ar="البريد الإلكتروني">Email <span class="required">*</span></label>
+                                    <input type="email" name="email" required placeholder="votre@email.com">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Room Preferences -->
+                        <div class="form-section">
+                            <h3 class="form-section-title" data-fr="Préférences d'Hébergement" data-ar="تفضيلات الإقامة">
+                                <i class="fas fa-bed"></i> Préférences d'Hébergement
+                            </h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label data-fr="Type de Chambre" data-ar="نوع الغرفة">Type de Chambre <span class="required">*</span></label>
+                                    <select name="roomType" required>
+                                        <option value="single" data-fr="Chambre Single" data-ar="غرفة فردية">Chambre Single</option>
+                                        <option value="double" data-fr="Chambre Double" data-ar="غرفة مزدوجة">Chambre Double</option>
+                                        <option value="triple" data-fr="Chambre Triple" data-ar="غرفة ثلاثية">Chambre Triple</option>
+                                        <option value="quad" data-fr="Chambre Quadruple" data-ar="غرفة رباعية">Chambre Quadruple</option>
+                                    </select>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label data-fr="Demandes Spéciales" data-ar="طلبات خاصة">Demandes Spéciales</label>
+                                    <textarea name="specialRequests" rows="3" placeholder="Ex: Régime alimentaire, assistance médicale, fauteuil roulant..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Document Upload -->
+                        <div class="form-section">
+                            <h3 class="form-section-title" data-fr="Documents" data-ar="الوثائق">
+                                <i class="fas fa-file-upload"></i> Documents
+                            </h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label data-fr="Copie du Passeport" data-ar="نسخة جواز السفر">Copie du Passeport <span class="required">*</span></label>
+                                    <input type="file" name="passportCopy" accept=".pdf,.jpg,.jpeg,.png" required>
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Photo d'Identité" data-ar="صورة شخصية">Photo d'Identité <span class="required">*</span></label>
+                                    <input type="file" name="photo" accept=".jpg,.jpeg,.png" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fab fa-whatsapp"></i>
+                            <span data-fr="Envoyer ma Réservation via WhatsApp" data-ar="إرسال حجزي عبر واتساب">Envoyer ma Réservation via WhatsApp</span>
+                        </button>
+                        
+                        <p style="text-align: center; margin-top: var(--spacing-md); font-size: var(--fs-sm); color: var(--medium-gray);">
+                            <i class="fas fa-lock"></i>
+                            <span data-fr="Vos informations sont sécurisées" data-ar="معلوماتك آمنة">Vos informations sont sécurisées</span>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Témoignages de nos Pèlerins" data-ar="شهادات حجاجنا">Témoignages de nos Pèlerins</h2>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text" data-fr="Une expérience inoubliable! L'organisation était parfaite du début à la fin. L'hôtel était vraiment proche du Haram. Je recommande vivement TRIPHORIA." data-ar="تجربة لا تُنسى! كان التنظيم مثالياً من البداية إلى النهاية. الفندق كان قريباً جداً من الحرم. أنصح بشدة بتريفوريا.">Une expérience inoubliable! L'organisation était parfaite du début à la fin. L'hôtel était vraiment proche du Haram. Je recommande vivement TRIPHORIA.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MA</div>
+                        <div class="testimonial-author-info">
+                            <span class="testimonial-author-name">Mohamed A.</span>
+                            <span class="testimonial-author-date" data-fr="Omra 2023" data-ar="عمرة 2023">Omra 2023</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text" data-fr="Le package VIP vaut vraiment le coup! Service exceptionnel, guide très compétent et spirituel. Ma famille et moi avons vécu des moments spirituels intenses." data-ar="باقة VIP تستحق حقاً! خدمة استثنائية، مرشد متمكن وروحاني. عشت أنا وعائلتي لحظات روحانية عميقة.">Le package VIP vaut vraiment le coup! Service exceptionnel, guide très compétent et spirituel. Ma famille et moi avons vécu des moments spirituels intenses.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">FK</div>
+                        <div class="testimonial-author-info">
+                            <span class="testimonial-author-name">Fatima K.</span>
+                            <span class="testimonial-author-date" data-fr="Omra 2024" data-ar="عمرة 2024">Omra 2024</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text" data-fr="Spécial Ramadan était magnifique! Les iftars étaient délicieux, l'ambiance spirituelle incomparable. Merci TRIPHORIA pour cette belle organisation." data-ar="رمضان الخاص كان رائعاً! الإفطار كان لذيذاً، الأجواء الروحانية لا تُقارن. شكراً تريفوريا على هذا التنظيم الجميل.">Spécial Ramadan était magnifique! Les iftars étaient délicieux, l'ambiance spirituelle incomparable. Merci TRIPHORIA pour cette belle organisation.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AB</div>
+                        <div class="testimonial-author-info">
+                            <span class="testimonial-author-name">Ahmed B.</span>
+                            <span class="testimonial-author-date" data-fr="Ramadan 2023" data-ar="رمضان 2023">Ramadan 2023</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 data-fr="Des Questions sur l'Omra?" data-ar="هل لديك أسئلة حول العمرة؟">Des Questions sur l'Omra?</h2>
+            <p data-fr="Notre équipe est à votre disposition pour vous aider à planifier votre voyage spirituel" data-ar="فريقنا متاح لمساعدتك في التخطيط لرحلتك الروحانية">Notre équipe est à votre disposition pour vous aider à planifier votre voyage spirituel</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/213549182590" class="btn btn-secondary" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    <span data-fr="WhatsApp" data-ar="واتساب">WhatsApp</span>
+                </a>
+                <a href="tel:213549182590" class="btn btn-outline">
+                    <i class="fas fa-phone"></i>
+                    <span data-fr="Appelez-nous" data-ar="اتصل بنا">Appelez-nous</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-logo">TRIPHORIA</h3>
+                    <p class="footer-about">Votre partenaire de confiance pour des voyages inoubliables.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Packages Omra</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="scrollToBooking('economic')">Package Économique</a></li>
+                        <li><a href="#" onclick="scrollToBooking('vip')">Package VIP</a></li>
+                        <li><a href="#" onclick="scrollToBooking('ramadan')">Spécial Ramadan</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="hotels.html">Hôtels</a></li>
+                        <li><a href="flights.html">Vols</a></li>
+                        <li><a href="visa.html">Visa</a></li>
+                        <li><a href="trips-algeria.html">Voyages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 420 Rue Oued Kouba, Annaba</li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:213549182590">213549182590</a></li>
+                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/213549182590">213549182590</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:KMEBARKI889@GMAIL.COM">KMEBARKI889@GMAIL.COM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 TRIPHORIA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+    
+    <!-- Page Specific JavaScript -->
+    <script>
+        // Duration Options Selection
+        document.querySelectorAll('.duration-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const parent = this.parentElement;
+                parent.querySelectorAll('.duration-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // Scroll to booking section with package pre-selected
+        function scrollToBooking(packageType) {
+            document.getElementById('packageSelect').value = packageType;
+            document.getElementById('bookingSection').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Set min date for travel (today + 7 days minimum)
+        const today = new Date();
+        today.setDate(today.getDate() + 7);
+        const minDate = today.toISOString().split('T')[0];
+        document.getElementById('omraDepartDate').min = minDate;
+
+        // Handle form submission
+        document.getElementById('omraBookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            
+            // Get package name
+            const packageNames = {
+                'economic': 'Package Économique',
+                'vip': 'Package VIP',
+                'ramadan': 'Spécial Ramadan'
+            };
+            
+            // Get room type name
+            const roomTypes = {
+                'single': 'Chambre Single',
+                'double': 'Chambre Double',
+                'triple': 'Chambre Triple',
+                'quad': 'Chambre Quadruple'
+            };
+            
+            let message = `🕋 *NOUVELLE RÉSERVATION OMRA*\n\n`;
+            
+            message += `📦 *PACKAGE SÉLECTIONNÉ*\n`;
+            message += `• Type: ${packageNames[formData.get('package')] || formData.get('package')}\n`;
+            message += `• Durée: ${formData.get('duration')} jours\n`;
+            message += `• Date de départ: ${formData.get('departureDate')}\n`;
+            message += `• Nombre de voyageurs: ${formData.get('travelers')}\n\n`;
+            
+            message += `👤 *INFORMATIONS PERSONNELLES*\n`;
+            message += `• Nom complet: ${formData.get('fullname')}\n`;
+            message += `• Passeport: ${formData.get('passport')}\n`;
+            message += `• Téléphone: ${formData.get('phone')}\n`;
+            message += `• Email: ${formData.get('email')}\n\n`;
+            
+            message += `🏨 *PRÉFÉRENCES D'HÉBERGEMENT*\n`;
+            message += `• Type de chambre: ${roomTypes[formData.get('roomType')] || formData.get('roomType')}\n`;
+            message += `• Demandes spéciales: ${formData.get('specialRequests') || 'Aucune'}\n\n`;
+            
+            message += `📎 *Documents à envoyer séparément*\n`;
+            message += `• Copie du passeport\n`;
+            message += `• Photo d'identité\n\n`;
+            
+            message += `---\n_Réservation Omra via TRIPHORIA_`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/213549182590?text=${encodedMessage}`, '_blank');
+            
+            // Show success alert
+            alert('Votre demande a été préparée! Veuillez envoyer les documents via WhatsApp après le message.');
+            
+            // Reset form
+            this.reset();
+        });
+    </script>
+</body>
+</html>

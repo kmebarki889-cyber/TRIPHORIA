@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TRIPHORIA - Demande de Visa. Services visa Schengen, USA, Canada, UK, Australie.">
+    <title>Demande de Visa - TRIPHORIA</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Page Specific CSS -->
+    <style>
+        .page-hero {
+            height: 50vh;
+            min-height: 400px;
+            background: linear-gradient(rgba(26, 42, 74, 0.8), rgba(26, 42, 74, 0.9)), 
+                        url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 80px;
+        }
+        
+        .page-hero-content h1 {
+            font-size: var(--fs-5xl);
+            margin-bottom: var(--spacing-md);
+            color: var(--white);
+        }
+        
+        .page-hero-content p {
+            font-size: var(--fs-xl);
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-lg);
+            font-size: var(--fs-sm);
+        }
+        
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+        
+        .breadcrumb span {
+            opacity: 0.7;
+        }
+        
+        .visa-types-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--off-white);
+        }
+        
+        .visa-types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-xl);
+        }
+        
+        .visa-type-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-base);
+            cursor: pointer;
+        }
+        
+        .visa-type-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .visa-type-card.selected {
+            border: 3px solid var(--primary-color);
+        }
+        
+        .visa-type-header {
+            padding: var(--spacing-xl);
+            background: var(--gradient-primary);
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .visa-type-icon {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .visa-type-title {
+            font-size: var(--fs-xl);
+            color: var(--white);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .visa-type-subtitle {
+            font-size: var(--fs-sm);
+            opacity: 0.8;
+        }
+        
+        .visa-type-body {
+            padding: var(--spacing-xl);
+        }
+        
+        .visa-type-features {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .visa-type-features li {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm) 0;
+            font-size: var(--fs-sm);
+            color: var(--dark-gray);
+        }
+        
+        .visa-type-features li i {
+            color: var(--success-color);
+        }
+        
+        .visa-application-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--white);
+        }
+        
+        .visa-form-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-2xl);
+            overflow: hidden;
+        }
+        
+        .visa-form-header {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: var(--spacing-2xl);
+            text-align: center;
+        }
+        
+        .visa-form-header h2 {
+            color: var(--white);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .visa-form-header p {
+            opacity: 0.9;
+            margin: 0;
+        }
+        
+        .visa-form-body {
+            padding: var(--spacing-2xl);
+        }
+        
+        .form-section {
+            margin-bottom: var(--spacing-2xl);
+            padding-bottom: var(--spacing-2xl);
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .form-section:last-of-type {
+            border-bottom: none;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: 0;
+        }
+        
+        .form-section-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .form-section-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--off-white);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: var(--fs-xl);
+        }
+        
+        .form-section-title {
+            font-size: var(--fs-xl);
+            color: var(--primary-color);
+            margin: 0;
+        }
+        
+        .form-section-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background: var(--secondary-color);
+            color: var(--white);
+            border-radius: var(--radius-full);
+            font-size: var(--fs-sm);
+            font-weight: var(--fw-bold);
+            margin-right: var(--spacing-sm);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-lg);
+        }
+        
+        .form-grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-group label .required {
+            color: var(--danger-color);
+        }
+        
+        .file-upload {
+            position: relative;
+            border: 2px dashed var(--light-gray);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            text-align: center;
+            transition: var(--transition-base);
+            cursor: pointer;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--primary-color);
+            background: var(--off-white);
+        }
+        
+        .file-upload input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+        
+        .file-upload-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .file-upload-text {
+            font-size: var(--fs-sm);
+            color: var(--medium-gray);
+        }
+        
+        .file-upload-text strong {
+            color: var(--primary-color);
+        }
+        
+        .file-name {
+            margin-top: var(--spacing-sm);
+            font-size: var(--fs-sm);
+            color: var(--success-color);
+            font-weight: var(--fw-medium);
+        }
+        
+        .visa-submit-section {
+            background: var(--off-white);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            margin-top: var(--spacing-xl);
+        }
+        
+        .visa-submit-section .form-check {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .visa-submit-section .form-check input {
+            width: 20px;
+            height: 20px;
+            margin-top: 3px;
+            cursor: pointer;
+        }
+        
+        .visa-submit-section .form-check label {
+            font-size: var(--fs-sm);
+            color: var(--dark-gray);
+            cursor: pointer;
+        }
+        
+        .visa-submit-section .form-check label a {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+        
+        .visa-info-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--off-white);
+        }
+        
+        .visa-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-xl);
+        }
+        
+        .visa-info-card {
+            background: var(--white);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .visa-info-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto var(--spacing-lg);
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: var(--fs-2xl);
+        }
+        
+        .visa-info-title {
+            font-size: var(--fs-lg);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .visa-info-desc {
+            font-size: var(--fs-sm);
+            color: var(--medium-gray);
+            margin: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .form-grid,
+            .form-grid-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .visa-info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-hero-content h1 {
+                font-size: var(--fs-3xl);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher" id="langSwitcher">
+        <button class="lang-btn active" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="ar">عربي</button>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/213549182590" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header class="header scrolled" id="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <a href="index.html" class="logo">
+                    <span class="logo-text" style="color: var(--primary-color);">TRIPHORIA</span>
+                    <span class="logo-tagline" style="color: var(--medium-gray);" data-fr="Voyages & Découvertes" data-ar="رحلات واكتشافات">Voyages & Découvertes</span>
+                </a>
+
+                <!-- Navigation -->
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Réservations" data-ar="الحجوزات">Réservations <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="hotels.html" data-fr="Hôtels" data-ar="الفنادق"><i class="fas fa-hotel"></i> Hôtels</a></li>
+                                <li><a href="flights.html" data-fr="Vols" data-ar="الرحلات الجوية"><i class="fas fa-plane"></i> Vols</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle active" data-fr="Visa" data-ar="التأشيرات">Visa <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="visa.html" data-fr="Demande de Visa" data-ar="طلب التأشيرة"><i class="fas fa-passport"></i> Demande de Visa</a></li>
+                                <li><a href="evisa.html" data-fr="eVisa Rapide" data-ar="تأشيرة إلكترونية"><i class="fas fa-bolt"></i> eVisa Rapide</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="omra.html" class="nav-link" data-fr="Omra" data-ar="العمرة">Omra</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Voyages" data-ar="الرحلات">Voyages <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="trips-algeria.html" data-fr="Algérie" data-ar="الجزائر"><i class="fas fa-flag"></i> Algérie</a></li>
+                                <li><a href="trips-international.html" data-fr="International" data-ar="دولي"><i class="fas fa-globe"></i> International</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="about.html" class="nav-link" data-fr="À Propos" data-ar="من نحن">À Propos</a></li>
+                        <li><a href="contact.html" class="nav-link" data-fr="Contact" data-ar="اتصل بنا">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Header Right -->
+                <div class="header-right">
+                    <a href="tel:213549182590" class="header-phone" style="color: var(--primary-color);">
+                        <i class="fas fa-phone" style="color: var(--secondary-color);"></i>
+                        <span>213549182590</span>
+                    </a>
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <span style="background: var(--primary-color);"></span>
+                        <span style="background: var(--primary-color);"></span>
+                        <span style="background: var(--primary-color);"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <h1 data-fr="Demande de Visa" data-ar="طلب التأشيرة">Demande de Visa</h1>
+            <p data-fr="Assistance complète pour vos demandes de visa - Schengen, USA, Canada, UK, Australie" data-ar="مساعدة كاملة لطلبات التأشيرة - شنغن، أمريكا، كندا، بريطانيا، أستراليا">Assistance complète pour vos demandes de visa - Schengen, USA, Canada, UK, Australie</p>
+            <div class="breadcrumb">
+                <a href="index.html" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+                <span>/</span>
+                <span data-fr="Demande de Visa" data-ar="طلب التأشيرة">Demande de Visa</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visa Types Section -->
+    <section class="visa-types-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Types de Visa" data-ar="أنواع التأشيرات">Types de Visa</h2>
+                <p class="section-subtitle" data-fr="Sélectionnez le type de visa dont vous avez besoin" data-ar="اختر نوع التأشيرة التي تحتاجها">Sélectionnez le type de visa dont vous avez besoin</p>
+            </div>
+            
+            <div class="visa-types-grid">
+                <!-- Schengen -->
+                <div class="visa-type-card" data-visa="schengen" onclick="selectVisaType('schengen', 'Visa Schengen')">
+                    <div class="visa-type-header">
+                        <div class="visa-type-icon">🇪🇺</div>
+                        <h3 class="visa-type-title">Visa Schengen</h3>
+                        <p class="visa-type-subtitle" data-fr="26 pays européens" data-ar="26 دولة أوروبية">26 pays européens</p>
+                    </div>
+                    <div class="visa-type-body">
+                        <ul class="visa-type-features">
+                            <li><i class="fas fa-check"></i> <span data-fr="France, Espagne, Italie, Allemagne..." data-ar="فرنسا، إسبانيا، إيطاليا، ألمانيا...">France, Espagne, Italie, Allemagne...</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Séjour jusqu'à 90 jours" data-ar="إقامة حتى 90 يوم">Séjour jusqu'à 90 jours</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Tourisme, Affaires, Visite familiale" data-ar="سياحة، أعمال، زيارة عائلية">Tourisme, Affaires, Visite familiale</span></li>
+                        </ul>
+                        <button class="btn btn-primary btn-block" data-fr="Demander ce Visa" data-ar="طلب هذه التأشيرة">Demander ce Visa</button>
+                    </div>
+                </div>
+
+                <!-- UK -->
+                <div class="visa-type-card" data-visa="uk" onclick="selectVisaType('uk', 'Visa Royaume-Uni')">
+                    <div class="visa-type-header" style="background: linear-gradient(135deg, #1a2a6c, #b21f1f);">
+                        <div class="visa-type-icon">🇬🇧</div>
+                        <h3 class="visa-type-title">Visa Royaume-Uni</h3>
+                        <p class="visa-type-subtitle" data-fr="UK & Irlande du Nord" data-ar="بريطانيا وأيرلندا الشمالية">UK & Irlande du Nord</p>
+                    </div>
+                    <div class="visa-type-body">
+                        <ul class="visa-type-features">
+                            <li><i class="fas fa-check"></i> <span data-fr="Londres, Manchester, Edinburgh..." data-ar="لندن، مانشستر، إدنبرة...">Londres, Manchester, Edinburgh...</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Visa touristique & Étudiant" data-ar="تأشيرة سياحية وطالب">Visa touristique & Étudiant</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Délai de traitement: 3-4 semaines" data-ar="مدة المعالجة: 3-4 أسابيع">Délai de traitement: 3-4 semaines</span></li>
+                        </ul>
+                        <button class="btn btn-primary btn-block" data-fr="Demander ce Visa" data-ar="طلب هذه التأشيرة">Demander ce Visa</button>
+                    </div>
+                </div>
+
+                <!-- USA -->
+                <div class="visa-type-card" data-visa="usa" onclick="selectVisaType('usa', 'Visa États-Unis')">
+                    <div class="visa-type-header" style="background: linear-gradient(135deg, #002868, #bf0a30);">
+                        <div class="visa-type-icon">🇺🇸</div>
+                        <h3 class="visa-type-title">Visa États-Unis</h3>
+                        <p class="visa-type-subtitle" data-fr="USA - B1/B2 Tourist" data-ar="أمريكا - B1/B2 سياحي">USA - B1/B2 Tourist</p>
+                    </div>
+                    <div class="visa-type-body">
+                        <ul class="visa-type-features">
+                            <li><i class="fas fa-check"></i> <span data-fr="New York, Los Angeles, Miami..." data-ar="نيويورك، لوس أنجلوس، ميامي...">New York, Los Angeles, Miami...</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Entretien à l'ambassade requis" data-ar="مقابلة بالسفارة مطلوبة">Entretien à l'ambassade requis</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Assistance DS-160 & préparation" data-ar="مساعدة DS-160 والتحضير">Assistance DS-160 & préparation</span></li>
+                        </ul>
+                        <button class="btn btn-primary btn-block" data-fr="Demander ce Visa" data-ar="طلب هذه التأشيرة">Demander ce Visa</button>
+                    </div>
+                </div>
+
+                <!-- Canada -->
+                <div class="visa-type-card" data-visa="canada" onclick="selectVisaType('canada', 'Visa Canada')">
+                    <div class="visa-type-header" style="background: linear-gradient(135deg, #d52b1e, #ff0000);">
+                        <div class="visa-type-icon">🇨🇦</div>
+                        <h3 class="visa-type-title">Visa Canada</h3>
+                        <p class="visa-type-subtitle" data-fr="Visa touriste & résidence" data-ar="تأشيرة سياحية وإقامة">Visa touriste & résidence</p>
+                    </div>
+                    <div class="visa-type-body">
+                        <ul class="visa-type-features">
+                            <li><i class="fas fa-check"></i> <span data-fr="Toronto, Montréal, Vancouver..." data-ar="تورنتو، مونتريال، فانكوفر...">Toronto, Montréal, Vancouver...</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Visa touristique & Étudiant" data-ar="تأشيرة سياحية وطالب">Visa touristique & Étudiant</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Biométrie requise" data-ar="البصمة البيومترية مطلوبة">Biométrie requise</span></li>
+                        </ul>
+                        <button class="btn btn-primary btn-block" data-fr="Demander ce Visa" data-ar="طلب هذه التأشيرة">Demander ce Visa</button>
+                    </div>
+                </div>
+
+                <!-- Australia -->
+                <div class="visa-type-card" data-visa="australia" onclick="selectVisaType('australia', 'Visa Australie')">
+                    <div class="visa-type-header" style="background: linear-gradient(135deg, #00008B, #002366);">
+                        <div class="visa-type-icon">🇦🇺</div>
+                        <h3 class="visa-type-title">Visa Australie</h3>
+                        <p class="visa-type-subtitle" data-fr="eVisitor & Tourist Visa" data-ar="تأشيرة إلكترونية وسياحية">eVisitor & Tourist Visa</p>
+                    </div>
+                    <div class="visa-type-body">
+                        <ul class="visa-type-features">
+                            <li><i class="fas fa-check"></i> <span data-fr="Sydney, Melbourne, Brisbane..." data-ar="سيدني، ملبورن، بريزبان...">Sydney, Melbourne, Brisbane...</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Visa touriste & Working Holiday" data-ar="تأشيرة سياحية وعمل">Visa touriste & Working Holiday</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Traitement en ligne" data-ar="معالجة عبر الإنترنت">Traitement en ligne</span></li>
+                        </ul>
+                        <button class="btn btn-primary btn-block" data-fr="Demander ce Visa" data-ar="طلب هذه التأشيرة">Demander ce Visa</button>
+                    </div>
+                </div>
+
+                <!-- Other -->
+                <div class="visa-type-card" data-visa="other" onclick="selectVisaType('other', 'Autre Visa')">
+                    <div class="visa-type-header" style="background: linear-gradient(135deg, #2d4a7c, #1a2a4a);">
+                        <div class="visa-type-icon">🌍</div>
+                        <h3 class="visa-type-title" data-fr="Autres Destinations" data-ar="وجهات أخرى">Autres Destinations</h3>
+                        <p class="visa-type-subtitle" data-fr="Asie, Afrique, Amérique Latine..." data-ar="آسيا، أفريقيا، أمريكا اللاتينية...">Asie, Afrique, Amérique Latine...</p>
+                    </div>
+                    <div class="visa-type-body">
+                        <ul class="visa-type-features">
+                            <li><i class="fas fa-check"></i> <span data-fr="Japon, Chine, Brésil, Afrique du Sud..." data-ar="اليابان، الصين، البرازيل، جنوب أفريقيا...">Japon, Chine, Brésil, Afrique du Sud...</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Consultez-nous pour toute destination" data-ar="استشرنا لأي وجهة">Consultez-nous pour toute destination</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Service personnalisé" data-ar="خدمة مخصصة">Service personnalisé</span></li>
+                        </ul>
+                        <button class="btn btn-primary btn-block" data-fr="Demander ce Visa" data-ar="طلب هذه التأشيرة">Demander ce Visa</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visa Application Form Section -->
+    <section class="visa-application-section" id="visaApplicationForm">
+        <div class="container">
+            <div class="visa-form-container">
+                <div class="visa-form-header">
+                    <h2 data-fr="Formulaire de Demande de Visa" data-ar="نموذج طلب التأشيرة">Formulaire de Demande de Visa</h2>
+                    <p data-fr="Remplissez ce formulaire avec précision. Nous vous contacterons sous 24h." data-ar="املأ هذا النموذج بدقة. سنتواصل معك خلال 24 ساعة.">Remplissez ce formulaire avec précision. Nous vous contacterons sous 24h.</p>
+                </div>
+                
+                <div class="visa-form-body">
+                    <form id="fullVisaForm">
+                        <!-- Hidden field for visa type -->
+                        <input type="hidden" name="visaType" id="selectedVisaType" value="">
+                        
+                        <!-- Section 1: Personal Identity -->
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <div class="form-section-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <h3 class="form-section-title">
+                                    <span class="form-section-number">1</span>
+                                    <span data-fr="Identité Personnelle" data-ar="الهوية الشخصية">Identité Personnelle</span>
+                                </h3>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label data-fr="Prénom" data-ar="الاسم">Prénom <span class="required">*</span></label>
+                                    <input type="text" name="firstName" required placeholder="Votre prénom">
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Nom de Famille" data-ar="اللقب">Nom de Famille <span class="required">*</span></label>
+                                    <input type="text" name="lastName" required placeholder="Votre nom de famille">
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Genre" data-ar="الجنس">Genre <span class="required">*</span></label>
+                                    <select name="gender" required>
+                                        <option value="" data-fr="Sélectionner" data-ar="اختر">Sélectionner</option>
+                                        <option value="male" data-fr="Homme" data-ar="ذكر">Homme</option>
+                                        <option value="female" data-fr="Femme" data-ar="أنثى">Femme</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Date de Naissance" data-ar="تاريخ الميلاد">Date de Naissance <span class="required">*</span></label>
+                                    <input type="date" name="birthDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Lieu de Naissance" data-ar="مكان الميلاد">Lieu de Naissance <span class="required">*</span></label>
+                                    <input type="text" name="birthPlace" required placeholder="Ville, Pays">
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Situation Matrimoniale" data-ar="الحالة الاجتماعية">Situation Matrimoniale <span class="required">*</span></label>
+                                    <select name="maritalStatus" required>
+                                        <option value="" data-fr="Sélectionner" data-ar="اختر">Sélectionner</option>
+                                        <option value="single" data-fr="Célibataire" data-ar="أعزب/عزباء">Célibataire</option>
+                                        <option value="married" data-fr="Marié(e)" data-ar="متزوج(ة)">Marié(e)</option>
+                                        <option value="divorced" data-fr="Divorcé(e)" data-ar="مطلق(ة)">Divorcé(e)</option>
+                                        <option value="widowed" data-fr="Veuf/Veuve" data-ar="أرمل(ة)">Veuf/Veuve</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 2: Contact & Residence -->
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <div class="form-section-icon">
+                                    <i class="fas fa-home"></i>
+                                </div>
+                                <h3 class="form-section-title">
+                                    <span class="form-section-number">2</span>
+                                    <span data-fr="Contact & Résidence" data-ar="الاتصال والإقامة">Contact & Résidence</span>
+                                </h3>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label data-fr="Adresse Actuelle" data-ar="العنوان الحالي">Adresse Actuelle <span class="required">*</span></label>
+                                    <input type="text" name="address" required placeholder="Numéro, Rue, Ville, Code Postal">
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Numéro de Téléphone" data-ar="رقم الهاتف">Numéro de Téléphone <span class="required">*</span></label>
+                                    <input type="tel" name="phone" required placeholder="+213 XXX XXX XXX">
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Adresse Email" data-ar="البريد الإلكتروني">Adresse Email <span class="required">*</span></label>
+                                    <input type="email" name="email" required placeholder="votre@email.com">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 3: Travel Information -->
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <div class="form-section-icon">
+                                    <i class="fas fa-plane-departure"></i>
+                                </div>
+                                <h3 class="form-section-title">
+                                    <span class="form-section-number">3</span>
+                                    <span data-fr="Informations de Voyage" data-ar="معلومات السفر">Informations de Voyage</span>
+                                </h3>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label data-fr="Pays de Destination" data-ar="بلد الوجهة">Pays de Destination <span class="required">*</span></label>
+                                    <input type="text" name="destinationCountry" required placeholder="Ex: France, USA...">
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Objet du Voyage" data-ar="غرض السفر">Objet du Voyage <span class="required">*</span></label>
+                                    <select name="travelPurpose" required>
+                                        <option value="" data-fr="Sélectionner" data-ar="اختر">Sélectionner</option>
+                                        <option value="tourism" data-fr="Tourisme" data-ar="سياحة">Tourisme</option>
+                                        <option value="business" data-fr="Affaires" data-ar="أعمال">Affaires</option>
+                                        <option value="study" data-fr="Études" data-ar="دراسة">Études</option>
+                                        <option value="family" data-fr="Visite Familiale" data-ar="زيارة عائلية">Visite Familiale</option>
+                                        <option value="medical" data-fr="Soins Médicaux" data-ar="علاج طبي">Soins Médicaux</option>
+                                        <option value="work" data-fr="Travail" data-ar="عمل">Travail</option>
+                                        <option value="other" data-fr="Autre" data-ar="آخر">Autre</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Date d'Arrivée Prévue" data-ar="تاريخ الوصول المتوقع">Date d'Arrivée Prévue <span class="required">*</span></label>
+                                    <input type="date" name="arrivalDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Date de Départ Prévue" data-ar="تاريخ المغادرة المتوقع">Date de Départ Prévue <span class="required">*</span></label>
+                                    <input type="date" name="departureDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Durée du Séjour (jours)" data-ar="مدة الإقامة (أيام)">Durée du Séjour (jours) <span class="required">*</span></label>
+                                    <input type="number" name="stayDuration" required min="1" max="365" placeholder="Ex: 15">
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Avez-vous déjà visité ce pays?" data-ar="هل سبق لك زيارة هذا البلد؟">Avez-vous déjà visité ce pays?</label>
+                                    <select name="previousVisit">
+                                        <option value="no" data-fr="Non" data-ar="لا">Non</option>
+                                        <option value="yes" data-fr="Oui" data-ar="نعم">Oui</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 4: Employment & Financial -->
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <div class="form-section-icon">
+                                    <i class="fas fa-briefcase"></i>
+                                </div>
+                                <h3 class="form-section-title">
+                                    <span class="form-section-number">4</span>
+                                    <span data-fr="Situation Professionnelle & Financière" data-ar="الوضع المهني والمالي">Situation Professionnelle & Financière</span>
+                                </h3>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label data-fr="Situation Professionnelle" data-ar="الوضع المهني">Situation Professionnelle <span class="required">*</span></label>
+                                    <select name="employmentStatus" required>
+                                        <option value="" data-fr="Sélectionner" data-ar="اختر">Sélectionner</option>
+                                        <option value="employed" data-fr="Employé(e)" data-ar="موظف(ة)">Employé(e)</option>
+                                        <option value="self-employed" data-fr="Travailleur Indépendant" data-ar="عامل مستقل">Travailleur Indépendant</option>
+                                        <option value="business-owner" data-fr="Chef d'Entreprise" data-ar="صاحب عمل">Chef d'Entreprise</option>
+                                        <option value="student" data-fr="Étudiant(e)" data-ar="طالب(ة)">Étudiant(e)</option>
+                                        <option value="retired" data-fr="Retraité(e)" data-ar="متقاعد(ة)">Retraité(e)</option>
+                                        <option value="unemployed" data-fr="Sans Emploi" data-ar="بدون عمل">Sans Emploi</option>
+                                        <option value="other" data-fr="Autre" data-ar="آخر">Autre</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Nom de l'Employeur / Entreprise" data-ar="اسم صاحب العمل / الشركة">Nom de l'Employeur / Entreprise</label>
+                                    <input type="text" name="employerName" placeholder="Nom de votre employeur">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label data-fr="Informations Complémentaires" data-ar="معلومات إضافية">Informations Complémentaires</label>
+                                    <textarea name="additionalInfo" rows="3" placeholder="Toute information supplémentaire pertinente pour votre demande..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 5: Document Upload -->
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <div class="form-section-icon">
+                                    <i class="fas fa-file-upload"></i>
+                                </div>
+                                <h3 class="form-section-title">
+                                    <span class="form-section-number">5</span>
+                                    <span data-fr="Documents Requis" data-ar="الوثائق المطلوبة">Documents Requis</span>
+                                </h3>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label data-fr="Passeport (PDF ou Image)" data-ar="جواز السفر (PDF أو صورة)">Passeport (PDF ou Image) <span class="required">*</span></label>
+                                    <div class="file-upload">
+                                        <input type="file" name="passport" id="passportFile" accept=".pdf,.jpg,.jpeg,.png" required onchange="showFileName(this, 'passportFileName')">
+                                        <div class="file-upload-icon">
+                                            <i class="fas fa-passport"></i>
+                                        </div>
+                                        <p class="file-upload-text" data-fr="Glissez votre fichier ici ou <strong>cliquez pour parcourir</strong>" data-ar="اسحب ملفك هنا أو <strong>انقر للتصفح</strong>">Glissez votre fichier ici ou <strong>cliquez pour parcourir</strong></p>
+                                        <p class="file-upload-text">PDF, JPG, PNG (Max 5MB)</p>
+                                        <p class="file-name" id="passportFileName"></p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label data-fr="Photo d'Identité" data-ar="صورة شخصية">Photo d'Identité <span class="required">*</span></label>
+                                    <div class="file-upload">
+                                        <input type="file" name="photo" id="photoFile" accept=".jpg,.jpeg,.png" required onchange="showFileName(this, 'photoFileName')">
+                                        <div class="file-upload-icon">
+                                            <i class="fas fa-image"></i>
+                                        </div>
+                                        <p class="file-upload-text" data-fr="Photo format passeport (fond blanc)" data-ar="صورة بحجم جواز السفر (خلفية بيضاء)">Photo format passeport (fond blanc)</p>
+                                        <p class="file-upload-text">JPG, PNG (Max 2MB)</p>
+                                        <p class="file-name" id="photoFileName"></p>
+                                    </div>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label data-fr="Autres Documents (Optionnel)" data-ar="وثائق أخرى (اختياري)">Autres Documents (Optionnel)</label>
+                                    <div class="file-upload">
+                                        <input type="file" name="otherDocs" id="otherDocsFile" accept=".pdf,.jpg,.jpeg,.png" multiple onchange="showFileName(this, 'otherDocsFileName')">
+                                        <div class="file-upload-icon">
+                                            <i class="fas fa-folder-open"></i>
+                                        </div>
+                                        <p class="file-upload-text" data-fr="Relevés bancaires, réservations, attestations..." data-ar="كشوف بنكية، حجوزات، شهادات...">Relevés bancaires, réservations, attestations...</p>
+                                        <p class="file-upload-text">PDF, JPG, PNG (Max 10MB)</p>
+                                        <p class="file-name" id="otherDocsFileName"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Section -->
+                        <div class="visa-submit-section">
+                            <div class="form-check">
+                                <input type="checkbox" id="termsCheck" name="terms" required>
+                                <label for="termsCheck" data-fr="J'accepte les <a href='terms.html'>conditions générales</a> et la <a href='privacy.html'>politique de confidentialité</a>. Je certifie que les informations fournies sont exactes." data-ar="أوافق على <a href='terms.html'>الشروط والأحكام</a> و<a href='privacy.html'>سياسة الخصوصية</a>. أؤكد أن المعلومات المقدمة صحيحة.">J'accepte les <a href="terms.html">conditions générales</a> et la <a href="privacy.html">politique de confidentialité</a>. Je certifie que les informations fournies sont exactes.</label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fab fa-whatsapp"></i>
+                                <span data-fr="Envoyer ma Demande via WhatsApp" data-ar="إرسال طلبي عبر واتساب">Envoyer ma Demande via WhatsApp</span>
+                            </button>
+                            
+                            <p style="text-align: center; margin-top: var(--spacing-md); font-size: var(--fs-sm); color: var(--medium-gray);">
+                                <i class="fas fa-lock"></i>
+                                <span data-fr="Vos données sont sécurisées et ne seront jamais partagées." data-ar="بياناتك آمنة ولن تتم مشاركتها أبداً.">Vos données sont sécurisées et ne seront jamais partagées.</span>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visa Info Section -->
+    <section class="visa-info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Comment Ça Marche?" data-ar="كيف يعمل؟">Comment Ça Marche?</h2>
+                <p class="section-subtitle" data-fr="Processus simple en 3 étapes" data-ar="عملية بسيطة في 3 خطوات">Processus simple en 3 étapes</p>
+            </div>
+            
+            <div class="visa-info-grid">
+                <div class="visa-info-card">
+                    <div class="visa-info-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="visa-info-title" data-fr="1. Remplissez le Formulaire" data-ar="1. املأ النموذج">1. Remplissez le Formulaire</h3>
+                    <p class="visa-info-desc" data-fr="Complétez le formulaire avec vos informations personnelles et téléchargez vos documents." data-ar="أكمل النموذج بمعلوماتك الشخصية وحمّل وثائقك.">Complétez le formulaire avec vos informations personnelles et téléchargez vos documents.</p>
+                </div>
+                <div class="visa-info-card">
+                    <div class="visa-info-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3 class="visa-info-title" data-fr="2. Consultation Gratuite" data-ar="2. استشارة مجانية">2. Consultation Gratuite</h3>
+                    <p class="visa-info-desc" data-fr="Notre équipe examine votre dossier et vous contacte sous 24h pour discuter des détails." data-ar="فريقنا يفحص ملفك ويتواصل معك خلال 24 ساعة لمناقشة التفاصيل.">Notre équipe examine votre dossier et vous contacte sous 24h pour discuter des détails.</p>
+                </div>
+                <div class="visa-info-card">
+                    <div class="visa-info-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 class="visa-info-title" data-fr="3. Obtention du Visa" data-ar="3. الحصول على التأشيرة">3. Obtention du Visa</h3>
+                    <p class="visa-info-desc" data-fr="Nous gérons tout le processus et vous accompagnons jusqu'à l'obtention de votre visa." data-ar="نحن ندير العملية بأكملها ونرافقك حتى الحصول على تأشيرتك.">Nous gérons tout le processus et vous accompagnons jusqu'à l'obtention de votre visa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-logo">TRIPHORIA</h3>
+                    <p class="footer-about" data-fr="Votre partenaire de confiance pour des voyages inoubliables." data-ar="شريكك الموثوق لرحلات لا تُنسى.">Votre partenaire de confiance pour des voyages inoubliables.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title" data-fr="Liens Rapides" data-ar="روابط سريعة">Liens Rapides</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+                        <li><a href="visa.html" data-fr="Visa" data-ar="التأشيرات">Visa</a></li>
+                        <li><a href="evisa.html" data-fr="eVisa" data-ar="تأشيرة إلكترونية">eVisa</a></li>
+                        <li><a href="omra.html" data-fr="Omra" data-ar="العمرة">Omra</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title" data-fr="Services" data-ar="خدمات">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="hotels.html" data-fr="Hôtels" data-ar="الفنادق">Hôtels</a></li>
+                        <li><a href="flights.html" data-fr="Vols" data-ar="الرحلات الجوية">Vols</a></li>
+                        <li><a href="trips-algeria.html" data-fr="Voyages Algérie" data-ar="رحلات الجزائر">Voyages Algérie</a></li>
+                        <li><a href="trips-international.html" data-fr="Voyages International" data-ar="رحلات دولية">Voyages International</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title" data-fr="Contact" data-ar="اتصل بنا">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 420 Rue Oued Kouba, Annaba, 23000</li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:213549182590">213549182590</a></li>
+                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/213549182590">213549182590</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:KMEBARKI889@GMAIL.COM">KMEBARKI889@GMAIL.COM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 TRIPHORIA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+    
+    <!-- Page Specific JavaScript -->
+    <script>
+        // Select visa type
+        function selectVisaType(type, name) {
+            // Update hidden field
+            document.getElementById('selectedVisaType').value = name;
+            
+            // Update card styles
+            document.querySelectorAll('.visa-type-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.querySelector(`[data-visa="${type}"]`).classList.add('selected');
+            
+            // Scroll to form
+            document.getElementById('visaApplicationForm').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+        
+        // Show file name after upload
+        function showFileName(input, targetId) {
+            const target = document.getElementById(targetId);
+            if (input.files && input.files.length > 0) {
+                if (input.files.length === 1) {
+                    target.textContent = '✓ ' + input.files[0].name;
+                } else {
+                    target.textContent = '✓ ' + input.files.length + ' fichiers sélectionnés';
+                }
+            } else {
+                target.textContent = '';
+            }
+        }
+        
+        // Handle form submission
+        document.getElementById('fullVisaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            
+            // Build WhatsApp message
+            let message = `🛂 *NOUVELLE DEMANDE DE VISA*\n\n`;
+            message += `📋 *Type de Visa:* ${formData.get('visaType') || 'Non spécifié'}\n\n`;
+            
+            message += `👤 *IDENTITÉ PERSONNELLE*\n`;
+            message += `• Prénom: ${formData.get('firstName')}\n`;
+            message += `• Nom: ${formData.get('lastName')}\n`;
+            message += `• Genre: ${formData.get('gender')}\n`;
+            message += `• Date de naissance: ${formData.get('birthDate')}\n`;
+            message += `• Lieu de naissance: ${formData.get('birthPlace')}\n`;
+            message += `• Situation matrimoniale: ${formData.get('maritalStatus')}\n\n`;
+            
+            message += `📍 *CONTACT & RÉSIDENCE*\n`;
+            message += `• Adresse: ${formData.get('address')}\n`;
+            message += `• Téléphone: ${formData.get('phone')}\n`;
+            message += `• Email: ${formData.get('email')}\n\n`;
+            
+            message += `✈️ *INFORMATIONS DE VOYAGE*\n`;
+            message += `• Pays de destination: ${formData.get('destinationCountry')}\n`;
+            message += `• Objet du voyage: ${formData.get('travelPurpose')}\n`;
+            message += `• Date d'arrivée: ${formData.get('arrivalDate')}\n`;
+            message += `• Date de départ: ${formData.get('departureDate')}\n`;
+            message += `• Durée du séjour: ${formData.get('stayDuration')} jours\n`;
+            message += `• Visite précédente: ${formData.get('previousVisit')}\n\n`;
+            
+            message += `💼 *SITUATION PROFESSIONNELLE*\n`;
+            message += `• Statut: ${formData.get('employmentStatus')}\n`;
+            message += `• Employeur: ${formData.get('employerName') || 'Non spécifié'}\n`;
+            message += `• Infos complémentaires: ${formData.get('additionalInfo') || 'Aucune'}\n\n`;
+            
+            message += `📎 *Documents joints à envoyer séparément*\n\n`;
+            message += `---\n_Demande envoyée depuis TRIPHORIA_`;
+            
+            // Encode and send to WhatsApp
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/213549182590?text=${encodedMessage}`, '_blank');
+            
+            // Show success notification
+            alert('Votre demande a été préparée! Veuillez envoyer les documents via WhatsApp après le message.');
+        });
+        
+        // Set min date for travel dates
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelector('input[name="arrivalDate"]').min = today;
+            document.querySelector('input[name="departureDate"]').min = today;
+            
+            // Link arrival and departure dates
+            document.querySelector('input[name="arrivalDate"]').addEventListener('change', function() {
+                document.querySelector('input[name="departureDate"]').min = this.value;
+            });
+        });
+    </script>
+</body>
+</html>

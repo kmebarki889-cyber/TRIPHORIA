@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="À propos de TRIPHORIA - Agence de voyage professionnelle en Algérie. Notre mission, notre vision et notre équipe.">
+    <title>À Propos - TRIPHORIA</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Page Specific CSS -->
+    <style>
+        .about-hero {
+            height: 60vh;
+            min-height: 450px;
+            background: linear-gradient(rgba(26, 42, 74, 0.8), rgba(26, 42, 74, 0.9)), 
+                        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .story-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--white);
+        }
+        
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-3xl);
+            align-items: center;
+        }
+        
+        .story-text h2 {
+            font-size: var(--fs-3xl);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .story-text p {
+            color: var(--medium-gray);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .story-image {
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .story-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .mission-vision {
+            padding: var(--spacing-4xl) 0;
+            background: var(--off-white);
+        }
+        
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-2xl);
+        }
+        
+        .mv-card {
+            background: var(--white);
+            padding: var(--spacing-2xl);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mv-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient-primary);
+        }
+        
+        .mv-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: var(--fs-2xl);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .mv-title {
+            font-size: var(--fs-2xl);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .mv-text {
+            color: var(--medium-gray);
+            line-height: 1.8;
+        }
+        
+        .values-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--white);
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-xl);
+        }
+        
+        .value-card {
+            text-align: center;
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            transition: var(--transition-base);
+            border: 2px solid var(--light-gray);
+        }
+        
+        .value-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--spacing-md);
+            background: var(--off-white);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--fs-2xl);
+            color: var(--primary-color);
+            transition: var(--transition-base);
+        }
+        
+        .value-card:hover .value-icon {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .team-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--gradient-primary);
+            color: var(--white);
+        }
+        
+        .team-intro {
+            max-width: 800px;
+            margin: 0 auto var(--spacing-3xl);
+            text-align: center;
+        }
+        
+        .team-intro h2 {
+            color: var(--white);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .team-intro p {
+            font-size: var(--fs-lg);
+            opacity: 0.9;
+        }
+        
+        .team-highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-xl);
+        }
+        
+        .team-highlight {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: var(--spacing-2xl);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .team-highlight-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--spacing-lg);
+            background: var(--secondary-color);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--fs-2xl);
+        }
+        
+        .team-highlight h3 {
+            color: var(--white);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .team-highlight p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .stats-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--white);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-2xl);
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: var(--spacing-xl);
+        }
+        
+        .stat-number {
+            font-size: var(--fs-5xl);
+            font-weight: var(--fw-extrabold);
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-sm);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: var(--fs-lg);
+            color: var(--medium-gray);
+            font-weight: var(--fw-medium);
+        }
+        
+        .partners-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--off-white);
+        }
+        
+        .partners-logos {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: var(--spacing-2xl);
+            align-items: center;
+        }
+        
+        .partner-logo {
+            background: var(--white);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 120px;
+            transition: var(--transition-base);
+            filter: grayscale(100%);
+            opacity: 0.6;
+        }
+        
+        .partner-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .cta-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--gradient-primary);
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .cta-content h2 {
+            color: var(--white);
+            font-size: var(--fs-4xl);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .cta-content p {
+            font-size: var(--fs-xl);
+            margin-bottom: var(--spacing-2xl);
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 992px) {
+            .story-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .mv-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .team-highlights {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .partners-logos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher" id="langSwitcher">
+        <button class="lang-btn active" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="ar">عربي</button>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/213549182590" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-text">TRIPHORIA</span>
+                    <span class="logo-tagline" data-fr="Voyages & Découvertes" data-ar="رحلات واكتشافات">Voyages & Découvertes</span>
+                </a>
+
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Réservations" data-ar="الحجوزات">Réservations <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="hotels.html"><i class="fas fa-hotel"></i> Hôtels</a></li>
+                                <li><a href="flights.html"><i class="fas fa-plane"></i> Vols</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Visa" data-ar="التأشيرات">Visa <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="visa.html"><i class="fas fa-passport"></i> Demande de Visa</a></li>
+                                <li><a href="evisa.html"><i class="fas fa-bolt"></i> eVisa Rapide</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="omra.html" class="nav-link" data-fr="Omra" data-ar="العمرة">Omra</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Voyages" data-ar="الرحلات">Voyages <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="trips-algeria.html"><i class="fas fa-flag"></i> Algérie</a></li>
+                                <li><a href="trips-international.html"><i class="fas fa-globe"></i> International</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="about.html" class="nav-link active">À Propos</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-right">
+                    <a href="tel:213549182590" class="header-phone">
+                        <i class="fas fa-phone"></i>
+                        <span>213549182590</span>
+                    </a>
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-fr="À Propos de TRIPHORIA" data-ar="عن تريفوريا">À Propos de TRIPHORIA</h1>
+                <p data-fr="Votre partenaire de confiance pour des voyages inoubliables depuis 2010" data-ar="شريكك الموثوق لرحلات لا تُنسى منذ 2010">Votre partenaire de confiance pour des voyages inoubliables depuis 2010</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="story-section">
+        <div class="container">
+            <div class="story-content">
+                <div class="story-text">
+                    <h2 data-fr="Notre Histoire" data-ar="قصتنا">Notre Histoire</h2>
+                    <p data-fr="TRIPHORIA est née de la passion de deux entrepreneurs visionnaires qui rêvaient de révolutionner l'industrie du voyage en Algérie. Avec une vision claire et une détermination sans faille, nous avons bâti une agence qui place l'expérience client au cœur de chaque décision." data-ar="ولدت تريفوريا من شغف رائدي أعمال ذوي رؤية حلموا بإحداث ثورة في صناعة السفر في الجزائر. برؤية واضحة وعزيمة لا تتزعزع، بنينا وكالة تضع تجربة العميل في قلب كل قرار.">TRIPHORIA est née de la passion de deux entrepreneurs visionnaires qui rêvaient de révolutionner l'industrie du voyage en Algérie. Avec une vision claire et une détermination sans faille, nous avons bâti une agence qui place l'expérience client au cœur de chaque décision.</p>
+                    
+                    <p data-fr="Depuis nos débuts modestes en 2010, nous avons grandi pour devenir l'une des agences de voyage les plus respectées et innovantes en Algérie. Notre succès repose sur trois piliers fondamentaux : l'excellence du service, l'innovation constante et l'engagement envers nos clients." data-ar="منذ بداياتنا المتواضعة في 2010، نمونا لنصبح واحدة من وكالات السفر الأكثر احتراماً وابتكاراً في الجزائر. يعتمد نجاحنا على ثلاث ركائز أساسية: التميز في الخدمة، الابتكار المستمر والالتزام تجاه عملائنا.">Depuis nos débuts modestes en 2010, nous avons grandi pour devenir l'une des agences de voyage les plus respectées et innovantes en Algérie. Notre succès repose sur trois piliers fondamentaux : l'excellence du service, l'innovation constante et l'engagement envers nos clients.</p>
+                    
+                    <p data-fr="Aujourd'hui, nous sommes fiers de servir des milliers de voyageurs chaque année, les aidant à découvrir le monde et à créer des souvenirs inoubliables. Notre équipe de professionnels passionnés travaille sans relâche pour transformer vos rêves de voyage en réalité." data-ar="اليوم، نحن فخورون بخدمة آلاف المسافرين كل عام، مساعدتهم على اكتشاف العالم وخلق ذكريات لا تُنسى. يعمل فريقنا من المحترفين الشغوفين بلا كلل لتحويل أحلام سفرك إلى حقيقة.">Aujourd'hui, nous sommes fiers de servir des milliers de voyageurs chaque année, les aidant à découvrir le monde et à créer des souvenirs inoubliables. Notre équipe de professionnels passionnés travaille sans relâche pour transformer vos rêves de voyage en réalité.</p>
+                </div>
+                <div class="story-image">
+                    <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600" alt="TRIPHORIA Team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="mission-vision">
+        <div class="container">
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="mv-title" data-fr="Notre Mission" data-ar="مهمتنا">Notre Mission</h3>
+                    <p class="mv-text" data-fr="Rendre le voyage accessible à tous en offrant des services de qualité exceptionnelle à des prix compétitifs. Nous nous engageons à créer des expériences de voyage personnalisées qui dépassent les attentes de nos clients, tout en maintenant les plus hauts standards de professionnalisme et d'intégrité." data-ar="جعل السفر في متناول الجميع من خلال تقديم خدمات ذات جودة استثنائية بأسعار تنافسية. نحن ملتزمون بخلق تجارب سفر مخصصة تتجاوز توقعات عملائنا، مع الحفاظ على أعلى معايير الاحترافية والنزاهة.">Rendre le voyage accessible à tous en offrant des services de qualité exceptionnelle à des prix compétitifs. Nous nous engageons à créer des expériences de voyage personnalisées qui dépassent les attentes de nos clients, tout en maintenant les plus hauts standards de professionnalisme et d'intégrité.</p>
+                </div>
+                
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 class="mv-title" data-fr="Notre Vision" data-ar="رؤيتنا">Notre Vision</h3>
+                    <p class="mv-text" data-fr="Devenir la référence incontournable du voyage en Algérie et au Maghreb, reconnue pour son innovation, sa fiabilité et son excellence du service. Nous aspirons à connecter les cultures, élargir les horizons et enrichir la vie de nos clients à travers des expériences de voyage exceptionnelles." data-ar="أن نصبح المرجع الذي لا غنى عنه للسفر في الجزائر والمغرب العربي، معروفين بالابتكار والموثوقية وتميز الخدمة. نطمح إلى ربط الثقافات، توسيع الآفاق وإثراء حياة عملائنا من خلال تجارب سفر استثنائية.">Devenir la référence incontournable du voyage en Algérie et au Maghreb, reconnue pour son innovation, sa fiabilité et son excellence du service. Nous aspirons à connecter les cultures, élargir les horizons et enrichir la vie de nos clients à travers des expériences de voyage exceptionnelles.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Values -->
+    <section class="values-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Nos Valeurs" data-ar="قيمنا">Nos Valeurs</h2>
+                <p class="section-subtitle" data-fr="Les principes qui guident chacune de nos actions" data-ar="المبادئ التي توجه كل أفعالنا">Les principes qui guident chacune de nos actions</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 data-fr="Passion" data-ar="الشغف">Passion</h3>
+                    <p data-fr="Nous aimons ce que nous faisons et cela se reflète dans chaque service" data-ar="نحب ما نفعله وينعكس ذلك في كل خدمة">Nous aimons ce que nous faisons et cela se reflète dans chaque service</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 data-fr="Intégrité" data-ar="النزاهة">Intégrité</h3>
+                    <p data-fr="Transparence et honnêteté dans toutes nos interactions" data-ar="الشفافية والصدق في جميع تعاملاتنا">Transparence et honnêteté dans toutes nos interactions</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 data-fr="Excellence" data-ar="التميز">Excellence</h3>
+                    <p data-fr="Nous visons toujours la perfection dans chaque détail" data-ar="نسعى دائماً للكمال في كل التفاصيل">Nous visons toujours la perfection dans chaque détail</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 data-fr="Innovation" data-ar="الابتكار">Innovation</h3>
+                    <p data-fr="Toujours à la recherche de meilleures solutions pour nos clients" data-ar="دائماً نبحث عن حلول أفضل لعملائنا">Toujours à la recherche de meilleures solutions pour nos clients</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <div class="team-intro">
+                <h2 data-fr="Notre Équipe" data-ar="فريقنا">Notre Équipe</h2>
+                <p data-fr="Une équipe de deux professionnels passionnés qui pensent comme de grands entrepreneurs. Nous combinons expertise, vision stratégique et dévouement pour offrir un service exceptionnel." data-ar="فريق من محترفين شغوفين يفكرون كرواد أعمال كبار. نجمع بين الخبرة، الرؤية الاستراتيجية والتفاني لتقديم خدمة استثنائية.">Une équipe de deux professionnels passionnés qui pensent comme de grands entrepreneurs. Nous combinons expertise, vision stratégique et dévouement pour offrir un service exceptionnel.</p>
+            </div>
+            
+            <div class="team-highlights">
+                <div class="team-highlight">
+                    <div class="team-highlight-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 data-fr="Mentalité Entrepreneuriale" data-ar="عقلية ريادية">Mentalité Entrepreneuriale</h3>
+                    <p data-fr="Nous pensons et agissons comme des entrepreneurs, toujours à l'affût des opportunités pour améliorer nos services et créer de la valeur pour nos clients." data-ar="نفكر ونتصرف كرواد أعمال، دائماً نبحث عن فرص لتحسين خدماتنا وخلق قيمة لعملائنا.">Nous pensons et agissons comme des entrepreneurs, toujours à l'affût des opportunités pour améliorer nos services et créer de la valeur pour nos clients.</p>
+                </div>
+                
+                <div class="team-highlight">
+                    <div class="team-highlight-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 data-fr="Professionnalisme" data-ar="احترافية">Professionnalisme</h3>
+                    <p data-fr="Des années d'expérience combinées dans l'industrie du voyage, garantissant une expertise approfondie et un service de qualité supérieure." data-ar="سنوات من الخبرة المشتركة في صناعة السفر، تضمن خبرة عميقة وخدمة عالية الجودة.">Des années d'expérience combinées dans l'industrie du voyage, garantissant une expertise approfondie et un service de qualité supérieure.</p>
+                </div>
+                
+                <div class="team-highlight">
+                    <div class="team-highlight-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 data-fr="Innovation Continue" data-ar="ابتكار مستمر">Innovation Continue</h3>
+                    <p data-fr="Nous investissons constamment dans les nouvelles technologies et méthodes pour améliorer l'expérience de nos clients." data-ar="نستثمر باستمرار في التقنيات والأساليب الجديدة لتحسين تجربة عملائنا.">Nous investissons constamment dans les nouvelles technologies et méthodes pour améliorer l'expérience de nos clients.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" data-count="5000">5000+</span>
+                    <p class="stat-label" data-fr="Clients Satisfaits" data-ar="عميل راضٍ">Clients Satisfaits</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" data-count="14">14+</span>
+                    <p class="stat-label" data-fr="Années d'Expérience" data-ar="سنوات الخبرة">Années d'Expérience</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" data-count="50">50+</span>
+                    <p class="stat-label" data-fr="Destinations" data-ar="وجهة">Destinations</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" data-count="98">98%</span>
+                    <p class="stat-label" data-fr="Taux de Satisfaction" data-ar="معدل الرضا">Taux de Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Nos Partenaires de Confiance" data-ar="شركاؤنا الموثوقون">Nos Partenaires de Confiance</h2>
+                <p class="section-subtitle" data-fr="Nous collaborons avec les meilleurs du secteur" data-ar="نتعاون مع الأفضل في القطاع">Nous collaborons avec les meilleurs du secteur</p>
+            </div>
+            
+            <div class="partners-logos">
+                <div class="partner-logo">
+                    <span style="font-size: 2rem;">✈️ Airlines</span>
+                </div>
+                <div class="partner-logo">
+                    <span style="font-size: 2rem;">🏨 Hotels</span>
+                </div>
+                <div class="partner-logo">
+                    <span style="font-size: 2rem;">🚌 Transport</span>
+                </div>
+                <div class="partner-logo">
+                    <span style="font-size: 2rem;">🛡️ Insurance</span>
+                </div>
+                <div class="partner-logo">
+                    <span style="font-size: 2rem;">🌐 Tours</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 data-fr="Prêt à Commencer Votre Aventure?" data-ar="هل أنت مستعد لبدء مغامرتك؟">Prêt à Commencer Votre Aventure?</h2>
+                <p data-fr="Rejoignez des milliers de voyageurs satisfaits et laissez-nous créer l'expérience de voyage parfaite pour vous" data-ar="انضم إلى آلاف المسافرين الراضين ودعنا نخلق تجربة السفر المثالية لك">Rejoignez des milliers de voyageurs satisfaits et laissez-nous créer l'expérience de voyage parfaite pour vous</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-secondary">
+                        <i class="fas fa-envelope"></i>
+                        <span data-fr="Contactez-nous" data-ar="اتصل بنا">Contactez-nous</span>
+                    </a>
+                    <a href="https://wa.me/213549182590" class="btn btn-outline">
+                        <i class="fab fa-whatsapp"></i>
+                        <span data-fr="WhatsApp" data-ar="واتساب">WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-logo">TRIPHORIA</h3>
+                    <p class="footer-about">Votre partenaire de confiance pour des voyages inoubliables.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Liens Rapides</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="about.html">À Propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="hotels.html">Hôtels</a></li>
+                        <li><a href="flights.html">Vols</a></li>
+                        <li><a href="visa.html">Visa</a></li>
+                        <li><a href="omra.html">Omra</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 420 Rue Oued Kouba, Annaba</li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:213549182590">213549182590</a></li>
+                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/213549182590">213549182590</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:KMEBARKI889@GMAIL.COM">KMEBARKI889@GMAIL.COM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 TRIPHORIA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+    
+    <!-- Counter Animation -->
+    <script>
+        // Animate counters
+        const counters = document.querySelectorAll('.stat-number');
+        const speed = 200;
+
+        const animateCounter = (counter) => {
+            const target = +counter.getAttribute('data-count').replace('+', '').replace('%', '');
+            const count = +counter.innerText.replace('+', '').replace('%', '');
+            const inc = target / speed;
+
+            if (count < target) {
+                counter.innerText = Math.ceil(count + inc) + (counter.getAttribute('data-count').includes('+') ? '+' : counter.getAttribute('data-count').includes('%') ? '%' : '');
+                setTimeout(() => animateCounter(counter), 10);
+            } else {
+                counter.innerText = counter.getAttribute('data-count');
+            }
+        };
+
+        // Intersection Observer for counter animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => {
+            counter.innerText = '0';
+            observer.observe(counter);
+        });
+    </script>
+</body>
+</html>

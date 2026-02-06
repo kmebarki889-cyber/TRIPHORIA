@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TRIPHORIA - Voyages Internationaux. Turquie, Tunisie, Égypte, Dubai, Maroc, Espagne, Italie, Grèce et plus.">
+    <title>Voyages Internationaux - TRIPHORIA</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Page Specific CSS -->
+    <style>
+        .trips-hero {
+            height: 70vh;
+            min-height: 500px;
+            background: linear-gradient(rgba(26, 42, 74, 0.5), rgba(26, 42, 74, 0.7)), 
+                        url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+        
+        .trips-hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: linear-gradient(to top, var(--white), transparent);
+        }
+        
+        .trips-hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .trips-hero h1 {
+            font-size: var(--fs-6xl);
+            margin-bottom: var(--spacing-md);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .trips-hero p {
+            font-size: var(--fs-xl);
+            max-width: 700px;
+            margin: 0 auto var(--spacing-xl);
+            opacity: 0.95;
+        }
+        
+        .hero-destinations {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+            margin-top: var(--spacing-xl);
+        }
+        
+        .hero-destination {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: var(--radius-full);
+            font-size: var(--fs-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .filter-section {
+            padding: var(--spacing-2xl) 0;
+            background: var(--white);
+            position: sticky;
+            top: 80px;
+            z-index: 50;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+        
+        .filter-tab {
+            padding: var(--spacing-sm) var(--spacing-xl);
+            background: var(--off-white);
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: var(--transition-base);
+            font-weight: var(--fw-medium);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .filter-tab:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .filter-tab.active {
+            background: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+        
+        .filter-tab i {
+            font-size: var(--fs-sm);
+        }
+        
+        .trips-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--off-white);
+        }
+        
+        .trips-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-xl);
+        }
+        
+        .trip-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-base);
+        }
+        
+        .trip-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .trip-image {
+            position: relative;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .trip-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+        }
+        
+        .trip-flag {
+            position: absolute;
+            top: var(--spacing-md);
+            left: var(--spacing-md);
+            font-size: 2.5rem;
+            z-index: 1;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3));
+        }
+        
+        .trip-badge {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-full);
+            font-size: var(--fs-xs);
+            font-weight: var(--fw-semibold);
+            color: var(--white);
+            z-index: 1;
+        }
+        
+        .badge-popular { background: #e74c3c; }
+        .badge-new { background: #27ae60; }
+        .badge-luxury { background: #c9a227; }
+        .badge-romantic { background: #e91e63; }
+        .badge-adventure { background: #e67e22; }
+        .badge-cultural { background: #9b59b6; }
+        .badge-beach { background: #3498db; }
+        
+        .trip-duration {
+            position: absolute;
+            bottom: var(--spacing-md);
+            right: var(--spacing-md);
+            background: rgba(0,0,0,0.7);
+            color: var(--white);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-full);
+            font-size: var(--fs-xs);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            z-index: 1;
+        }
+        
+        .trip-content {
+            padding: var(--spacing-xl);
+        }
+        
+        .trip-location {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--secondary-color);
+            font-size: var(--fs-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .trip-title {
+            font-size: var(--fs-xl);
+            margin-bottom: var(--spacing-sm);
+            color: var(--primary-color);
+        }
+        
+        .trip-description {
+            color: var(--medium-gray);
+            font-size: var(--fs-sm);
+            line-height: 1.6;
+            margin-bottom: var(--spacing-md);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .trip-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .trip-feature {
+            background: var(--off-white);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-sm);
+            font-size: var(--fs-xs);
+            color: var(--dark-gray);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+        
+        .trip-feature i {
+            color: var(--secondary-color);
+        }
+        
+        .trip-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .trip-price {
+            font-size: var(--fs-sm);
+            color: var(--medium-gray);
+        }
+        
+        .regions-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--white);
+        }
+        
+        .regions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-xl);
+        }
+        
+        .region-card {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            height: 200px;
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+        
+        .region-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .region-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+            z-index: 1;
+        }
+        
+        .region-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .region-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: var(--spacing-lg);
+            z-index: 2;
+            color: var(--white);
+        }
+        
+        .region-content h3 {
+            color: var(--white);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .region-content p {
+            font-size: var(--fs-sm);
+            opacity: 0.9;
+        }
+        
+        .why-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--gradient-primary);
+            color: var(--white);
+        }
+        
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-xl);
+        }
+        
+        .why-card {
+            text-align: center;
+            padding: var(--spacing-xl);
+        }
+        
+        .why-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--spacing-md);
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--fs-2xl);
+        }
+        
+        .why-card h3 {
+            color: var(--white);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .why-card p {
+            opacity: 0.9;
+            font-size: var(--fs-sm);
+        }
+        
+        .booking-cta {
+            padding: var(--spacing-4xl) 0;
+            background: var(--off-white);
+            text-align: center;
+        }
+        
+        .booking-cta h2 {
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .booking-cta p {
+            color: var(--medium-gray);
+            font-size: var(--fs-lg);
+            margin-bottom: var(--spacing-xl);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Trip Modal */
+        .trip-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-lg);
+        }
+        
+        .trip-modal.active {
+            display: flex;
+        }
+        
+        .trip-modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+        }
+        
+        .trip-modal-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            max-height: 90vh;
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            overflow-y: auto;
+        }
+        
+        .trip-modal-header {
+            position: relative;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .trip-modal-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+        }
+        
+        .trip-modal-close {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border: none;
+            border-radius: var(--radius-full);
+            font-size: var(--fs-xl);
+            cursor: pointer;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-base);
+        }
+        
+        .trip-modal-close:hover {
+            background: var(--danger-color);
+            color: var(--white);
+        }
+        
+        .trip-modal-flag {
+            position: absolute;
+            top: var(--spacing-md);
+            left: var(--spacing-md);
+            font-size: 3rem;
+            z-index: 1;
+        }
+        
+        .trip-modal-title {
+            position: absolute;
+            bottom: var(--spacing-xl);
+            left: var(--spacing-xl);
+            right: var(--spacing-xl);
+            color: var(--white);
+            z-index: 1;
+        }
+        
+        .trip-modal-title h2 {
+            color: var(--white);
+            font-size: var(--fs-2xl);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .trip-modal-title p {
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .trip-modal-body {
+            padding: var(--spacing-xl);
+        }
+        
+        .trip-modal-section {
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .trip-modal-section h3 {
+            font-size: var(--fs-lg);
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .trip-modal-section h3 i {
+            color: var(--secondary-color);
+        }
+        
+        .includes-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-sm);
+        }
+        
+        .includes-list li {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: var(--fs-sm);
+            color: var(--dark-gray);
+        }
+        
+        .includes-list li i {
+            color: var(--success-color);
+        }
+        
+        .highlights-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+        
+        .highlight-tag {
+            background: var(--off-white);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-full);
+            font-size: var(--fs-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+        
+        .highlight-tag i {
+            color: var(--secondary-color);
+        }
+        
+        @media (max-width: 992px) {
+            .trips-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .regions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .trips-hero h1 {
+                font-size: var(--fs-4xl);
+            }
+            
+            .trips-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .regions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-section {
+                position: relative;
+                top: 0;
+            }
+            
+            .includes-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-destinations {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher" id="langSwitcher">
+        <button class="lang-btn active" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="ar">عربي</button>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/213549182590" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-text">TRIPHORIA</span>
+                    <span class="logo-tagline" data-fr="Voyages & Découvertes" data-ar="رحلات واكتشافات">Voyages & Découvertes</span>
+                </a>
+
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Réservations" data-ar="الحجوزات">Réservations <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="hotels.html"><i class="fas fa-hotel"></i> Hôtels</a></li>
+                                <li><a href="flights.html"><i class="fas fa-plane"></i> Vols</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Visa" data-ar="التأشيرات">Visa <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="visa.html"><i class="fas fa-passport"></i> Demande de Visa</a></li>
+                                <li><a href="evisa.html"><i class="fas fa-bolt"></i> eVisa Rapide</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="omra.html" class="nav-link" data-fr="Omra" data-ar="العمرة">Omra</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle active" data-fr="Voyages" data-ar="الرحلات">Voyages <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="trips-algeria.html"><i class="fas fa-flag"></i> Algérie</a></li>
+                                <li><a href="trips-international.html"><i class="fas fa-globe"></i> International</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="about.html" class="nav-link">À Propos</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-right">
+                    <a href="tel:213549182590" class="header-phone">
+                        <i class="fas fa-phone"></i>
+                        <span>213549182590</span>
+                    </a>
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trips Hero -->
+    <section class="trips-hero">
+        <div class="trips-hero-content">
+            <h1 data-fr="Voyages Internationaux" data-ar="رحلات دولية">Voyages Internationaux</h1>
+            <p data-fr="Explorez le monde avec TRIPHORIA. Des circuits soigneusement conçus vers les destinations les plus prisées" data-ar="استكشف العالم مع تريفوريا. رحلات مصممة بعناية إلى أكثر الوجهات إقبالاً">Explorez le monde avec TRIPHORIA. Des circuits soigneusement conçus vers les destinations les plus prisées</p>
+            
+            <div class="hero-destinations">
+                <span class="hero-destination">🇹🇷 Turquie</span>
+                <span class="hero-destination">🇹🇳 Tunisie</span>
+                <span class="hero-destination">🇪🇬 Égypte</span>
+                <span class="hero-destination">🇦🇪 Dubai</span>
+                <span class="hero-destination">🇲🇦 Maroc</span>
+                <span class="hero-destination">🇪🇸 Espagne</span>
+                <span class="hero-destination">🇮🇹 Italie</span>
+                <span class="hero-destination">🇬🇷 Grèce</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">
+                    <i class="fas fa-th"></i>
+                    <span data-fr="Tous" data-ar="الكل">Tous</span>
+                </button>
+                <button class="filter-tab" data-filter="proche">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span data-fr="Proche" data-ar="قريب">Proche</span>
+                </button>
+                <button class="filter-tab" data-filter="europe">
+                    <i class="fas fa-globe-europe"></i>
+                    <span data-fr="Europe" data-ar="أوروبا">Europe</span>
+                </button>
+                <button class="filter-tab" data-filter="moyen-orient">
+                    <i class="fas fa-mosque"></i>
+                    <span data-fr="Moyen-Orient" data-ar="الشرق الأوسط">Moyen-Orient</span>
+                </button>
+                <button class="filter-tab" data-filter="luxe">
+                    <i class="fas fa-gem"></i>
+                    <span data-fr="Luxe" data-ar="فاخر">Luxe</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trips Section -->
+    <section class="trips-section">
+        <div class="container">
+            <div class="trips-grid" id="tripsGrid">
+                
+                <!-- Tunisia -->
+                <div class="trip-card" data-category="proche" onclick="openTripModal('tunisia')">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1565108781866-83ddffcd3a87?w=600');">
+                        <span class="trip-flag">🇹🇳</span>
+                        <span class="trip-badge badge-popular" data-fr="Proche" data-ar="قريب">Proche</span>
+                        <span class="trip-duration"><i class="fas fa-clock"></i> 5-7 jours</span>
+                    </div>
+                    <div class="trip-content">
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Tunis, Sousse, Djerba</p>
+                        <h3 class="trip-title" data-fr="Tunisie" data-ar="تونس">Tunisie</h3>
+                        <p class="trip-description" data-fr="Médina historique de Tunis, plages paradisiaques de Djerba, sites archéologiques de Carthage et hospitalité tunisienne légendaire." data-ar="مدينة تونس التاريخية، شواطئ جربة الخلابة، مواقع قرطاج الأثرية والضيافة التونسية الأسطورية.">Médina historique de Tunis, plages paradisiaques de Djerba, sites archéologiques de Carthage et hospitalité tunisienne légendaire.</p>
+                        <div class="trip-features">
+                            <span class="trip-feature"><i class="fas fa-umbrella-beach"></i> Plages</span>
+                            <span class="trip-feature"><i class="fas fa-landmark"></i> Histoire</span>
+                            <span class="trip-feature"><i class="fas fa-utensils"></i> Gastronomie</span>
+                        </div>
+                        <div class="trip-footer">
+                            <span class="trip-price" data-fr="Devis sur demande" data-ar="عرض السعر عند الطلب">Devis sur demande</span>
+                            <button class="btn btn-primary btn-sm" data-fr="Détails" data-ar="التفاصيل">Détails</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Turkey -->
+                <div class="trip-card" data-category="proche europe" onclick="openTripModal('turkey')">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?w=600');">
+                        <span class="trip-flag">🇹🇷</span>
+                        <span class="trip-badge badge-popular" data-fr="Top" data-ar="الأفضل">Top</span>
+                        <span class="trip-duration"><i class="fas fa-clock"></i> 7-10 jours</span>
+                    </div>
+                    <div class="trip-content">
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Istanbul, Cappadoce, Antalya</p>
+                        <h3 class="trip-title" data-fr="Turquie" data-ar="تركيا">Turquie</h3>
+                        <p class="trip-description" data-fr="Mélange unique d'Orient et d'Occident. Istanbul la magnifique, les paysages lunaires de Cappadoce, les plages turquoises d'Antalya." data-ar="مزيج فريد من الشرق والغرب. إسطنبول الرائعة، مناظر كابادوكيا القمرية، شواطئ أنطاليا الفيروزية.">Mélange unique d'Orient et d'Occident. Istanbul la magnifique, les paysages lunaires de Cappadoce, les plages turquoises d'Antalya.</p>
+                        <div class="trip-features">
+                            <span class="trip-feature"><i class="fas fa-mosque"></i> Culture</span>
+                            <span class="trip-feature"><i class="fas fa-hot-air-balloon"></i> Aventure</span>
+                            <span class="trip-feature"><i class="fas fa-shopping-bag"></i> Shopping</span>
+                        </div>
+                        <div class="trip-footer">
+                            <span class="trip-price">Devis sur demande</span>
+                            <button class="btn btn-primary btn-sm">Détails</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Egypt -->
+                <div class="trip-card" data-category="proche moyen-orient" onclick="openTripModal('egypt')">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=600');">
+                        <span class="trip-flag">🇪🇬</span>
+                        <span class="trip-badge badge-cultural" data-fr="Historique" data-ar="تاريخي">Historique</span>
+                        <span class="trip-duration"><i class="fas fa-clock"></i> 7-10 jours</span>
+                    </div>
+                    <div class="trip-content">
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Le Caire, Louxor, Hurghada</p>
+                        <h3 class="trip-title" data-fr="Égypte" data-ar="مصر">Égypte</h3>
+                        <p class="trip-description" data-fr="Pyramides majestueuses de Gizeh, temples antiques de Louxor, croisière sur le Nil et détente sur les plages de la mer Rouge." data-ar="أهرامات الجيزة المهيبة، معابد الأقصر القديمة، رحلة بحرية على النيل واسترخاء على شواطئ البحر الأحمر.">Pyramides majestueuses de Gizeh, temples antiques de Louxor, croisière sur le Nil et détente sur les plages de la mer Rouge.</p>
+                        <div class="trip-features">
+                            <span class="trip-feature"><i class="fas fa-monument"></i> Pyramides</span>
+                            <span class="trip-feature"><i class="fas fa-ship"></i> Croisière</span>
+                            <span class="trip-feature"><i class="fas fa-swimmer"></i> Plongée</span>
+                        </div>
+                        <div class="trip-footer">
+                            <span class="trip-price">Devis sur demande</span>
+                            <button class="btn btn-primary btn-sm">Détails</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dubai -->
+                <div class="trip-card" data-category="moyen-orient luxe" onclick="openTripModal('dubai')">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600');">
+                        <span class="trip-flag">🇦🇪</span>
+                        <span class="trip-badge badge-luxury" data-fr="Luxe" data-ar="فاخر">Luxe</span>
+                        <span class="trip-duration"><i class="fas fa-clock"></i> 5-7 jours</span>
+                    </div>
+                    <div class="trip-content">
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Dubai, Abu Dhabi</p>
+                        <h3 class="trip-title" data-fr="Dubai & UAE" data-ar="دبي والإمارات">Dubai & UAE</h3>
+                        <p class="trip-description" data-fr="Gratte-ciels futuristes, shopping de luxe, safari dans le désert et expériences uniques. Le summum du luxe et de la modernité." data-ar="ناطحات سحاب مستقبلية، تسوق فاخر، سفاري في الصحراء وتجارب فريدة. قمة الفخامة والحداثة.">Gratte-ciels futuristes, shopping de luxe, safari dans le désert et expériences uniques. Le summum du luxe et de la modernité.</p>
+                        <div class="trip-features">
+                            <span class="trip-feature"><i class="fas fa-building"></i> Burj Khalifa</span>
+                            <span class="trip-feature"><i class="fas fa-shopping-cart"></i> Shopping</span>
+                            <span class="trip-feature"><i class="fas fa-car"></i> Safari</span>
+                        </div>
+                        <div class="trip-footer">
+                            <span class="trip-price">Devis sur demande</span>
+                            <button class="btn btn-primary btn-sm">Détails</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Morocco -->
+                <div class="trip-card" data-category="proche" onclick="openTripModal('morocco')">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=600');">
+                        <span class="trip-flag">🇲🇦</span>
+                        <span class="trip-badge badge-cultural" data-fr="Culturel" data-ar="ثقافي">Culturel</span>
+                        <span class="trip-duration"><i class="fas fa-clock"></i> 7-10 jours</span>
+                    </div>
+                    <div class="trip-content">
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Marrakech, Fès, Casablanca</p>
+                        <h3 class="trip-title" data-fr="Maroc" data-ar="المغرب">Maroc</h3>
+                        <p class="trip-description" data-fr="Médinas colorées, souks animés, montagnes de l'Atlas, désert du Sahara et une hospitalité marocaine incomparable." data-ar="مدن قديمة ملونة، أسواق نابضة، جبال الأطلس، صحراء الساحل وضيافة مغربية لا مثيل لها.">Médinas colorées, souks animés, montagnes de l'Atlas, désert du Sahara et une hospitalité marocaine incomparable.</p>
+                        <div class="trip-features">
+                            <span class="trip-feature"><i class="fas fa-store"></i> Souks</span>
+                            <span class="trip-feature"><i class="fas fa-mountain"></i> Atlas</span>
+                            <span class="trip-feature"><i class="fas fa-utensils"></i> Cuisine</span>
+                        </div>
+                        <div class="trip-footer">
+                            <span class="trip-price">Devis sur demande</span>
+                            <button class="btn btn-primary btn-sm">Détails</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spain -->
+                <div class="trip-card" data-category="europe" onclick="openTripModal('spain')">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1583422409516-2895a77efded?w=600');">
+                        <span class="trip-flag">🇪🇸</span>
+                        <span class="trip-badge badge-adventure" data-fr="Découverte" data-ar="اكتشاف">Découverte</span>
+                        <span class="trip-duration"><i class="fas fa-clock"></i> 7-10 jours</span>
+                    </div>
+                    <div class="trip-content">
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Barcelone, Madrid, Séville</p>
+                        <h3 class="trip-title" data-fr="Espagne" data-ar="إسبانيا">Espagne</h3>
+                        <p class="trip-description" data-fr="L'architecture de Gaudí à Barcelone, les musées de Madrid, le flamenco à Séville et les plages méditerranéennes." data-ar="عمارة غاودي في برشلونة، متاحف مدريد، الفلامنكو في إشبيلية وشواطئ البحر المتوسط.">L'architecture de Gaudí à Barcelone, les musées de Madrid, le flamenco à Séville et les plages méditerranéennes.</p>
+                        <div class="trip-features">
+                            <span class="trip-feature"><i class="fas fa-church"></i> Sagrada Familia</span>
+                            <span class="trip-feature"><i class="fas fa-palette"></i> Art</span>
+                            <span class="trip-feature"><i class="fas fa-music"></i> Flamenco</span>
+                        </div>
+                        <div class="trip-footer">
+                            <span class="trip-price">Devis sur demande</span>
+                            <button class="btn btn-primary btn-sm">Détails</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Italy -->
+                <div class="trip-card" data-category="europe luxe" onclick="openTripModal('italy')">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=600');">
+                        <span class="trip-flag">🇮🇹</span>
+                        <span class="trip-badge badge-romantic" data-fr="Romantique" data-ar="رومانسي">Romantique</span>
+                        <span class="trip-duration"><i class="fas fa-clock"></i> 8-12 jours</span>
+                    </div>
+                    <div class="trip-content">
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Rome, Venise, Florence</p>
+                        <h3 class="trip-title" data-fr="Italie" data-ar="إيطاليا">Italie</h3>
+                        <p class="trip-description" data-fr="Le Colisée de Rome, les canaux de Venise, les chefs-d'œuvre de Florence et la meilleure cuisine du monde." data-ar="الكولوسيوم في روما، قنوات فينيسيا، روائع فلورنسا وأفضل مطبخ في العالم.">Le Colisée de Rome, les canaux de Venise, les chefs-d'œuvre de Florence et la meilleure cuisine du monde.</p>
+                        <div class="trip-features">
+                            <span class="trip-feature"><i class="fas fa-landmark"></i> Colisée</span>
+                            <span class="trip-feature"><i class="fas fa-water"></i> Venise</span>
+                            <span class="trip-feature"><i class="fas fa-pizza-slice"></i> Cuisine</span>
+                        </div>
+                        <div class="trip-footer">
+                            <span class="trip-price">Devis sur demande</span>
+                            <button class="btn btn-primary btn-sm">Détails</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Greece -->
+                <div class="trip-card" data-category="europe" onclick="openTripModal('greece')">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1533105079780-92b9be482077?w=600');">
+                        <span class="trip-flag">🇬🇷</span>
+                        <span class="trip-badge badge-beach" data-fr="Îles" data-ar="جزر">Îles</span>
+                        <span class="trip-duration"><i class="fas fa-clock"></i> 7-10 jours</span>
+                    </div>
+                    <div class="trip-content">
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Athènes, Santorin, Mykonos</p>
+                        <h3 class="trip-title" data-fr="Grèce" data-ar="اليونان">Grèce</h3>
+                        <p class="trip-description" data-fr="L'Acropole mythique d'Athènes, les couchers de soleil magiques de Santorin et les îles paradisiaques des Cyclades." data-ar="أكروبوليس أثينا الأسطوري، غروب الشمس الساحر في سانتوريني والجزر الخلابة في سيكلاديس.">L'Acropole mythique d'Athènes, les couchers de soleil magiques de Santorin et les îles paradisiaques des Cyclades.</p>
+                        <div class="trip-features">
+                            <span class="trip-feature"><i class="fas fa-university"></i> Acropole</span>
+                            <span class="trip-feature"><i class="fas fa-sun"></i> Santorin</span>
+                            <span class="trip-feature"><i class="fas fa-umbrella-beach"></i> Plages</span>
+                        </div>
+                        <div class="trip-footer">
+                            <span class="trip-price">Devis sur demande</span>
+                            <button class="btn btn-primary btn-sm">Détails</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Regions Section -->
+    <section class="regions-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Explorez par Région" data-ar="استكشف حسب المنطقة">Explorez par Région</h2>
+                <p class="section-subtitle" data-fr="Choisissez votre destination de rêve" data-ar="اختر وجهة أحلامك">Choisissez votre destination de rêve</p>
+            </div>
+            
+            <div class="regions-grid">
+                <div class="region-card" onclick="filterByCategory('proche')">
+                    <img src="https://images.unsplash.com/photo-1565108781866-83ddffcd3a87?w=400" alt="Maghreb">
+                    <div class="region-content">
+                        <h3 data-fr="Maghreb" data-ar="المغرب العربي">Maghreb</h3>
+                        <p data-fr="Tunisie, Maroc" data-ar="تونس، المغرب">Tunisie, Maroc</p>
+                    </div>
+                </div>
+                
+                <div class="region-card" onclick="filterByCategory('moyen-orient')">
+                    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400" alt="Moyen-Orient">
+                    <div class="region-content">
+                        <h3 data-fr="Moyen-Orient" data-ar="الشرق الأوسط">Moyen-Orient</h3>
+                        <p data-fr="Dubai, Égypte, Turquie" data-ar="دبي، مصر، تركيا">Dubai, Égypte, Turquie</p>
+                    </div>
+                </div>
+                
+                <div class="region-card" onclick="filterByCategory('europe')">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400" alt="Europe">
+                    <div class="region-content">
+                        <h3 data-fr="Europe" data-ar="أوروبا">Europe</h3>
+                        <p data-fr="Espagne, Italie, Grèce" data-ar="إسبانيا، إيطاليا، اليونان">Espagne, Italie, Grèce</p>
+                    </div>
+                </div>
+                
+                <div class="region-card" onclick="filterByCategory('luxe')">
+                    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=400" alt="Luxe">
+                    <div class="region-content">
+                        <h3 data-fr="Voyages de Luxe" data-ar="رحلات فاخرة">Voyages de Luxe</h3>
+                        <p data-fr="Expériences Premium" data-ar="تجارب متميزة">Expériences Premium</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" style="color: var(--white);" data-fr="Pourquoi Voyager avec TRIPHORIA?" data-ar="لماذا تسافر مع تريفوريا؟">Pourquoi Voyager avec TRIPHORIA?</h2>
+            </div>
+            
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h3 data-fr="Circuits Personnalisés" data-ar="رحلات مخصصة">Circuits Personnalisés</h3>
+                    <p data-fr="Des voyages sur mesure adaptés à vos envies et votre budget" data-ar="رحلات مصممة خصيصاً حسب رغباتك وميزانيتك">Des voyages sur mesure adaptés à vos envies et votre budget</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 data-fr="Guides Locaux" data-ar="مرشدون محليون">Guides Locaux</h3>
+                    <p data-fr="Des guides expérimentés pour une immersion totale" data-ar="مرشدون ذوو خبرة لانغماس كامل">Des guides expérimentés pour une immersion totale</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3 data-fr="Hébergements de Qualité" data-ar="إقامة ذات جودة">Hébergements de Qualité</h3>
+                    <p data-fr="Hôtels sélectionnés pour votre confort" data-ar="فنادق مختارة لراحتك">Hôtels sélectionnés pour votre confort</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 data-fr="Support 24/7" data-ar="دعم 24/7">Support 24/7</h3>
+                    <p data-fr="Assistance permanente pendant votre voyage" data-ar="مساعدة مستمرة طوال رحلتك">Assistance permanente pendant votre voyage</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking CTA -->
+    <section class="booking-cta">
+        <div class="container">
+            <h2 data-fr="Prêt à Explorer le Monde?" data-ar="هل أنت مستعد لاستكشاف العالم؟">Prêt à Explorer le Monde?</h2>
+            <p data-fr="Contactez-nous pour créer votre voyage sur mesure" data-ar="اتصل بنا لإنشاء رحلتك المخصصة">Contactez-nous pour créer votre voyage sur mesure</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/213549182590" class="btn btn-primary" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    <span data-fr="Demander un Devis" data-ar="طلب عرض سعر">Demander un Devis</span>
+                </a>
+                <a href="contact.html" class="btn btn-outline-sm">
+                    <i class="fas fa-envelope"></i>
+                    <span data-fr="Contactez-nous" data-ar="اتصل بنا">Contactez-nous</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trip Details Modal -->
+    <div class="trip-modal" id="tripModal">
+        <div class="trip-modal-overlay" onclick="closeTripModal()"></div>
+        <div class="trip-modal-container">
+            <div class="trip-modal-header" id="tripModalHeader">
+                <button class="trip-modal-close" onclick="closeTripModal()">&times;</button>
+                <span class="trip-modal-flag" id="tripModalFlag"></span>
+                <div class="trip-modal-title">
+                    <h2 id="tripModalTitle"></h2>
+                    <p id="tripModalLocation"><i class="fas fa-map-marker-alt"></i> <span></span></p>
+                </div>
+            </div>
+            <div class="trip-modal-body">
+                <div class="trip-modal-section">
+                    <h3><i class="fas fa-info-circle"></i> <span data-fr="Description" data-ar="الوصف">Description</span></h3>
+                    <p id="tripModalDescription"></p>
+                </div>
+                
+                <div class="trip-modal-section">
+                    <h3><i class="fas fa-star"></i> <span data-fr="Points Forts" data-ar="أبرز المعالم">Points Forts</span></h3>
+                    <div class="highlights-list" id="tripModalHighlights"></div>
+                </div>
+                
+                <div class="trip-modal-section">
+                    <h3><i class="fas fa-check-circle"></i> <span data-fr="Inclus" data-ar="مشمول">Inclus</span></h3>
+                    <ul class="includes-list" id="tripModalIncludes"></ul>
+                </div>
+                
+                <div class="trip-modal-section">
+                    <h3><i class="fas fa-calendar-alt"></i> <span data-fr="Durée" data-ar="المدة">Durée</span></h3>
+                    <p id="tripModalDuration"></p>
+                </div>
+                
+                <button class="btn btn-primary btn-block" onclick="bookTrip()">
+                    <i class="fab fa-whatsapp"></i>
+                    <span data-fr="Réserver ce Voyage" data-ar="احجز هذه الرحلة">Réserver ce Voyage</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-logo">TRIPHORIA</h3>
+                    <p class="footer-about">Votre partenaire de confiance pour des voyages inoubliables.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Destinations</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Turquie</a></li>
+                        <li><a href="#">Tunisie</a></li>
+                        <li><a href="#">Égypte</a></li>
+                        <li><a href="#">Dubai</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="hotels.html">Hôtels</a></li>
+                        <li><a href="flights.html">Vols</a></li>
+                        <li><a href="visa.html">Visa</a></li>
+                        <li><a href="omra.html">Omra</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 420 Rue Oued Kouba, Annaba</li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:213549182590">213549182590</a></li>
+                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/213549182590">213549182590</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:KMEBARKI889@GMAIL.COM">KMEBARKI889@GMAIL.COM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 TRIPHORIA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+    
+    <!-- Page Specific JavaScript -->
+    <script>
+        // Trip data
+        const tripsData = {
+            tunisia: {
+                title: 'Tunisie',
+                flag: '🇹🇳',
+                location: 'Tunis, Sousse, Djerba',
+                image: 'https://images.unsplash.com/photo-1565108781866-83ddffcd3a87?w=800',
+                description: 'Découvrez la Tunisie, un pays aux mille facettes. De la médina historique de Tunis aux plages paradisiaques de Djerba, en passant par les ruines de Carthage et le désert du Sahara.',
+                duration: '5 à 7 jours',
+                highlights: ['Médina de Tunis', 'Carthage', 'Sidi Bou Said', 'Djerba', 'Sahara'],
+                includes: [
+                    'Vol aller-retour',
+                    'Hôtel 3-4 étoiles',
+                    'Petit-déjeuner inclus',
+                    'Transferts aéroport',
+                    'Guide francophone',
+                    'Excursions prévues',
+                    'Assurance voyage',
+                    'Assistance 24/7'
+                ]
+            },
+            turkey: {
+                title: 'Turquie',
+                flag: '🇹🇷',
+                location: 'Istanbul, Cappadoce, Antalya',
+                image: 'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?w=800',
+                description: 'La Turquie offre un mélange unique d\'Orient et d\'Occident. Explorez Istanbul la magnifique, vivez l\'aventure en montgolfière en Cappadoce et détendez-vous sur les plages turquoises d\'Antalya.',
+                duration: '7 à 10 jours',
+                highlights: ['Sainte-Sophie', 'Palais de Topkapi', 'Cappadoce en montgolfière', 'Pamukkale', 'Éphèse'],
+                includes: [
+                    'Vol aller-retour',
+                    'Hôtels 4-5 étoiles',
+                    'Pension complète',
+                    'Tous les transferts',
+                    'Vol en montgolfière',
+                    'Guide professionnel',
+                    'Entrées des sites',
+                    'Assurance voyage'
+                ]
+            },
+            egypt: {
+                title: 'Égypte',
+                flag: '🇪🇬',
+                location: 'Le Caire, Louxor, Hurghada',
+                image: 'https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=800',
+                description: 'Voyagez au pays des pharaons. Des pyramides majestueuses de Gizeh aux temples millénaires de Louxor, en passant par une croisière inoubliable sur le Nil.',
+                duration: '7 à 10 jours',
+                highlights: ['Pyramides de Gizeh', 'Sphinx', 'Vallée des Rois', 'Croisière sur le Nil', 'Mer Rouge'],
+                includes: [
+                    'Vol aller-retour',
+                    'Hôtels 4-5 étoiles',
+                    'Croisière sur le Nil',
+                    'Pension complète',
+                    'Guide égyptologue',
+                    'Toutes les entrées',
+                    'Transferts privés',
+                    'Visa et taxes'
+                ]
+            },
+            dubai: {
+                title: 'Dubai & UAE',
+                flag: '🇦🇪',
+                location: 'Dubai, Abu Dhabi',
+                image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800',
+                description: 'Découvrez le luxe et la modernité de Dubai. Gratte-ciels vertigineux, shopping de classe mondiale, safari dans le désert et expériences uniques vous attendent.',
+                duration: '5 à 7 jours',
+                highlights: ['Burj Khalifa', 'Palm Jumeirah', 'Safari désert', 'Dubai Mall', 'Abu Dhabi Mosque'],
+                includes: [
+                    'Vol aller-retour',
+                    'Hôtel 5 étoiles',
+                    'Petit-déjeuner',
+                    'Safari désert avec dîner',
+                    'Entrée Burj Khalifa',
+                    'Tour de ville',
+                    'Transferts privés',
+                    'Assistance VIP'
+                ]
+            },
+            morocco: {
+                title: 'Maroc',
+                flag: '🇲🇦',
+                location: 'Marrakech, Fès, Casablanca',
+                image: 'https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=800',
+                description: 'Le Maroc vous invite à un voyage sensoriel unique. Médinas labyrinthiques, souks colorés, riads traditionnels et paysages désertiques époustouflants.',
+                duration: '7 à 10 jours',
+                highlights: ['Place Jemaa el-Fna', 'Médina de Fès', 'Désert de Merzouga', 'Chefchaouen', 'Atlas'],
+                includes: [
+                    'Vol aller-retour',
+                    'Riads traditionnels',
+                    'Demi-pension',
+                    'Transport en 4x4',
+                    'Nuit dans le désert',
+                    'Guide marocain',
+                    'Dîner traditionnel',
+                    'Excursions incluses'
+                ]
+            },
+            spain: {
+                title: 'Espagne',
+                flag: '🇪🇸',
+                location: 'Barcelone, Madrid, Séville',
+                image: 'https://images.unsplash.com/photo-1583422409516-2895a77efded?w=800',
+                description: 'L\'Espagne vibre au rythme du flamenco et de la passion. De l\'architecture audacieuse de Gaudí aux musées prestigieux de Madrid, chaque ville raconte une histoire.',
+                duration: '7 à 10 jours',
+                highlights: ['Sagrada Familia', 'Parc Güell', 'Museo del Prado', 'Alhambra', 'Flamenco'],
+                includes: [
+                    'Vol aller-retour',
+                    'Hôtels 4 étoiles',
+                    'Petit-déjeuner',
+                    'Train entre villes',
+                    'Entrée Sagrada Familia',
+                    'Spectacle Flamenco',
+                    'Guide local',
+                    'Transferts'
+                ]
+            },
+            italy: {
+                title: 'Italie',
+                flag: '🇮🇹',
+                location: 'Rome, Venise, Florence',
+                image: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800',
+                description: 'L\'Italie est un musée à ciel ouvert. Des ruines antiques de Rome aux canaux romantiques de Venise, en passant par les trésors artistiques de Florence.',
+                duration: '8 à 12 jours',
+                highlights: ['Colisée', 'Vatican', 'Canaux de Venise', 'Galerie des Offices', 'Toscane'],
+                includes: [
+                    'Vol aller-retour',
+                    'Hôtels 4 étoiles',
+                    'Petit-déjeuner',
+                    'Trains grande vitesse',
+                    'Entrées monuments',
+                    'Balade en gondole',
+                    'Guide expert',
+                    'Dégustation vins'
+                ]
+            },
+            greece: {
+                title: 'Grèce',
+                flag: '🇬🇷',
+                location: 'Athènes, Santorin, Mykonos',
+                image: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800',
+                description: 'La Grèce vous enchante par son histoire millénaire et ses îles paradisiaques. Des temples antiques d\'Athènes aux couchers de soleil magiques de Santorin.',
+                duration: '7 à 10 jours',
+                highlights: ['Acropole', 'Santorin', 'Mykonos', 'Delphes', 'Plages des Cyclades'],
+                includes: [
+                    'Vol aller-retour',
+                    'Hôtels avec vue mer',
+                    'Petit-déjeuner',
+                    'Ferries inter-îles',
+                    'Tour d\'Athènes',
+                    'Coucher de soleil Oia',
+                    'Guide archéologue',
+                    'Transferts'
+                ]
+            }
+        };
+        
+        let currentTrip = null;
+        
+        // Filter functionality
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                filterByCategory(this.dataset.filter);
+            });
+        });
+        
+        function filterByCategory(category) {
+            // Update tabs
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`[data-filter="${category}"]`).classList.add('active');
+            
+            // Filter cards
+            const cards = document.querySelectorAll('.trip-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category.includes(category)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Scroll to trips section
+            document.querySelector('.trips-section').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+        
+        // Open trip modal
+        function openTripModal(tripId) {
+            currentTrip = tripsData[tripId];
+            
+            if (!currentTrip) return;
+            
+            document.getElementById('tripModalHeader').style.backgroundImage = `url('${currentTrip.image}')`;
+            document.getElementById('tripModalFlag').textContent = currentTrip.flag;
+            document.getElementById('tripModalTitle').textContent = currentTrip.title;
+            document.getElementById('tripModalLocation').querySelector('span').textContent = currentTrip.location;
+            document.getElementById('tripModalDescription').textContent = currentTrip.description;
+            document.getElementById('tripModalDuration').textContent = currentTrip.duration;
+            
+            // Highlights
+            const highlightsList = document.getElementById('tripModalHighlights');
+            highlightsList.innerHTML = '';
+            currentTrip.highlights.forEach(item => {
+                const span = document.createElement('span');
+                span.className = 'highlight-tag';
+                span.innerHTML = `<i class="fas fa-star"></i> ${item}`;
+                highlightsList.appendChild(span);
+            });
+            
+            // Includes
+            const includesList = document.getElementById('tripModalIncludes');
+            includesList.innerHTML = '';
+            currentTrip.includes.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = `<i class="fas fa-check"></i> ${item}`;
+                includesList.appendChild(li);
+            });
+            
+            document.getElementById('tripModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Close trip modal
+        function closeTripModal() {
+            document.getElementById('tripModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        // Book trip via WhatsApp
+        function bookTrip() {
+            if (!currentTrip) return;
+            
+            let message = `🌍 *DEMANDE DE RÉSERVATION VOYAGE INTERNATIONAL*\n\n`;
+            message += `${currentTrip.flag} *Destination:* ${currentTrip.title}\n`;
+            message += `📍 *Villes:* ${currentTrip.location}\n`;
+            message += `⏱️ *Durée:* ${currentTrip.duration}\n\n`;
+            message += `Je suis intéressé(e) par ce voyage. Merci de me contacter pour plus d'informations et un devis personnalisé.\n\n`;
+            message += `---\n_Demande via TRIPHORIA Voyages Internationaux_`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/213549182590?text=${encodedMessage}`, '_blank');
+            
+            closeTripModal();
+        }
+        
+        // Close modal on Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeTripModal();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contactez TRIPHORIA - Agence de voyage à Annaba, Algérie. Téléphone, WhatsApp, Email et formulaire de contact.">
+    <title>Contactez-nous - TRIPHORIA</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Page Specific CSS -->
+    <style>
+        .contact-hero {
+            height: 50vh;
+            min-height: 400px;
+            background: linear-gradient(rgba(26, 42, 74, 0.8), rgba(26, 42, 74, 0.9)), 
+                        url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .contact-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--off-white);
+        }
+        
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: var(--spacing-3xl);
+        }
+        
+        .contact-info {
+            background: var(--gradient-primary);
+            padding: var(--spacing-2xl);
+            border-radius: var(--radius-xl);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-info::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+        
+        .contact-info h2 {
+            color: var(--white);
+            font-size: var(--fs-2xl);
+            margin-bottom: var(--spacing-xl);
+            position: relative;
+        }
+        
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            position: relative;
+        }
+        
+        .contact-info-icon {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--fs-lg);
+        }
+        
+        .contact-info-content h3 {
+            font-size: var(--fs-lg);
+            color: var(--white);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .contact-info-content p,
+        .contact-info-content a {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: var(--fs-base);
+            line-height: 1.6;
+        }
+        
+        .contact-info-content a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .contact-social {
+            margin-top: var(--spacing-2xl);
+            padding-top: var(--spacing-xl);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+        
+        .contact-social h3 {
+            color: var(--white);
+            font-size: var(--fs-lg);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+        
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: var(--fs-lg);
+            transition: var(--transition-base);
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .contact-hours {
+            margin-top: var(--spacing-xl);
+            padding: var(--spacing-lg);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            position: relative;
+        }
+        
+        .contact-hours h3 {
+            color: var(--white);
+            font-size: var(--fs-base);
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .hours-list {
+            font-size: var(--fs-sm);
+        }
+        
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--spacing-xs) 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .hours-list .day {
+            opacity: 0.85;
+        }
+        
+        .hours-list .time {
+            font-weight: var(--fw-semibold);
+        }
+        
+        .contact-form-container {
+            background: var(--white);
+            padding: var(--spacing-2xl);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .contact-form-container h2 {
+            font-size: var(--fs-2xl);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .contact-form-container > p {
+            color: var(--medium-gray);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-md);
+        }
+        
+        .form-grid .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+            margin-top: var(--spacing-lg);
+        }
+        
+        .form-note {
+            font-size: var(--fs-xs);
+            color: var(--medium-gray);
+            margin-top: var(--spacing-md);
+        }
+        
+        .form-note i {
+            color: var(--success-color);
+        }
+        
+        .map-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--white);
+        }
+        
+        .map-container {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+        
+        .map-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: var(--spacing-xl);
+            background: linear-gradient(to top, rgba(26, 42, 74, 0.95), transparent);
+            color: var(--white);
+        }
+        
+        .map-overlay h3 {
+            color: var(--white);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .map-overlay p {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            opacity: 0.9;
+        }
+        
+        .map-overlay p i {
+            color: var(--secondary-color);
+        }
+        
+        .faq-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--off-white);
+        }
+        
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .faq-question {
+            padding: var(--spacing-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: var(--fw-semibold);
+            color: var(--primary-color);
+            transition: var(--transition-base);
+        }
+        
+        .faq-question:hover {
+            background: var(--off-white);
+        }
+        
+        .faq-question i {
+            transition: var(--transition-base);
+            color: var(--secondary-color);
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            padding: 0 var(--spacing-lg);
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 var(--spacing-lg) var(--spacing-lg);
+            max-height: 500px;
+        }
+        
+        .faq-answer p {
+            color: var(--medium-gray);
+            line-height: 1.7;
+        }
+        
+        .quick-contact {
+            padding: var(--spacing-3xl) 0;
+            background: var(--gradient-primary);
+        }
+        
+        .quick-contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-xl);
+        }
+        
+        .quick-contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            color: var(--white);
+            transition: var(--transition-base);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        .quick-contact-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .quick-contact-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto var(--spacing-md);
+            background: var(--secondary-color);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--fs-2xl);
+        }
+        
+        .quick-contact-card h3 {
+            color: var(--white);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .quick-contact-card p {
+            opacity: 0.9;
+            margin-bottom: var(--spacing-md);
+            font-size: var(--fs-sm);
+        }
+        
+        .quick-contact-card a.btn {
+            background: var(--white);
+            color: var(--primary-color);
+        }
+        
+        .quick-contact-card a.btn:hover {
+            background: var(--secondary-color);
+            color: var(--white);
+        }
+        
+        @media (max-width: 992px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .form-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher" id="langSwitcher">
+        <button class="lang-btn active" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="ar">عربي</button>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/213549182590" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-text">TRIPHORIA</span>
+                    <span class="logo-tagline" data-fr="Voyages & Découvertes" data-ar="رحلات واكتشافات">Voyages & Découvertes</span>
+                </a>
+
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Réservations" data-ar="الحجوزات">Réservations <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="hotels.html"><i class="fas fa-hotel"></i> Hôtels</a></li>
+                                <li><a href="flights.html"><i class="fas fa-plane"></i> Vols</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Visa" data-ar="التأشيرات">Visa <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="visa.html"><i class="fas fa-passport"></i> Demande de Visa</a></li>
+                                <li><a href="evisa.html"><i class="fas fa-bolt"></i> eVisa Rapide</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="omra.html" class="nav-link" data-fr="Omra" data-ar="العمرة">Omra</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Voyages" data-ar="الرحلات">Voyages <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="trips-algeria.html"><i class="fas fa-flag"></i> Algérie</a></li>
+                                <li><a href="trips-international.html"><i class="fas fa-globe"></i> International</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="about.html" class="nav-link">À Propos</a></li>
+                        <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-right">
+                    <a href="tel:213549182590" class="header-phone">
+                        <i class="fas fa-phone"></i>
+                        <span>213549182590</span>
+                    </a>
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contact Hero -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-fr="Contactez-nous" data-ar="اتصل بنا">Contactez-nous</h1>
+                <p data-fr="Nous sommes là pour répondre à toutes vos questions et vous accompagner dans vos projets de voyage" data-ar="نحن هنا للإجابة على جميع أسئلتك ومرافقتك في مشاريع سفرك">Nous sommes là pour répondre à toutes vos questions et vous accompagner dans vos projets de voyage</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Contact Cards -->
+    <section class="quick-contact">
+        <div class="container">
+            <div class="quick-contact-grid">
+                <div class="quick-contact-card">
+                    <div class="quick-contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3 data-fr="Appelez-nous" data-ar="اتصل بنا">Appelez-nous</h3>
+                    <p data-fr="Pour une réponse immédiate" data-ar="للحصول على رد فوري">Pour une réponse immédiate</p>
+                    <a href="tel:213549182590" class="btn btn-sm">
+                        213549182590
+                    </a>
+                </div>
+                
+                <div class="quick-contact-card">
+                    <div class="quick-contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3 data-fr="WhatsApp" data-ar="واتساب">WhatsApp</h3>
+                    <p data-fr="Chat instantané 24/7" data-ar="دردشة فورية 24/7">Chat instantané 24/7</p>
+                    <a href="https://wa.me/213549182590" class="btn btn-sm" target="_blank">
+                        <span data-fr="Envoyer un Message" data-ar="إرسال رسالة">Envoyer un Message</span>
+                    </a>
+                </div>
+                
+                <div class="quick-contact-card">
+                    <div class="quick-contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 data-fr="Email" data-ar="البريد الإلكتروني">Email</h3>
+                    <p data-fr="Réponse sous 24h" data-ar="الرد خلال 24 ساعة">Réponse sous 24h</p>
+                    <a href="mailto:KMEBARKI889@GMAIL.COM" class="btn btn-sm">
+                        <span data-fr="Envoyer un Email" data-ar="إرسال بريد">Envoyer un Email</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-wrapper">
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <h2 data-fr="Informations de Contact" data-ar="معلومات الاتصال">Informations de Contact</h2>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-info-content">
+                            <h3 data-fr="Notre Adresse" data-ar="عنواننا">Notre Adresse</h3>
+                            <p>420 Rue Oued Kouba<br>Annaba, 23000<br>Algeria</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-info-content">
+                            <h3 data-fr="Téléphone" data-ar="الهاتف">Téléphone</h3>
+                            <p>
+                                <a href="tel:213549182590">+213 549 182 590</a><br>
+                                <a href="tel:213540660549">+213 540 660 549</a>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-info-content">
+                            <h3 data-fr="WhatsApp" data-ar="واتساب">WhatsApp</h3>
+                            <p><a href="https://wa.me/213549182590">+213 549 182 590</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-info-content">
+                            <h3 data-fr="Email" data-ar="البريد الإلكتروني">Email</h3>
+                            <p><a href="mailto:KMEBARKI889@GMAIL.COM">KMEBARKI889@GMAIL.COM</a></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Business Hours -->
+                    <div class="contact-hours">
+                        <h3>
+                            <i class="fas fa-clock"></i>
+                            <span data-fr="Heures d'Ouverture" data-ar="ساعات العمل">Heures d'Ouverture</span>
+                        </h3>
+                        <ul class="hours-list">
+                            <li>
+                                <span class="day" data-fr="Dimanche - Jeudi" data-ar="الأحد - الخميس">Dimanche - Jeudi</span>
+                                <span class="time">08:00 - 18:00</span>
+                            </li>
+                            <li>
+                                <span class="day" data-fr="Samedi" data-ar="السبت">Samedi</span>
+                                <span class="time">09:00 - 13:00</span>
+                            </li>
+                            <li>
+                                <span class="day" data-fr="Vendredi" data-ar="الجمعة">Vendredi</span>
+                                <span class="time" data-fr="Fermé" data-ar="مغلق">Fermé</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="contact-social">
+                        <h3 data-fr="Suivez-nous" data-ar="تابعنا">Suivez-nous</h3>
+                        <div class="social-links">
+                            <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                            <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                            <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="contact-form-container">
+                    <h2 data-fr="Envoyez-nous un Message" data-ar="أرسل لنا رسالة">Envoyez-nous un Message</h2>
+                    <p data-fr="Remplissez le formulaire ci-dessous et nous vous répondrons dans les plus brefs délais" data-ar="املأ النموذج أدناه وسنرد عليك في أقرب وقت ممكن">Remplissez le formulaire ci-dessous et nous vous répondrons dans les plus brefs délais</p>
+                    
+                    <form id="contactForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label data-fr="Prénom" data-ar="الاسم">Prénom <span class="required">*</span></label>
+                                <input type="text" name="firstName" required placeholder="Votre prénom">
+                            </div>
+                            <div class="form-group">
+                                <label data-fr="Nom" data-ar="اللقب">Nom <span class="required">*</span></label>
+                                <input type="text" name="lastName" required placeholder="Votre nom">
+                            </div>
+                            <div class="form-group">
+                                <label data-fr="Email" data-ar="البريد الإلكتروني">Email <span class="required">*</span></label>
+                                <input type="email" name="email" required placeholder="votre@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label data-fr="Téléphone" data-ar="الهاتف">Téléphone <span class="required">*</span></label>
+                                <input type="tel" name="phone" required placeholder="+213 XXX XXX XXX">
+                            </div>
+                            <div class="form-group full-width">
+                                <label data-fr="Sujet" data-ar="الموضوع">Sujet <span class="required">*</span></label>
+                                <select name="subject" required>
+                                    <option value="" data-fr="Sélectionnez un sujet" data-ar="اختر موضوعاً">Sélectionnez un sujet</option>
+                                    <option value="reservation" data-fr="Réservation" data-ar="حجز">Réservation</option>
+                                    <option value="visa" data-fr="Demande de Visa" data-ar="طلب تأشيرة">Demande de Visa</option>
+                                    <option value="omra" data-fr="Omra" data-ar="عمرة">Omra</option>
+                                    <option value="voyage" data-fr="Voyage Organisé" data-ar="رحلة منظمة">Voyage Organisé</option>
+                                    <option value="reclamation" data-fr="Réclamation" data-ar="شكوى">Réclamation</option>
+                                    <option value="partenariat" data-fr="Partenariat" data-ar="شراكة">Partenariat</option>
+                                    <option value="autre" data-fr="Autre" data-ar="آخر">Autre</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label data-fr="Message" data-ar="الرسالة">Message <span class="required">*</span></label>
+                                <textarea name="message" required placeholder="Décrivez votre demande en détail..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fab fa-whatsapp"></i>
+                                <span data-fr="Envoyer via WhatsApp" data-ar="إرسال عبر واتساب">Envoyer via WhatsApp</span>
+                            </button>
+                            <button type="button" class="btn btn-outline-sm" onclick="sendByEmail()">
+                                <i class="fas fa-envelope"></i>
+                                <span data-fr="Envoyer par Email" data-ar="إرسال بالبريد">Envoyer par Email</span>
+                            </button>
+                        </div>
+                        
+                        <p class="form-note">
+                            <i class="fas fa-lock"></i>
+                            <span data-fr="Vos informations sont sécurisées et ne seront jamais partagées avec des tiers." data-ar="معلوماتك آمنة ولن تتم مشاركتها مع أطراف ثالثة.">Vos informations sont sécurisées et ne seront jamais partagées avec des tiers.</span>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Notre Emplacement" data-ar="موقعنا">Notre Emplacement</h2>
+                <p class="section-subtitle" data-fr="Venez nous rendre visite à notre bureau" data-ar="تفضل بزيارتنا في مكتبنا">Venez nous rendre visite à notre bureau</p>
+            </div>
+            
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3222.1234567890123!2d7.7654321!3d36.9012345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzbCsDU0JzA0LjQiTiA3wrA0NSc1NS42IkU!5e0!3m2!1sen!2sdz!4v1234567890123"
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                <div class="map-overlay">
+                    <h3>TRIPHORIA</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 420 Rue Oued Kouba, Annaba, 23000, Algeria</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Questions Fréquentes" data-ar="الأسئلة الشائعة">Questions Fréquentes</h2>
+                <p class="section-subtitle" data-fr="Réponses aux questions les plus courantes" data-ar="إجابات على الأسئلة الأكثر شيوعاً">Réponses aux questions les plus courantes</p>
+            </div>
+            
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span data-fr="Comment puis-je faire une réservation?" data-ar="كيف يمكنني إجراء حجز؟">Comment puis-je faire une réservation?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-fr="Vous pouvez faire une réservation de plusieurs façons : via notre site web en remplissant les formulaires de réservation, par WhatsApp au +213 549 182 590, par téléphone ou en visitant notre bureau à Annaba." data-ar="يمكنك إجراء حجز بعدة طرق: عبر موقعنا الإلكتروني بملء نماذج الحجز، عبر واتساب على +213 549 182 590، عبر الهاتف أو بزيارة مكتبنا في عنابة.">Vous pouvez faire une réservation de plusieurs façons : via notre site web en remplissant les formulaires de réservation, par WhatsApp au +213 549 182 590, par téléphone ou en visitant notre bureau à Annaba.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span data-fr="Quels sont les modes de paiement acceptés?" data-ar="ما هي طرق الدفع المقبولة؟">Quels sont les modes de paiement acceptés?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-fr="Nous acceptons le paiement en espèces (DZD), les virements bancaires et les paiements par CCP. Pour les détails de paiement, contactez-nous directement." data-ar="نقبل الدفع نقداً (DZD)، التحويلات البنكية والدفع عبر CCP. للحصول على تفاصيل الدفع، اتصل بنا مباشرة.">Nous acceptons le paiement en espèces (DZD), les virements bancaires et les paiements par CCP. Pour les détails de paiement, contactez-nous directement.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span data-fr="Combien de temps à l'avance dois-je réserver?" data-ar="قبل كم من الوقت يجب أن أحجز؟">Combien de temps à l'avance dois-je réserver?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-fr="Pour les vols et hôtels, nous recommandons de réserver au moins 2-4 semaines à l'avance. Pour les visas, prévoyez 4-8 semaines selon le type de visa. Pour l'Omra, nous conseillons 1-2 mois à l'avance." data-ar="للرحلات والفنادق، نوصي بالحجز قبل 2-4 أسابيع على الأقل. للتأشيرات، خطط قبل 4-8 أسابيع حسب نوع التأشيرة. للعمرة، ننصح قبل 1-2 شهر.">Pour les vols et hôtels, nous recommandons de réserver au moins 2-4 semaines à l'avance. Pour les visas, prévoyez 4-8 semaines selon le type de visa. Pour l'Omra, nous conseillons 1-2 mois à l'avance.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span data-fr="Puis-je modifier ou annuler ma réservation?" data-ar="هل يمكنني تعديل أو إلغاء حجزي؟">Puis-je modifier ou annuler ma réservation?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-fr="Oui, les modifications et annulations sont possibles selon les conditions de chaque service. Des frais peuvent s'appliquer. Contactez-nous le plus tôt possible pour toute modification." data-ar="نعم، التعديلات والإلغاءات ممكنة حسب شروط كل خدمة. قد تطبق رسوم. اتصل بنا في أقرب وقت ممكن لأي تعديل.">Oui, les modifications et annulations sont possibles selon les conditions de chaque service. Des frais peuvent s'appliquer. Contactez-nous le plus tôt possible pour toute modification.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span data-fr="Proposez-vous des assurances voyage?" data-ar="هل تقدمون تأمين السفر؟">Proposez-vous des assurances voyage?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-fr="Oui, nous proposons différentes formules d'assurance voyage en partenariat avec des assureurs reconnus. L'assurance couvre généralement les frais médicaux, l'annulation et les bagages perdus." data-ar="نعم، نقدم صيغ مختلفة من تأمين السفر بالشراكة مع شركات تأمين معترف بها. التأمين يغطي عادة المصاريف الطبية، الإلغاء والأمتعة المفقودة.">Oui, nous proposons différentes formules d'assurance voyage en partenariat avec des assureurs reconnus. L'assurance couvre généralement les frais médicaux, l'annulation et les bagages perdus.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-logo">TRIPHORIA</h3>
+                    <p class="footer-about">Votre partenaire de confiance pour des voyages inoubliables.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Liens Rapides</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="about.html">À Propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="hotels.html">Hôtels</a></li>
+                        <li><a href="flights.html">Vols</a></li>
+                        <li><a href="visa.html">Visa</a></li>
+                        <li><a href="omra.html">Omra</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 420 Rue Oued Kouba, Annaba</li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:213549182590">213549182590</a></li>
+                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/213549182590">213549182590</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:KMEBARKI889@GMAIL.COM">KMEBARKI889@GMAIL.COM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 TRIPHORIA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+    
+    <!-- Page Specific JavaScript -->
+    <script>
+        // Toggle FAQ
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            faqItem.classList.toggle('active');
+        }
+        
+        // Handle Contact Form Submission (WhatsApp)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            
+            let message = `📞 *NOUVEAU MESSAGE DE CONTACT*\n\n`;
+            message += `👤 *Nom:* ${formData.get('firstName')} ${formData.get('lastName')}\n`;
+            message += `📧 *Email:* ${formData.get('email')}\n`;
+            message += `📱 *Téléphone:* ${formData.get('phone')}\n`;
+            message += `📋 *Sujet:* ${formData.get('subject')}\n\n`;
+            message += `💬 *Message:*\n${formData.get('message')}\n\n`;
+            message += `---\n_Message envoyé depuis TRIPHORIA Contact_`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/213549182590?text=${encodedMessage}`, '_blank');
+            
+            // Reset form
+            this.reset();
+        });
+        
+        // Send by Email
+        function sendByEmail() {
+            const form = document.getElementById('contactForm');
+            const formData = new FormData(form);
+            
+            const subject = `[TRIPHORIA] ${formData.get('subject')} - ${formData.get('firstName')} ${formData.get('lastName')}`;
+            const body = `Nom: ${formData.get('firstName')} ${formData.get('lastName')}
+Email: ${formData.get('email')}
+Téléphone: ${formData.get('phone')}
+Sujet: ${formData.get('subject')}
+
+Message:
+${formData.get('message')}`;
+            
+            window.location.href = `mailto:KMEBARKI889@GMAIL.COM?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+    </script>
+</body>
+</html>

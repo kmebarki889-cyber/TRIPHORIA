@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TRIPHORIA - Agence de Voyage en Algérie. Réservation d'hôtels, vols, visa, Omra et voyages.">
+    <title>TRIPHORIA - Agence de Voyage</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher" id="langSwitcher">
+        <button class="lang-btn active" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="ar">عربي</button>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/213549182590" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <a href="index.html" class="logo">
+                    <span class="logo-text">TRIPHORIA</span>
+                    <span class="logo-tagline" data-fr="Voyages & Découvertes" data-ar="رحلات واكتشافات">Voyages & Découvertes</span>
+                </a>
+
+                <!-- Navigation -->
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link active" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Réservations" data-ar="الحجوزات">Réservations <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="hotels.html" data-fr="Hôtels" data-ar="الفنادق"><i class="fas fa-hotel"></i> Hôtels</a></li>
+                                <li><a href="flights.html" data-fr="Vols" data-ar="الرحلات الجوية"><i class="fas fa-plane"></i> Vols</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Visa" data-ar="التأشيرات">Visa <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="visa.html" data-fr="Demande de Visa" data-ar="طلب التأشيرة"><i class="fas fa-passport"></i> Demande de Visa</a></li>
+                                <li><a href="evisa.html" data-fr="eVisa Rapide" data-ar="تأشيرة إلكترونية"><i class="fas fa-bolt"></i> eVisa Rapide</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="omra.html" class="nav-link" data-fr="Omra" data-ar="العمرة">Omra</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Voyages" data-ar="الرحلات">Voyages <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="trips-algeria.html" data-fr="Algérie" data-ar="الجزائر"><i class="fas fa-flag"></i> Algérie</a></li>
+                                <li><a href="trips-international.html" data-fr="International" data-ar="دولي"><i class="fas fa-globe"></i> International</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="about.html" class="nav-link" data-fr="À Propos" data-ar="من نحن">À Propos</a></li>
+                        <li><a href="contact.html" class="nav-link" data-fr="Contact" data-ar="اتصل بنا">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Header Right -->
+                <div class="header-right">
+                    <a href="tel:213549182590" class="header-phone">
+                        <i class="fas fa-phone"></i>
+                        <span>213549182590</span>
+                    </a>
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-slider">
+            <!-- Slide 1 -->
+            <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1920');">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title" data-fr="Découvrez le Monde avec TRIPHORIA" data-ar="اكتشف العالم مع تريفوريا">Découvrez le Monde avec TRIPHORIA</h1>
+                    <p class="hero-subtitle" data-fr="Votre partenaire de confiance pour des voyages inoubliables" data-ar="شريكك الموثوق لرحلات لا تُنسى">Votre partenaire de confiance pour des voyages inoubliables</p>
+                    <div class="hero-buttons">
+                        <a href="#services" class="btn btn-primary" data-fr="Nos Services" data-ar="خدماتنا">Nos Services</a>
+                        <a href="contact.html" class="btn btn-outline" data-fr="Contactez-nous" data-ar="اتصل بنا">Contactez-nous</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1920');">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title" data-fr="Réservez Votre Omra" data-ar="احجز عمرتك">Réservez Votre Omra</h1>
+                    <p class="hero-subtitle" data-fr="Packages complets pour une expérience spirituelle unique" data-ar="باقات كاملة لتجربة روحانية فريدة">Packages complets pour une expérience spirituelle unique</p>
+                    <div class="hero-buttons">
+                        <a href="omra.html" class="btn btn-primary" data-fr="Voir les Packages" data-ar="عرض الباقات">Voir les Packages</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=1920');">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title" data-fr="Explorez l'Algérie" data-ar="استكشف الجزائر">Explorez l'Algérie</h1>
+                    <p class="hero-subtitle" data-fr="Du Sahara aux côtes méditerranéennes" data-ar="من الصحراء إلى سواحل البحر الأبيض المتوسط">Du Sahara aux côtes méditerranéennes</p>
+                    <div class="hero-buttons">
+                        <a href="trips-algeria.html" class="btn btn-primary" data-fr="Découvrir" data-ar="اكتشف">Découvrir</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Slider Controls -->
+        <div class="hero-controls">
+            <button class="hero-prev"><i class="fas fa-chevron-left"></i></button>
+            <div class="hero-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+            <button class="hero-next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- Quick Search Section -->
+    <section class="quick-search" id="quickSearch">
+        <div class="container">
+            <div class="search-tabs">
+                <button class="search-tab active" data-tab="hotels">
+                    <i class="fas fa-hotel"></i>
+                    <span data-fr="Hôtels" data-ar="الفنادق">Hôtels</span>
+                </button>
+                <button class="search-tab" data-tab="flights">
+                    <i class="fas fa-plane"></i>
+                    <span data-fr="Vols" data-ar="الرحلات الجوية">Vols</span>
+                </button>
+                <button class="search-tab" data-tab="visa">
+                    <i class="fas fa-passport"></i>
+                    <span data-fr="Visa" data-ar="التأشيرة">Visa</span>
+                </button>
+                <button class="search-tab" data-tab="omra">
+                    <i class="fas fa-kaaba"></i>
+                    <span data-fr="Omra" data-ar="العمرة">Omra</span>
+                </button>
+            </div>
+
+            <!-- Hotels Search Form -->
+            <div class="search-form active" id="hotelsForm">
+                <form id="hotelSearchForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-fr="Destination" data-ar="الوجهة">Destination</label>
+                            <select name="destination" required>
+                                <option value="" data-fr="Choisir une ville" data-ar="اختر مدينة">Choisir une ville</option>
+                                <optgroup label="Algérie">
+                                    <option value="Alger">Alger</option>
+                                    <option value="Oran">Oran</option>
+                                    <option value="Constantine">Constantine</option>
+                                    <option value="Annaba">Annaba</option>
+                                    <option value="Tlemcen">Tlemcen</option>
+                                    <option value="Ghardaia">Ghardaia</option>
+                                    <option value="Tamanrasset">Tamanrasset</option>
+                                </optgroup>
+                                <optgroup label="International">
+                                    <option value="Istanbul">Istanbul</option>
+                                    <option value="Dubai">Dubai</option>
+                                    <option value="Tunis">Tunis</option>
+                                    <option value="Cairo">Cairo</option>
+                                    <option value="Paris">Paris</option>
+                                    <option value="Barcelona">Barcelona</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Arrivée" data-ar="تاريخ الوصول">Arrivée</label>
+                            <input type="date" name="checkin" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Départ" data-ar="تاريخ المغادرة">Départ</label>
+                            <input type="date" name="checkout" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Chambres" data-ar="الغرف">Chambres</label>
+                            <select name="rooms" required>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Adultes" data-ar="البالغين">Adultes</label>
+                            <select name="adults" required>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Enfants (2-12 ans)" data-ar="الأطفال (2-12 سنة)">Enfants (2-12 ans)</label>
+                            <select name="children" id="hotelChildren">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Children Ages (Dynamic) -->
+                    <div class="form-row children-ages" id="hotelChildrenAges" style="display: none;">
+                        <!-- Ages will be added dynamically -->
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-fr="Nom Complet" data-ar="الاسم الكامل">Nom Complet</label>
+                            <input type="text" name="fullname" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Téléphone" data-ar="الهاتف">Téléphone</label>
+                            <input type="tel" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Email" data-ar="البريد الإلكتروني">Email</label>
+                            <input type="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-search"></i>
+                                <span data-fr="Demander un Devis" data-ar="طلب عرض سعر">Demander un Devis</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Flights Search Form -->
+            <div class="search-form" id="flightsForm">
+                <form id="flightSearchForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-fr="Type de Vol" data-ar="نوع الرحلة">Type de Vol</label>
+                            <select name="tripType" id="tripType" required>
+                                <option value="roundtrip" data-fr="Aller-Retour" data-ar="ذهاب وإياب">Aller-Retour</option>
+                                <option value="oneway" data-fr="Aller Simple" data-ar="ذهاب فقط">Aller Simple</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Départ de" data-ar="المغادرة من">Départ de</label>
+                            <input type="text" name="departure" placeholder="Ville ou Aéroport" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Destination" data-ar="الوجهة">Destination</label>
+                            <input type="text" name="arrival" placeholder="Ville ou Aéroport" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Date Départ" data-ar="تاريخ المغادرة">Date Départ</label>
+                            <input type="date" name="departDate" required>
+                        </div>
+                        <div class="form-group" id="returnDateGroup">
+                            <label data-fr="Date Retour" data-ar="تاريخ العودة">Date Retour</label>
+                            <input type="date" name="returnDate">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-fr="Adultes" data-ar="البالغين">Adultes</label>
+                            <select name="adults" required>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Enfants (2-11 ans)" data-ar="الأطفال (2-11 سنة)">Enfants (2-11 ans)</label>
+                            <select name="children" id="flightChildren">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Bébés (0-2 ans)" data-ar="الرضع (0-2 سنة)">Bébés (0-2 ans)</label>
+                            <select name="infants">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Classe" data-ar="الدرجة">Classe</label>
+                            <select name="class" required>
+                                <option value="economy" data-fr="Économique" data-ar="اقتصادية">Économique</option>
+                                <option value="business" data-fr="Affaires" data-ar="أعمال">Affaires</option>
+                                <option value="first" data-fr="Première" data-ar="أولى">Première</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Children Ages (Dynamic) -->
+                    <div class="form-row children-ages" id="flightChildrenAges" style="display: none;">
+                        <!-- Ages will be added dynamically -->
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-fr="Nom Complet" data-ar="الاسم الكامل">Nom Complet</label>
+                            <input type="text" name="fullname" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Téléphone" data-ar="الهاتف">Téléphone</label>
+                            <input type="tel" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Email" data-ar="البريد الإلكتروني">Email</label>
+                            <input type="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-search"></i>
+                                <span data-fr="Demander un Devis" data-ar="طلب عرض سعر">Demander un Devis</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Visa Search Form -->
+            <div class="search-form" id="visaForm">
+                <form id="visaSearchForm">
+                    <div class="form-row">
+                        <div class="form-group flex-2">
+                            <label data-fr="Type de Visa" data-ar="نوع التأشيرة">Type de Visa</label>
+                            <select name="visaType" required>
+                                <option value="" data-fr="Choisir un type" data-ar="اختر نوعاً">Choisir un type</option>
+                                <option value="schengen">Schengen (Europe)</option>
+                                <option value="uk">Royaume-Uni (UK)</option>
+                                <option value="usa">États-Unis (USA)</option>
+                                <option value="canada">Canada</option>
+                                <option value="australia">Australie</option>
+                                <option value="other" data-fr="Autre" data-ar="آخر">Autre</option>
+                            </select>
+                        </div>
+                        <div class="form-group flex-2">
+                            <label data-fr="Nom Complet" data-ar="الاسم الكامل">Nom Complet</label>
+                            <input type="text" name="fullname" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Téléphone" data-ar="الهاتف">Téléphone</label>
+                            <input type="tel" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-arrow-right"></i>
+                                <span data-fr="Commencer la Demande" data-ar="بدء الطلب">Commencer la Demande</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Omra Search Form -->
+            <div class="search-form" id="omraForm">
+                <form id="omraSearchForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-fr="Type de Package" data-ar="نوع الباقة">Type de Package</label>
+                            <select name="package" required>
+                                <option value="" data-fr="Choisir un package" data-ar="اختر باقة">Choisir un package</option>
+                                <option value="economic" data-fr="Économique" data-ar="اقتصادية">Économique</option>
+                                <option value="vip">VIP</option>
+                                <option value="ramadan" data-fr="Spécial Ramadan" data-ar="خاص رمضان">Spécial Ramadan</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Durée" data-ar="المدة">Durée</label>
+                            <select name="duration" required>
+                                <option value="15" data-fr="15 Jours" data-ar="15 يوم">15 Jours</option>
+                                <option value="21" data-fr="21 Jours" data-ar="21 يوم">21 Jours</option>
+                                <option value="30" data-fr="30 Jours" data-ar="30 يوم">30 Jours</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Nombre de Voyageurs" data-ar="عدد المسافرين">Nombre de Voyageurs</label>
+                            <select name="travelers" required>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Date Souhaitée" data-ar="التاريخ المطلوب">Date Souhaitée</label>
+                            <input type="date" name="travelDate" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-fr="Nom Complet" data-ar="الاسم الكامل">Nom Complet</label>
+                            <input type="text" name="fullname" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Téléphone" data-ar="الهاتف">Téléphone</label>
+                            <input type="tel" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-fr="Email" data-ar="البريد الإلكتروني">Email</label>
+                            <input type="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-kaaba"></i>
+                                <span data-fr="Réserver Omra" data-ar="حجز العمرة">Réserver Omra</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Nos Services" data-ar="خدماتنا">Nos Services</h2>
+                <p class="section-subtitle" data-fr="Découvrez notre gamme complète de services de voyage" data-ar="اكتشف مجموعتنا الكاملة من خدمات السفر">Découvrez notre gamme complète de services de voyage</p>
+            </div>
+            <div class="services-grid">
+                <!-- Hotels -->
+                <div class="service-card" data-aos="fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3 class="service-title" data-fr="Réservation d'Hôtels" data-ar="حجز الفنادق">Réservation d'Hôtels</h3>
+                    <p class="service-desc" data-fr="Réservez les meilleurs hôtels en Algérie et dans le monde entier" data-ar="احجز أفضل الفنادق في الجزائر والعالم">Réservez les meilleurs hôtels en Algérie et dans le monde entier</p>
+                    <a href="hotels.html" class="btn btn-outline-sm" data-fr="Réserver" data-ar="احجز الآن">Réserver</a>
+                </div>
+                <!-- Flights -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3 class="service-title" data-fr="Billets d'Avion" data-ar="تذاكر الطيران">Billets d'Avion</h3>
+                    <p class="service-desc" data-fr="Trouvez les meilleurs tarifs pour vos vols nationaux et internationaux" data-ar="احصل على أفضل الأسعار لرحلاتك الداخلية والدولية">Trouvez les meilleurs tarifs pour vos vols nationaux et internationaux</p>
+                    <a href="flights.html" class="btn btn-outline-sm" data-fr="Rechercher" data-ar="ابحث الآن">Rechercher</a>
+                </div>
+                <!-- Visa -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon">
+                        <i class="fas fa-passport"></i>
+                    </div>
+                    <h3 class="service-title" data-fr="Services Visa" data-ar="خدمات التأشيرة">Services Visa</h3>
+                    <p class="service-desc" data-fr="Assistance complète pour vos demandes de visa (Schengen, USA, Canada...)" data-ar="مساعدة كاملة لطلبات التأشيرة (شنغن، أمريكا، كندا...)">Assistance complète pour vos demandes de visa (Schengen, USA, Canada...)</p>
+                    <a href="visa.html" class="btn btn-outline-sm" data-fr="Demander" data-ar="قدم طلبك">Demander</a>
+                </div>
+                <!-- eVisa -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="service-title" data-fr="eVisa Rapide" data-ar="تأشيرة إلكترونية سريعة">eVisa Rapide</h3>
+                    <p class="service-desc" data-fr="Visa électronique pour les destinations accessibles au passeport algérien" data-ar="تأشيرة إلكترونية للوجهات المتاحة للجواز الجزائري">Visa électronique pour les destinations accessibles au passeport algérien</p>
+                    <a href="evisa.html" class="btn btn-outline-sm" data-fr="Voir les Pays" data-ar="عرض الدول">Voir les Pays</a>
+                </div>
+                <!-- Omra -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-icon">
+                        <i class="fas fa-kaaba"></i>
+                    </div>
+                    <h3 class="service-title" data-fr="Omra" data-ar="العمرة">Omra</h3>
+                    <p class="service-desc" data-fr="Packages Omra complets avec hébergement près du Haram" data-ar="باقات عمرة كاملة مع إقامة قريبة من الحرم">Packages Omra complets avec hébergement près du Haram</p>
+                    <a href="omra.html" class="btn btn-outline-sm" data-fr="Voir les Packages" data-ar="عرض الباقات">Voir les Packages</a>
+                </div>
+                <!-- Trips -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3 class="service-title" data-fr="Voyages Organisés" data-ar="رحلات منظمة">Voyages Organisés</h3>
+                    <p class="service-desc" data-fr="Découvrez l'Algérie et le monde avec nos circuits touristiques" data-ar="اكتشف الجزائر والعالم مع رحلاتنا السياحية">Découvrez l'Algérie et le monde avec nos circuits touristiques</p>
+                    <a href="trips-algeria.html" class="btn btn-outline-sm" data-fr="Explorer" data-ar="استكشف">Explorer</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- eVisa Countries Section -->
+    <section class="evisa-section" id="evisa">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="eVisa pour Passeport Algérien" data-ar="تأشيرة إلكترونية للجواز الجزائري">eVisa pour Passeport Algérien</h2>
+                <p class="section-subtitle" data-fr="Demandez votre visa électronique facilement pour ces destinations" data-ar="قدم طلب تأشيرتك الإلكترونية بسهولة لهذه الوجهات">Demandez votre visa électronique facilement pour ces destinations</p>
+            </div>
+            <div class="evisa-grid">
+                <!-- Azerbaijan -->
+                <div class="evisa-card" onclick="openVisaModal('Azerbaijan', '🇦🇿')">
+                    <div class="evisa-flag">🇦🇿</div>
+                    <h4 class="evisa-country">Azerbaijan</h4>
+                    <p class="evisa-req" data-fr="Passeport + Photo" data-ar="جواز سفر + صورة">Passeport + Photo</p>
+                </div>
+                <!-- Malaysia -->
+                <div class="evisa-card" onclick="openVisaModal('Malaysia', '🇲🇾')">
+                    <div class="evisa-flag">🇲🇾</div>
+                    <h4 class="evisa-country">Malaysia</h4>
+                    <p class="evisa-req" data-fr="Passeport + Photo" data-ar="جواز سفر + صورة">Passeport + Photo</p>
+                </div>
+                <!-- Egypt -->
+                <div class="evisa-card" onclick="openVisaModal('Egypt', '🇪🇬')">
+                    <div class="evisa-flag">🇪🇬</div>
+                    <h4 class="evisa-country">Egypt</h4>
+                    <p class="evisa-req" data-fr="Passeport + Photo" data-ar="جواز سفر + صورة">Passeport + Photo</p>
+                </div>
+                <!-- Jordan -->
+                <div class="evisa-card" onclick="openVisaModal('Jordan', '🇯🇴')">
+                    <div class="evisa-flag">🇯🇴</div>
+                    <h4 class="evisa-country">Jordan</h4>
+                    <p class="evisa-req" data-fr="Passeport + Photo" data-ar="جواز سفر + صورة">Passeport + Photo</p>
+                </div>
+                <!-- Thailand -->
+                <div class="evisa-card" onclick="openVisaModal('Thailand', '🇹🇭')">
+                    <div class="evisa-flag">🇹🇭</div>
+                    <h4 class="evisa-country">Thailand</h4>
+                    <p class="evisa-req" data-fr="Passeport + Photo" data-ar="جواز سفر + صورة">Passeport + Photo</p>
+                </div>
+                <!-- Indonesia -->
+                <div class="evisa-card" onclick="openVisaModal('Indonesia', '🇮🇩')">
+                    <div class="evisa-flag">🇮🇩</div>
+                    <h4 class="evisa-country">Indonesia</h4>
+                    <p class="evisa-req" data-fr="Passeport + Photo" data-ar="جواز سفر + صورة">Passeport + Photo</p>
+                </div>
+                <!-- Kenya -->
+                <div class="evisa-card" onclick="openVisaModal('Kenya', '🇰🇪')">
+                    <div class="evisa-flag">🇰🇪</div>
+                    <h4 class="evisa-country">Kenya</h4>
+                    <p class="evisa-req" data-fr="Passeport + Photo" data-ar="جواز سفر + صورة">Passeport + Photo</p>
+                </div>
+                <!-- Ethiopia -->
+                <div class="evisa-card" onclick="openVisaModal('Ethiopia', '🇪🇹')">
+                    <div class="evisa-flag">🇪🇹</div>
+                    <h4 class="evisa-country">Ethiopia</h4>
+                    <p class="evisa-req" data-fr="Passeport + Photo" data-ar="جواز سفر + صورة">Passeport + Photo</p>
+                </div>
+                <!-- Qatar -->
+                <div class="evisa-card" onclick="openVisaModal('Qatar', '🇶🇦')">
+                    <div class="evisa-flag">🇶🇦</div>
+                    <h4 class="evisa-country">Qatar</h4>
+                    <p class="evisa-req" data-fr="Passeport + Photo" data-ar="جواز سفر + صورة">Passeport + Photo</p>
+                </div>
+                <!-- Oman -->
+                <div class="evisa-card" onclick="openVisaModal('Oman', '🇴🇲')">
+                    <div class="evisa-flag">🇴🇲</div>
+                    <h4 class="evisa-country">Oman</h4>
+                    <p class="evisa-req" data-fr="Passeport + Photo" data-ar="جواز سفر + صورة">Passeport + Photo</p>
+                </div>
+                <!-- Bahrain -->
+                <div class="evisa-card" onclick="openVisaModal('Bahrain', '🇧🇭')">
+                    <div class="evisa-flag">🇧🇭</div>
+                    <h4 class="evisa-country">Bahrain</h4>
+                    <p class="evisa-req" data-fr="Passeport + Photo" data-ar="جواز سفر + صورة">Passeport + Photo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Algeria Trips Section -->
+    <section class="trips-section algeria-trips" id="algeriaTrips">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Découvrez l'Algérie" data-ar="اكتشف الجزائر">Découvrez l'Algérie</h2>
+                <p class="section-subtitle" data-fr="Du Sahara aux côtes méditerranéennes, explorez les merveilles de l'Algérie" data-ar="من الصحراء إلى سواحل البحر المتوسط، استكشف روائع الجزائر">Du Sahara aux côtes méditerranéennes, explorez les merveilles de l'Algérie</p>
+            </div>
+            <div class="trips-grid">
+                <!-- Sahara -->
+                <div class="trip-card">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1509023464722-18d996393ca8?w=600');">
+                        <div class="trip-overlay"></div>
+                        <span class="trip-badge" data-fr="Populaire" data-ar="شائع">Populaire</span>
+                    </div>
+                    <div class="trip-content">
+                        <h3 class="trip-title" data-fr="Sahara Desert Tour" data-ar="جولة صحراء الجزائر">Sahara Desert Tour</h3>
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Taghit, Timimoun, Djanet</p>
+                        <p class="trip-desc" data-fr="Explorez les dunes dorées, les oasis et les paysages époustouflants du Sahara algérien" data-ar="استكشف الكثبان الذهبية والواحات والمناظر الخلابة للصحراء الجزائرية">Explorez les dunes dorées, les oasis et les paysages époustouflants du Sahara algérien</p>
+                        <a href="trip-details.html?trip=sahara" class="btn btn-primary btn-sm" data-fr="Voir Détails" data-ar="عرض التفاصيل">Voir Détails</a>
+                    </div>
+                </div>
+                <!-- Tassili -->
+                <div class="trip-card">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600');">
+                        <div class="trip-overlay"></div>
+                        <span class="trip-badge badge-adventure" data-fr="Aventure" data-ar="مغامرة">Aventure</span>
+                    </div>
+                    <div class="trip-content">
+                        <h3 class="trip-title" data-fr="Tassili N'Ajjer Adventure" data-ar="مغامرة تاسيلي ناجر">Tassili N'Ajjer Adventure</h3>
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Djanet, Illizi</p>
+                        <p class="trip-desc" data-fr="Site UNESCO avec des peintures rupestres préhistoriques et des formations rocheuses uniques" data-ar="موقع يونسكو مع رسومات صخرية ما قبل التاريخ وتكوينات صخرية فريدة">Site UNESCO avec des peintures rupestres préhistoriques et des formations rocheuses uniques</p>
+                        <a href="trip-details.html?trip=tassili" class="btn btn-primary btn-sm" data-fr="Voir Détails" data-ar="عرض التفاصيل">Voir Détails</a>
+                    </div>
+                </div>
+                <!-- Hoggar -->
+                <div class="trip-card">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1682686581362-7c13c2d4b88c?w=600');">
+                        <div class="trip-overlay"></div>
+                    </div>
+                    <div class="trip-content">
+                        <h3 class="trip-title" data-fr="Montagnes du Hoggar" data-ar="جبال الهقار">Montagnes du Hoggar</h3>
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Tamanrasset, Assekrem</p>
+                        <p class="trip-desc" data-fr="Admirez le lever du soleil depuis l'Assekrem et explorez les montagnes volcaniques" data-ar="شاهد شروق الشمس من أسكرام واستكشف الجبال البركانية">Admirez le lever du soleil depuis l'Assekrem et explorez les montagnes volcaniques</p>
+                        <a href="trip-details.html?trip=hoggar" class="btn btn-primary btn-sm" data-fr="Voir Détails" data-ar="عرض التفاصيل">Voir Détails</a>
+                    </div>
+                </div>
+                <!-- Mediterranean Coast -->
+                <div class="trip-card">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600');">
+                        <div class="trip-overlay"></div>
+                        <span class="trip-badge badge-beach" data-fr="Plage" data-ar="شاطئ">Plage</span>
+                    </div>
+                    <div class="trip-content">
+                        <h3 class="trip-title" data-fr="Côte Méditerranéenne" data-ar="الساحل المتوسطي">Côte Méditerranéenne</h3>
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Algiers, Tipaza, Cherchell</p>
+                        <p class="trip-desc" data-fr="Plages magnifiques, ruines romaines et villes côtières historiques" data-ar="شواطئ رائعة، آثار رومانية ومدن ساحلية تاريخية">Plages magnifiques, ruines romaines et villes côtières historiques</p>
+                        <a href="trip-details.html?trip=mediterranean" class="btn btn-primary btn-sm" data-fr="Voir Détails" data-ar="عرض التفاصيل">Voir Détails</a>
+                    </div>
+                </div>
+                <!-- Kabylie -->
+                <div class="trip-card">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600');">
+                        <div class="trip-overlay"></div>
+                        <span class="trip-badge badge-nature" data-fr="Nature" data-ar="طبيعة">Nature</span>
+                    </div>
+                    <div class="trip-content">
+                        <h3 class="trip-title" data-fr="Montagnes de Kabylie" data-ar="جبال القبائل">Montagnes de Kabylie</h3>
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Djurdjura, Tikjda</p>
+                        <p class="trip-desc" data-fr="Montagnes verdoyantes, villages traditionnels et culture berbère authentique" data-ar="جبال خضراء، قرى تقليدية وثقافة أمازيغية أصيلة">Montagnes verdoyantes, villages traditionnels et culture berbère authentique</p>
+                        <a href="trip-details.html?trip=kabylie" class="btn btn-primary btn-sm" data-fr="Voir Détails" data-ar="عرض التفاصيل">Voir Détails</a>
+                    </div>
+                </div>
+                <!-- Constantine -->
+                <div class="trip-card">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600');">
+                        <div class="trip-overlay"></div>
+                        <span class="trip-badge badge-cultural" data-fr="Culturel" data-ar="ثقافي">Culturel</span>
+                    </div>
+                    <div class="trip-content">
+                        <h3 class="trip-title" data-fr="Constantine - Cité des Ponts" data-ar="قسنطينة - مدينة الجسور">Constantine - Cité des Ponts</h3>
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Constantine</p>
+                        <p class="trip-desc" data-fr="Découvrez la ville suspendue, ses ponts spectaculaires et son riche patrimoine" data-ar="اكتشف المدينة المعلقة، جسورها المذهلة وتراثها الغني">Découvrez la ville suspendue, ses ponts spectaculaires et son riche patrimoine</p>
+                        <a href="trip-details.html?trip=constantine" class="btn btn-primary btn-sm" data-fr="Voir Détails" data-ar="عرض التفاصيل">Voir Détails</a>
+                    </div>
+                </div>
+                <!-- Oran -->
+                <div class="trip-card">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?w=600');">
+                        <div class="trip-overlay"></div>
+                    </div>
+                    <div class="trip-content">
+                        <h3 class="trip-title" data-fr="Oran & Côte Ouest" data-ar="وهران والساحل الغربي">Oran & Côte Ouest</h3>
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Oran, Ain El Turck</p>
+                        <p class="trip-desc" data-fr="Forteresse Santa Cruz, plages dorées et vie nocturne animée" data-ar="قلعة سانتا كروز، شواطئ ذهبية وحياة ليلية نابضة">Forteresse Santa Cruz, plages dorées et vie nocturne animée</p>
+                        <a href="trip-details.html?trip=oran" class="btn btn-primary btn-sm" data-fr="Voir Détails" data-ar="عرض التفاصيل">Voir Détails</a>
+                    </div>
+                </div>
+                <!-- Ghardaia -->
+                <div class="trip-card">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1553913861-c0a9e3a7d229?w=600');">
+                        <div class="trip-overlay"></div>
+                        <span class="trip-badge badge-heritage" data-fr="Patrimoine" data-ar="تراث">Patrimoine</span>
+                    </div>
+                    <div class="trip-content">
+                        <h3 class="trip-title" data-fr="Ghardaia & Vallée du M'Zab" data-ar="غرداية ووادي مزاب">Ghardaia & Vallée du M'Zab</h3>
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Ghardaia</p>
+                        <p class="trip-desc" data-fr="Patrimoine mondial UNESCO, architecture unique et culture mozabite" data-ar="تراث عالمي يونسكو، عمارة فريدة وثقافة مزابية">Patrimoine mondial UNESCO, architecture unique et culture mozabite</p>
+                        <a href="trip-details.html?trip=ghardaia" class="btn btn-primary btn-sm" data-fr="Voir Détails" data-ar="عرض التفاصيل">Voir Détails</a>
+                    </div>
+                </div>
+            </div>
+            <div class="section-cta">
+                <a href="trips-algeria.html" class="btn btn-primary" data-fr="Voir Tous les Voyages en Algérie" data-ar="عرض جميع الرحلات في الجزائر">Voir Tous les Voyages en Algérie</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- International Trips Section -->
+    <section class="trips-section international-trips" id="internationalTrips">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Voyages Internationaux" data-ar="رحلات دولية">Voyages Internationaux</h2>
+                <p class="section-subtitle" data-fr="Explorez le monde avec TRIPHORIA" data-ar="استكشف العالم مع تريفوريا">Explorez le monde avec TRIPHORIA</p>
+            </div>
+            <div class="trips-grid">
+                <!-- Tunisia -->
+                <div class="trip-card">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1565108781866-83ddffcd3a87?w=600');">
+                        <div class="trip-overlay"></div>
+                        <span class="trip-badge" data-fr="Proche" data-ar="قريب">Proche</span>
+                    </div>
+                    <div class="trip-content">
+                        <h3 class="trip-title">🇹🇳 Tunisie</h3>
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Tunis, Sousse, Djerba</p>
+                        <p class="trip-desc" data-fr="Médina historique, plages paradisiaques et cuisine délicieuse" data-ar="مدينة تاريخية، شواطئ رائعة ومطبخ لذيذ">Médina historique, plages paradisiaques et cuisine délicieuse</p>
+                        <a href="trip-details.html?trip=tunisia" class="btn btn-primary btn-sm" data-fr="Voir Détails" data-ar="عرض التفاصيل">Voir Détails</a>
+                    </div>
+                </div>
+                <!-- Turkey -->
+                <div class="trip-card">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?w=600');">
+                        <div class="trip-overlay"></div>
+                        <span class="trip-badge badge-popular" data-fr="Populaire" data-ar="شائع">Populaire</span>
+                    </div>
+                    <div class="trip-content">
+                        <h3 class="trip-title">🇹🇷 Turquie</h3>
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Istanbul, Cappadocia, Antalya</p>
+                        <p class="trip-desc" data-fr="Mélange unique d'Orient et d'Occident, histoire millénaire et paysages incroyables" data-ar="مزيج فريد من الشرق والغرب، تاريخ عريق ومناظر خلابة">Mélange unique d'Orient et d'Occident, histoire millénaire et paysages incroyables</p>
+                        <a href="trip-details.html?trip=turkey" class="btn btn-primary btn-sm" data-fr="Voir Détails" data-ar="عرض التفاصيل">Voir Détails</a>
+                    </div>
+                </div>
+                <!-- Egypt -->
+                <div class="trip-card">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=600');">
+                        <div class="trip-overlay"></div>
+                        <span class="trip-badge badge-cultural" data-fr="Historique" data-ar="تاريخي">Historique</span>
+                    </div>
+                    <div class="trip-content">
+                        <h3 class="trip-title">🇪🇬 Égypte</h3>
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Cairo, Luxor, Hurghada</p>
+                        <p class="trip-desc" data-fr="Pyramides majestueuses, temples antiques et mer Rouge cristalline" data-ar="أهرامات عظيمة، معابد قديمة والبحر الأحمر الصافي">Pyramides majestueuses, temples antiques et mer Rouge cristalline</p>
+                        <a href="trip-details.html?trip=egypt" class="btn btn-primary btn-sm" data-fr="Voir Détails" data-ar="عرض التفاصيل">Voir Détails</a>
+                    </div>
+                </div>
+                <!-- Dubai -->
+                <div class="trip-card">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600');">
+                        <div class="trip-overlay"></div>
+                        <span class="trip-badge badge-luxury" data-fr="Luxe" data-ar="فخامة">Luxe</span>
+                    </div>
+                    <div class="trip-content">
+                        <h3 class="trip-title">🇦🇪 Dubai & UAE</h3>
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Dubai, Abu Dhabi</p>
+                        <p class="trip-desc" data-fr="Gratte-ciels futuristes, shopping de luxe et expériences uniques" data-ar="ناطحات سحاب مستقبلية، تسوق فاخر وتجارب فريدة">Gratte-ciels futuristes, shopping de luxe et expériences uniques</p>
+                        <a href="trip-details.html?trip=dubai" class="btn btn-primary btn-sm" data-fr="Voir Détails" data-ar="عرض التفاصيل">Voir Détails</a>
+                    </div>
+                </div>
+                <!-- Morocco -->
+                <div class="trip-card">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=600');">
+                        <div class="trip-overlay"></div>
+                    </div>
+                    <div class="trip-content">
+                        <h3 class="trip-title">🇲🇦 Maroc</h3>
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Marrakech, Casablanca</p>
+                        <p class="trip-desc" data-fr="Médinas colorées, montagnes de l'Atlas et hospitalité légendaire" data-ar="مدن قديمة ملونة، جبال الأطلس وضيافة أسطورية">Médinas colorées, montagnes de l'Atlas et hospitalité légendaire</p>
+                        <a href="trip-details.html?trip=morocco" class="btn btn-primary btn-sm" data-fr="Voir Détails" data-ar="عرض التفاصيل">Voir Détails</a>
+                    </div>
+                </div>
+                <!-- Spain -->
+                <div class="trip-card">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1583422409516-2895a77efded?w=600');">
+                        <div class="trip-overlay"></div>
+                    </div>
+                    <div class="trip-content">
+                        <h3 class="trip-title">🇪🇸 Espagne</h3>
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Barcelona, Madrid</p>
+                        <p class="trip-desc" data-fr="Art, architecture, plages méditerranéennes et culture vibrante" data-ar="فن، عمارة، شواطئ متوسطية وثقافة نابضة">Art, architecture, plages méditerranéennes et culture vibrante</p>
+                        <a href="trip-details.html?trip=spain" class="btn btn-primary btn-sm" data-fr="Voir Détails" data-ar="عرض التفاصيل">Voir Détails</a>
+                    </div>
+                </div>
+                <!-- Italy -->
+                <div class="trip-card">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=600');">
+                        <div class="trip-overlay"></div>
+                    </div>
+                    <div class="trip-content">
+                        <h3 class="trip-title">🇮🇹 Italie</h3>
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Rome, Venice</p>
+                        <p class="trip-desc" data-fr="Colisée, canaux de Venise et la meilleure cuisine du monde" data-ar="الكولوسيوم، قنوات فينيسيا وأفضل مطبخ في العالم">Colisée, canaux de Venise et la meilleure cuisine du monde</p>
+                        <a href="trip-details.html?trip=italy" class="btn btn-primary btn-sm" data-fr="Voir Détails" data-ar="عرض التفاصيل">Voir Détails</a>
+                    </div>
+                </div>
+                <!-- Greece -->
+                <div class="trip-card">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1533105079780-92b9be482077?w=600');">
+                        <div class="trip-overlay"></div>
+                    </div>
+                    <div class="trip-content">
+                        <h3 class="trip-title">🇬🇷 Grèce</h3>
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Athens, Santorini</p>
+                        <p class="trip-desc" data-fr="Acropole mythique, îles paradisiaques et couchers de soleil magiques" data-ar="أكروبوليس الأسطوري، جزر رائعة وغروب ساحر">Acropole mythique, îles paradisiaques et couchers de soleil magiques</p>
+                        <a href="trip-details.html?trip=greece" class="btn btn-primary btn-sm" data-fr="Voir Détails" data-ar="عرض التفاصيل">Voir Détails</a>
+                    </div>
+                </div>
+            </div>
+            <div class="section-cta">
+                <a href="trips-international.html" class="btn btn-primary" data-fr="Voir Tous les Voyages Internationaux" data-ar="عرض جميع الرحلات الدولية">Voir Tous les Voyages Internationaux</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Omra Packages Section -->
+    <section class="omra-section" id="omraPackages">
+        <div class="container">
+            <div class="section-header light">
+                <h2 class="section-title" data-fr="Packages Omra" data-ar="باقات العمرة">Packages Omra</h2>
+                <p class="section-subtitle" data-fr="Vivez une expérience spirituelle inoubliable" data-ar="عش تجربة روحانية لا تُنسى">Vivez une expérience spirituelle inoubliable</p>
+            </div>
+            <div class="omra-grid">
+                <!-- Economic Package -->
+                <div class="omra-card">
+                    <div class="omra-image" style="background-image: url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=600');">
+                        <div class="omra-overlay"></div>
+                        <span class="omra-type" data-fr="Économique" data-ar="اقتصادي">Économique</span>
+                    </div>
+                    <div class="omra-content">
+                        <h3 class="omra-title" data-fr="Package Économique" data-ar="الباقة الاقتصادية">Package Économique</h3>
+                        <ul class="omra-features">
+                            <li><i class="fas fa-check"></i> <span data-fr="Hôtel 3 étoiles" data-ar="فندق 3 نجوم">Hôtel 3 étoiles</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Vol aller-retour" data-ar="رحلة ذهاب وإياب">Vol aller-retour</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Transport aéroport" data-ar="نقل من المطار">Transport aéroport</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Guide spirituel" data-ar="مرشد ديني">Guide spirituel</span></li>
+                        </ul>
+                        <div class="omra-duration">
+                            <i class="fas fa-clock"></i>
+                            <span data-fr="15, 21 ou 30 jours" data-ar="15، 21 أو 30 يوم">15, 21 ou 30 jours</span>
+                        </div>
+                        <a href="omra.html?package=economic" class="btn btn-primary btn-block" data-fr="Réserver Maintenant" data-ar="احجز الآن">Réserver Maintenant</a>
+                    </div>
+                </div>
+                <!-- VIP Package -->
+                <div class="omra-card featured">
+                    <div class="omra-image" style="background-image: url('https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?w=600');">
+                        <div class="omra-overlay"></div>
+                        <span class="omra-type vip">VIP</span>
+                        <span class="featured-badge" data-fr="Recommandé" data-ar="موصى به">Recommandé</span>
+                    </div>
+                    <div class="omra-content">
+                        <h3 class="omra-title" data-fr="Package VIP" data-ar="باقة VIP">Package VIP</h3>
+                        <ul class="omra-features">
+                            <li><i class="fas fa-check"></i> <span data-fr="Hôtel 5 étoiles près du Haram" data-ar="فندق 5 نجوم قريب من الحرم">Hôtel 5 étoiles près du Haram</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Vol direct" data-ar="رحلة مباشرة">Vol direct</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Transport privé" data-ar="نقل خاص">Transport privé</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Guide spirituel privé" data-ar="مرشد ديني خاص">Guide spirituel privé</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Repas inclus" data-ar="وجبات مشمولة">Repas inclus</span></li>
+                        </ul>
+                        <div class="omra-duration">
+                            <i class="fas fa-clock"></i>
+                            <span data-fr="15, 21 ou 30 jours" data-ar="15، 21 أو 30 يوم">15, 21 ou 30 jours</span>
+                        </div>
+                        <a href="omra.html?package=vip" class="btn btn-primary btn-block" data-fr="Réserver Maintenant" data-ar="احجز الآن">Réserver Maintenant</a>
+                    </div>
+                </div>
+                <!-- Ramadan Package -->
+                <div class="omra-card">
+                    <div class="omra-image" style="background-image: url('https://images.unsplash.com/photo-1564769625905-50e93615e769?w=600');">
+                        <div class="omra-overlay"></div>
+                        <span class="omra-type ramadan" data-fr="Ramadan" data-ar="رمضان">Ramadan</span>
+                    </div>
+                    <div class="omra-content">
+                        <h3 class="omra-title" data-fr="Spécial Ramadan" data-ar="خاص رمضان">Spécial Ramadan</h3>
+                        <ul class="omra-features">
+                            <li><i class="fas fa-check"></i> <span data-fr="Hôtel 4-5 étoiles" data-ar="فندق 4-5 نجوم">Hôtel 4-5 étoiles</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Vol aller-retour" data-ar="رحلة ذهاب وإياب">Vol aller-retour</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Iftar & Suhoor inclus" data-ar="إفطار وسحور مشمول">Iftar & Suhoor inclus</span></li>
+                            <li><i class="fas fa-check"></i> <span data-fr="Programme spirituel spécial" data-ar="برنامج ديني خاص">Programme spirituel spécial</span></li>
+                        </ul>
+                        <div class="omra-duration">
+                            <i class="fas fa-clock"></i>
+                            <span data-fr="15, 21 ou 30 jours" data-ar="15، 21 أو 30 يوم">15, 21 ou 30 jours</span>
+                        </div>
+                        <a href="omra.html?package=ramadan" class="btn btn-primary btn-block" data-fr="Réserver Maintenant" data-ar="احجز الآن">Réserver Maintenant</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-us" id="whyUs">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Pourquoi Choisir TRIPHORIA?" data-ar="لماذا تختار تريفوريا؟">Pourquoi Choisir TRIPHORIA?</h2>
+                <p class="section-subtitle" data-fr="Une équipe passionnée à votre service" data-ar="فريق شغوف في خدمتك">Une équipe passionnée à votre service</p>
+            </div>
+            <div class="why-us-grid">
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3 class="why-title" data-fr="Professionnalisme" data-ar="احترافية">Professionnalisme</h3>
+                    <p class="why-desc" data-fr="Une équipe d'experts passionnés qui pensent comme de grands entrepreneurs" data-ar="فريق من الخبراء الشغوفين يفكرون كرواد أعمال كبار">Une équipe d'experts passionnés qui pensent comme de grands entrepreneurs</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="why-title" data-fr="Support 24/7" data-ar="دعم على مدار الساعة">Support 24/7</h3>
+                    <p class="why-desc" data-fr="Assistance disponible à tout moment pour répondre à vos besoins" data-ar="مساعدة متاحة في أي وقت للرد على احتياجاتك">Assistance disponible à tout moment pour répondre à vos besoins</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3 class="why-title" data-fr="Meilleurs Prix" data-ar="أفضل الأسعار">Meilleurs Prix</h3>
+                    <p class="why-desc" data-fr="Des tarifs compétitifs sans compromis sur la qualité" data-ar="أسعار تنافسية دون المساس بالجودة">Des tarifs compétitifs sans compromis sur la qualité</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="why-title" data-fr="Confiance & Sécurité" data-ar="ثقة وأمان">Confiance & Sécurité</h3>
+                    <p class="why-desc" data-fr="Vos voyages et vos données sont entre de bonnes mains" data-ar="رحلاتك وبياناتك في أيد أمينة">Vos voyages et vos données sont entre de bonnes mains</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners" id="partners">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Nos Partenaires" data-ar="شركاؤنا">Nos Partenaires</h2>
+            </div>
+            <div class="partners-slider">
+                <div class="partner-logo">
+                    <img src="https://via.placeholder.com/150x80?text=Airline+Partner" alt="Airline Partner">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://via.placeholder.com/150x80?text=Hotel+Chain" alt="Hotel Partner">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://via.placeholder.com/150x80?text=Travel+Partner" alt="Travel Partner">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://via.placeholder.com/150x80?text=Insurance" alt="Insurance Partner">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://via.placeholder.com/150x80?text=Tour+Operator" alt="Tour Partner">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Company Info -->
+                <div class="footer-col">
+                    <h3 class="footer-logo">TRIPHORIA</h3>
+                    <p class="footer-about" data-fr="Votre partenaire de confiance pour des voyages inoubliables. Nous transformons vos rêves de voyage en réalité." data-ar="شريكك الموثوق لرحلات لا تُنسى. نحول أحلام سفرك إلى حقيقة.">Votre partenaire de confiance pour des voyages inoubliables. Nous transformons vos rêves de voyage en réalité.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h4 class="footer-title" data-fr="Liens Rapides" data-ar="روابط سريعة">Liens Rapides</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+                        <li><a href="hotels.html" data-fr="Hôtels" data-ar="الفنادق">Hôtels</a></li>
+                        <li><a href="flights.html" data-fr="Vols" data-ar="الرحلات الجوية">Vols</a></li>
+                        <li><a href="visa.html" data-fr="Visa" data-ar="التأشيرات">Visa</a></li>
+                        <li><a href="omra.html" data-fr="Omra" data-ar="العمرة">Omra</a></li>
+                        <li><a href="about.html" data-fr="À Propos" data-ar="من نحن">À Propos</a></li>
+                    </ul>
+                </div>
+                <!-- Services -->
+                <div class="footer-col">
+                    <h4 class="footer-title" data-fr="Nos Services" data-ar="خدماتنا">Nos Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="hotels.html" data-fr="Réservation d'Hôtels" data-ar="حجز الفنادق">Réservation d'Hôtels</a></li>
+                        <li><a href="flights.html" data-fr="Billets d'Avion" data-ar="تذاكر الطيران">Billets d'Avion</a></li>
+                        <li><a href="visa.html" data-fr="Demande de Visa" data-ar="طلب التأشيرة">Demande de Visa</a></li>
+                        <li><a href="evisa.html" data-fr="eVisa Rapide" data-ar="تأشيرة إلكترونية">eVisa Rapide</a></li>
+                        <li><a href="trips-algeria.html" data-fr="Voyages Algérie" data-ar="رحلات الجزائر">Voyages Algérie</a></li>
+                        <li><a href="trips-international.html" data-fr="Voyages Internationaux" data-ar="رحلات دولية">Voyages Internationaux</a></li>
+                    </ul>
+                </div>
+                <!-- Contact Info -->
+                <div class="footer-col">
+                    <h4 class="footer-title" data-fr="Contact" data-ar="اتصل بنا">Contact</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>420 Rue Oued Kouba, Annaba, 23000, Algeria</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:213549182590">213549182590</a>
+                        </li>
+                        <li>
+                            <i class="fab fa-whatsapp"></i>
+                            <a href="https://wa.me/213549182590">213549182590</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:KMEBARKI889@GMAIL.COM">KMEBARKI889@GMAIL.COM</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright" data-fr="© 2024 TRIPHORIA. Tous droits réservés." data-ar="© 2024 تريفوريا. جميع الحقوق محفوظة.">© 2024 TRIPHORIA. Tous droits réservés.</p>
+                <div class="footer-bottom-links">
+                    <a href="terms.html" data-fr="Conditions Générales" data-ar="الشروط والأحكام">Conditions Générales</a>
+                    <a href="privacy.html" data-fr="Politique de Confidentialité" data-ar="سياسة الخصوصية">Politique de Confidentialité</a>
+                    <a href="faq.html" data-fr="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Visa Application Modal -->
+    <div class="modal" id="visaModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeVisaModal()">&times;</button>
+            <div class="modal-header">
+                <span class="modal-flag" id="modalFlag"></span>
+                <h2 class="modal-title" id="modalTitle"></h2>
+            </div>
+            <div class="modal-body">
+                <form id="evisaApplicationForm">
+                    <input type="hidden" name="country" id="visaCountry">
+                    
+                    <div class="form-section">
+                        <h3 class="form-section-title" data-fr="Informations Personnelles" data-ar="المعلومات الشخصية">Informations Personnelles</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-fr="Prénom" data-ar="الاسم">Prénom</label>
+                                <input type="text" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label data-fr="Nom" data-ar="اللقب">Nom</label>
+                                <input type="text" name="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-fr="Email" data-ar="البريد الإلكتروني">Email</label>
+                                <input type="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label data-fr="Téléphone" data-ar="الهاتف">Téléphone</label>
+                                <input type="tel" name="phone" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="form-section-title" data-fr="Documents Requis" data-ar="الوثائق المطلوبة">Documents Requis</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-fr="Passeport (PDF)" data-ar="جواز السفر (PDF)">Passeport (PDF)</label>
+                                <input type="file" name="passport" accept=".pdf,.jpg,.jpeg,.png" required>
+                            </div>
+                            <div class="form-group">
+                                <label data-fr="Photo Personnelle" data-ar="صورة شخصية">Photo Personnelle</label>
+                                <input type="file" name="photo" accept=".jpg,.jpeg,.png" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fab fa-whatsapp"></i>
+                        <span data-fr="Envoyer la Demande" data-ar="إرسال الطلب">Envoyer la Demande</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

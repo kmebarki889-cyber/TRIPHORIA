@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TRIPHORIA - Découvrez l'Algérie. Voyages organisés au Sahara, Tassili, Hoggar, Constantine, Kabylie et plus.">
+    <title>Voyages en Algérie - TRIPHORIA</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Page Specific CSS -->
+    <style>
+        .trips-hero {
+            height: 70vh;
+            min-height: 500px;
+            background: linear-gradient(rgba(26, 42, 74, 0.5), rgba(26, 42, 74, 0.7)), 
+                        url('https://images.unsplash.com/photo-1509023464722-18d996393ca8?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+        
+        .trips-hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: linear-gradient(to top, var(--white), transparent);
+        }
+        
+        .trips-hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .trips-hero h1 {
+            font-size: var(--fs-6xl);
+            margin-bottom: var(--spacing-md);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .trips-hero p {
+            font-size: var(--fs-xl);
+            max-width: 700px;
+            margin: 0 auto var(--spacing-xl);
+            opacity: 0.95;
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-3xl);
+            flex-wrap: wrap;
+        }
+        
+        .hero-stat {
+            text-align: center;
+        }
+        
+        .hero-stat-number {
+            font-size: var(--fs-4xl);
+            font-weight: var(--fw-bold);
+            color: var(--secondary-color);
+        }
+        
+        .hero-stat-label {
+            font-size: var(--fs-sm);
+            opacity: 0.9;
+        }
+        
+        .filter-section {
+            padding: var(--spacing-2xl) 0;
+            background: var(--white);
+            position: sticky;
+            top: 80px;
+            z-index: 50;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+        
+        .filter-tab {
+            padding: var(--spacing-sm) var(--spacing-xl);
+            background: var(--off-white);
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: var(--transition-base);
+            font-weight: var(--fw-medium);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .filter-tab:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .filter-tab.active {
+            background: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+        
+        .filter-tab i {
+            font-size: var(--fs-sm);
+        }
+        
+        .trips-section {
+            padding: var(--spacing-4xl) 0;
+            background: var(--off-white);
+        }
+        
+        .trips-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-xl);
+        }
+        
+        .trip-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-base);
+        }
+        
+        .trip-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .trip-image {
+            position: relative;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .trip-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+        }
+        
+        .trip-badge {
+            position: absolute;
+            top: var(--spacing-md);
+            left: var(--spacing-md);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-full);
+            font-size: var(--fs-xs);
+            font-weight: var(--fw-semibold);
+            color: var(--white);
+            z-index: 1;
+        }
+        
+        .badge-popular { background: #e74c3c; }
+        .badge-adventure { background: #e67e22; }
+        .badge-cultural { background: #9b59b6; }
+        .badge-nature { background: #27ae60; }
+        .badge-beach { background: #3498db; }
+        .badge-heritage { background: #f39c12; }
+        
+        .trip-duration {
+            position: absolute;
+            bottom: var(--spacing-md);
+            right: var(--spacing-md);
+            background: rgba(0,0,0,0.7);
+            color: var(--white);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-full);
+            font-size: var(--fs-xs);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            z-index: 1;
+        }
+        
+        .trip-content {
+            padding: var(--spacing-xl);
+        }
+        
+        .trip-location {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--secondary-color);
+            font-size: var(--fs-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .trip-title {
+            font-size: var(--fs-xl);
+            margin-bottom: var(--spacing-sm);
+            color: var(--primary-color);
+        }
+        
+        .trip-description {
+            color: var(--medium-gray);
+            font-size: var(--fs-sm);
+            line-height: 1.6;
+            margin-bottom: var(--spacing-md);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .trip-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .trip-feature {
+            background: var(--off-white);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-sm);
+            font-size: var(--fs-xs);
+            color: var(--dark-gray);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+        
+        .trip-feature i {
+            color: var(--secondary-color);
+        }
+        
+        .trip-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .trip-price {
+            font-size: var(--fs-sm);
+            color: var(--medium-gray);
+        }
+        
+        .why-algeria {
+            padding: var(--spacing-4xl) 0;
+            background: var(--white);
+        }
+        
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-xl);
+        }
+        
+        .why-card {
+            text-align: center;
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            transition: var(--transition-base);
+        }
+        
+        .why-card:hover {
+            background: var(--off-white);
+            transform: translateY(-5px);
+        }
+        
+        .why-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--spacing-md);
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: var(--fs-2xl);
+        }
+        
+        .booking-cta {
+            padding: var(--spacing-4xl) 0;
+            background: var(--gradient-primary);
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .booking-cta h2 {
+            color: var(--white);
+            font-size: var(--fs-3xl);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .booking-cta p {
+            font-size: var(--fs-lg);
+            opacity: 0.9;
+            margin-bottom: var(--spacing-xl);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Modal Styles */
+        .trip-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-lg);
+        }
+        
+        .trip-modal.active {
+            display: flex;
+        }
+        
+        .trip-modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+        }
+        
+        .trip-modal-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            max-height: 90vh;
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            overflow-y: auto;
+        }
+        
+        .trip-modal-header {
+            position: relative;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .trip-modal-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+        }
+        
+        .trip-modal-close {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border: none;
+            border-radius: var(--radius-full);
+            font-size: var(--fs-xl);
+            cursor: pointer;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-base);
+        }
+        
+        .trip-modal-close:hover {
+            background: var(--danger-color);
+            color: var(--white);
+        }
+        
+        .trip-modal-title {
+            position: absolute;
+            bottom: var(--spacing-xl);
+            left: var(--spacing-xl);
+            right: var(--spacing-xl);
+            color: var(--white);
+            z-index: 1;
+        }
+        
+        .trip-modal-title h2 {
+            color: var(--white);
+            font-size: var(--fs-2xl);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .trip-modal-title p {
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .trip-modal-body {
+            padding: var(--spacing-xl);
+        }
+        
+        .trip-modal-section {
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .trip-modal-section h3 {
+            font-size: var(--fs-lg);
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .trip-modal-section h3 i {
+            color: var(--secondary-color);
+        }
+        
+        .includes-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-sm);
+        }
+        
+        .includes-list li {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: var(--fs-sm);
+            color: var(--dark-gray);
+        }
+        
+        .includes-list li i {
+            color: var(--success-color);
+        }
+        
+        @media (max-width: 992px) {
+            .trips-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .trips-hero h1 {
+                font-size: var(--fs-4xl);
+            }
+            
+            .trips-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-section {
+                position: relative;
+                top: 0;
+            }
+            
+            .includes-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher" id="langSwitcher">
+        <button class="lang-btn active" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="ar">عربي</button>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/213549182590" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-text">TRIPHORIA</span>
+                    <span class="logo-tagline" data-fr="Voyages & Découvertes" data-ar="رحلات واكتشافات">Voyages & Découvertes</span>
+                </a>
+
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Réservations" data-ar="الحجوزات">Réservations <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="hotels.html"><i class="fas fa-hotel"></i> Hôtels</a></li>
+                                <li><a href="flights.html"><i class="fas fa-plane"></i> Vols</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-fr="Visa" data-ar="التأشيرات">Visa <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="visa.html"><i class="fas fa-passport"></i> Demande de Visa</a></li>
+                                <li><a href="evisa.html"><i class="fas fa-bolt"></i> eVisa Rapide</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="omra.html" class="nav-link" data-fr="Omra" data-ar="العمرة">Omra</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle active" data-fr="Voyages" data-ar="الرحلات">Voyages <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="trips-algeria.html"><i class="fas fa-flag"></i> Algérie</a></li>
+                                <li><a href="trips-international.html"><i class="fas fa-globe"></i> International</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="about.html" class="nav-link">À Propos</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-right">
+                    <a href="tel:213549182590" class="header-phone">
+                        <i class="fas fa-phone"></i>
+                        <span>213549182590</span>
+                    </a>
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trips Hero -->
+    <section class="trips-hero">
+        <div class="trips-hero-content">
+            <h1 data-fr="Découvrez l'Algérie" data-ar="اكتشف الجزائر">Découvrez l'Algérie</h1>
+            <p data-fr="Du Sahara majestueux aux côtes méditerranéennes, explorez les merveilles cachées de la plus grande nation d'Afrique" data-ar="من الصحراء الكبرى المهيبة إلى سواحل البحر المتوسط، استكشف الكنوز المخفية لأكبر دولة في أفريقيا">Du Sahara majestueux aux côtes méditerranéennes, explorez les merveilles cachées de la plus grande nation d'Afrique</p>
+            
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number">8+</span>
+                    <span class="hero-stat-label" data-fr="Destinations" data-ar="وجهات">Destinations</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">7</span>
+                    <span class="hero-stat-label" data-fr="Sites UNESCO" data-ar="مواقع اليونسكو">Sites UNESCO</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">4</span>
+                    <span class="hero-stat-label" data-fr="Zones Climatiques" data-ar="مناطق مناخية">Zones Climatiques</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">
+                    <i class="fas fa-th"></i>
+                    <span data-fr="Tous" data-ar="الكل">Tous</span>
+                </button>
+                <button class="filter-tab" data-filter="desert">
+                    <i class="fas fa-sun"></i>
+                    <span data-fr="Désert" data-ar="الصحراء">Désert</span>
+                </button>
+                <button class="filter-tab" data-filter="mountain">
+                    <i class="fas fa-mountain"></i>
+                    <span data-fr="Montagne" data-ar="الجبال">Montagne</span>
+                </button>
+                <button class="filter-tab" data-filter="coast">
+                    <i class="fas fa-water"></i>
+                    <span data-fr="Côte" data-ar="الساحل">Côte</span>
+                </button>
+                <button class="filter-tab" data-filter="cultural">
+                    <i class="fas fa-landmark"></i>
+                    <span data-fr="Culturel" data-ar="ثقافي">Culturel</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trips Section -->
+    <section class="trips-section">
+        <div class="container">
+            <div class="trips-grid" id="tripsGrid">
+                
+                <!-- Sahara Tour -->
+                <div class="trip-card" data-category="desert" onclick="openTripModal('sahara')">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1509023464722-18d996393ca8?w=600');">
+                        <span class="trip-badge badge-popular" data-fr="Populaire" data-ar="شائع">Populaire</span>
+                        <span class="trip-duration"><i class="fas fa-clock"></i> 5-7 jours</span>
+                    </div>
+                    <div class="trip-content">
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Taghit, Timimoun, Djanet</p>
+                        <h3 class="trip-title" data-fr="Sahara Desert Tour" data-ar="جولة صحراء الجزائر">Sahara Desert Tour</h3>
+                        <p class="trip-description" data-fr="Explorez les dunes dorées infinies du Grand Erg, les oasis luxuriantes et les paysages époustouflants du Sahara algérien. Une aventure inoubliable sous les étoiles du désert." data-ar="استكشف الكثبان الذهبية اللانهائية للعرق الكبير، الواحات الخصبة والمناظر الخلابة للصحراء الجزائرية. مغامرة لا تُنسى تحت نجوم الصحراء.">Explorez les dunes dorées infinies du Grand Erg, les oasis luxuriantes et les paysages époustouflants du Sahara algérien. Une aventure inoubliable sous les étoiles du désert.</p>
+                        <div class="trip-features">
+                            <span class="trip-feature"><i class="fas fa-campground"></i> Bivouac</span>
+                            <span class="trip-feature"><i class="fas fa-car"></i> 4x4</span>
+                            <span class="trip-feature"><i class="fas fa-utensils"></i> Pension complète</span>
+                        </div>
+                        <div class="trip-footer">
+                            <span class="trip-price" data-fr="Devis sur demande" data-ar="عرض السعر عند الطلب">Devis sur demande</span>
+                            <button class="btn btn-primary btn-sm">
+                                <span data-fr="Détails" data-ar="التفاصيل">Détails</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tassili -->
+                <div class="trip-card" data-category="desert" onclick="openTripModal('tassili')">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600');">
+                        <span class="trip-badge badge-adventure" data-fr="Aventure" data-ar="مغامرة">Aventure</span>
+                        <span class="trip-duration"><i class="fas fa-clock"></i> 7-10 jours</span>
+                    </div>
+                    <div class="trip-content">
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Djanet, Illizi</p>
+                        <h3 class="trip-title" data-fr="Tassili N'Ajjer Adventure" data-ar="مغامرة تاسيلي ناجر">Tassili N'Ajjer Adventure</h3>
+                        <p class="trip-description" data-fr="Site classé au patrimoine mondial de l'UNESCO avec des peintures rupestres préhistoriques datant de 12 000 ans et des formations rocheuses uniques sculptées par le vent." data-ar="موقع تراث عالمي لليونسكو مع رسومات صخرية ما قبل التاريخ تعود إلى 12000 عام وتكوينات صخرية فريدة نحتتها الرياح.">Site classé au patrimoine mondial de l'UNESCO avec des peintures rupestres préhistoriques datant de 12 000 ans et des formations rocheuses uniques sculptées par le vent.</p>
+                        <div class="trip-features">
+                            <span class="trip-feature"><i class="fas fa-hiking"></i> Randonnée</span>
+                            <span class="trip-feature"><i class="fas fa-campground"></i> Camping</span>
+                            <span class="trip-feature"><i class="fas fa-camera"></i> Photo</span>
+                        </div>
+                        <div class="trip-footer">
+                            <span class="trip-price">Devis sur demande</span>
+                            <button class="btn btn-primary btn-sm">Détails</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hoggar -->
+                <div class="trip-card" data-category="mountain desert" onclick="openTripModal('hoggar')">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1682686581362-7c13c2d4b88c?w=600');">
+                        <span class="trip-badge badge-nature" data-fr="Nature" data-ar="طبيعة">Nature</span>
+                        <span class="trip-duration"><i class="fas fa-clock"></i> 5-8 jours</span>
+                    </div>
+                    <div class="trip-content">
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Tamanrasset, Assekrem</p>
+                        <h3 class="trip-title" data-fr="Montagnes du Hoggar" data-ar="جبال الهقار">Montagnes du Hoggar</h3>
+                        <p class="trip-description" data-fr="Admirez le lever du soleil légendaire depuis l'Assekrem et explorez les montagnes volcaniques majestueuses au cœur du Sahara. Un spectacle naturel époustouflant." data-ar="شاهد شروق الشمس الأسطوري من أسكرام واستكشف الجبال البركانية المهيبة في قلب الصحراء. مشهد طبيعي خلاب.">Admirez le lever du soleil légendaire depuis l'Assekrem et explorez les montagnes volcaniques majestueuses au cœur du Sahara. Un spectacle naturel époustouflant.</p>
+                        <div class="trip-features">
+                            <span class="trip-feature"><i class="fas fa-mountain"></i> Trekking</span>
+                            <span class="trip-feature"><i class="fas fa-star"></i> Assekrem</span>
+                            <span class="trip-feature"><i class="fas fa-users"></i> Guide Touareg</span>
+                        </div>
+                        <div class="trip-footer">
+                            <span class="trip-price">Devis sur demande</span>
+                            <button class="btn btn-primary btn-sm">Détails</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mediterranean Coast -->
+                <div class="trip-card" data-category="coast" onclick="openTripModal('mediterranean')">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600');">
+                        <span class="trip-badge badge-beach" data-fr="Plage" data-ar="شاطئ">Plage</span>
+                        <span class="trip-duration"><i class="fas fa-clock"></i> 3-5 jours</span>
+                    </div>
+                    <div class="trip-content">
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Algiers, Tipaza, Cherchell</p>
+                        <h3 class="trip-title" data-fr="Côte Méditerranéenne" data-ar="الساحل المتوسطي">Côte Méditerranéenne</h3>
+                        <p class="trip-description" data-fr="Plages magnifiques aux eaux turquoises, ruines romaines spectaculaires de Tipaza et villes côtières historiques. Détente et culture méditerranéenne." data-ar="شواطئ رائعة بمياه فيروزية، آثار رومانية مذهلة في تيبازة ومدن ساحلية تاريخية. استرخاء وثقافة متوسطية.">Plages magnifiques aux eaux turquoises, ruines romaines spectaculaires de Tipaza et villes côtières historiques. Détente et culture méditerranéenne.</p>
+                        <div class="trip-features">
+                            <span class="trip-feature"><i class="fas fa-swimmer"></i> Baignade</span>
+                            <span class="trip-feature"><i class="fas fa-landmark"></i> Ruines</span>
+                            <span class="trip-feature"><i class="fas fa-utensils"></i> Gastronomie</span>
+                        </div>
+                        <div class="trip-footer">
+                            <span class="trip-price">Devis sur demande</span>
+                            <button class="btn btn-primary btn-sm">Détails</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kabylie -->
+                <div class="trip-card" data-category="mountain" onclick="openTripModal('kabylie')">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600');">
+                        <span class="trip-badge badge-nature" data-fr="Nature" data-ar="طبيعة">Nature</span>
+                        <span class="trip-duration"><i class="fas fa-clock"></i> 3-4 jours</span>
+                    </div>
+                    <div class="trip-content">
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Djurdjura, Tikjda</p>
+                        <h3 class="trip-title" data-fr="Montagnes de Kabylie" data-ar="جبال القبائل">Montagnes de Kabylie</h3>
+                        <p class="trip-description" data-fr="Montagnes verdoyantes du Djurdjura, villages traditionnels perchés et culture berbère authentique. Randonnées et découverte de l'artisanat local." data-ar="جبال الجرجرة الخضراء، قرى تقليدية على قمم الجبال وثقافة أمازيغية أصيلة. مشي لمسافات طويلة واكتشاف الحرف المحلية.">Montagnes verdoyantes du Djurdjura, villages traditionnels perchés et culture berbère authentique. Randonnées et découverte de l'artisanat local.</p>
+                        <div class="trip-features">
+                            <span class="trip-feature"><i class="fas fa-hiking"></i> Randonnée</span>
+                            <span class="trip-feature"><i class="fas fa-home"></i> Villages</span>
+                            <span class="trip-feature"><i class="fas fa-hand-holding-heart"></i> Artisanat</span>
+                        </div>
+                        <div class="trip-footer">
+                            <span class="trip-price">Devis sur demande</span>
+                            <button class="btn btn-primary btn-sm">Détails</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Constantine -->
+                <div class="trip-card" data-category="cultural" onclick="openTripModal('constantine')">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600');">
+                        <span class="trip-badge badge-cultural" data-fr="Culturel" data-ar="ثقافي">Culturel</span>
+                        <span class="trip-duration"><i class="fas fa-clock"></i> 2-3 jours</span>
+                    </div>
+                    <div class="trip-content">
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Constantine</p>
+                        <h3 class="trip-title" data-fr="Constantine - Cité des Ponts" data-ar="قسنطينة - مدينة الجسور">Constantine - Cité des Ponts</h3>
+                        <p class="trip-description" data-fr="Découvrez la ville suspendue, ses ponts spectaculaires enjambant les gorges du Rhumel, son riche patrimoine historique et sa médina traditionnelle." data-ar="اكتشف المدينة المعلقة، جسورها المذهلة التي تمتد فوق أخاديد الرمال، تراثها التاريخي الغني ومدينتها التقليدية.">Découvrez la ville suspendue, ses ponts spectaculaires enjambant les gorges du Rhumel, son riche patrimoine historique et sa médina traditionnelle.</p>
+                        <div class="trip-features">
+                            <span class="trip-feature"><i class="fas fa-bridge"></i> Ponts</span>
+                            <span class="trip-feature"><i class="fas fa-mosque"></i> Médina</span>
+                            <span class="trip-feature"><i class="fas fa-university"></i> Histoire</span>
+                        </div>
+                        <div class="trip-footer">
+                            <span class="trip-price">Devis sur demande</span>
+                            <button class="btn btn-primary btn-sm">Détails</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oran -->
+                <div class="trip-card" data-category="coast cultural" onclick="openTripModal('oran')">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?w=600');">
+                        <span class="trip-badge badge-popular" data-fr="Populaire" data-ar="شائع">Populaire</span>
+                        <span class="trip-duration"><i class="fas fa-clock"></i> 2-4 jours</span>
+                    </div>
+                    <div class="trip-content">
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Oran, Ain El Turck</p>
+                        <h3 class="trip-title" data-fr="Oran & Côte Ouest" data-ar="وهران والساحل الغربي">Oran & Côte Ouest</h3>
+                        <p class="trip-description" data-fr="La forteresse historique de Santa Cruz, les plages dorées d'Ain El Turck, une vie nocturne animée et la culture musicale Raï authentique." data-ar="قلعة سانتا كروز التاريخية، الشواطئ الذهبية لعين الترك، حياة ليلية نابضة وثقافة موسيقى الراي الأصيلة.">La forteresse historique de Santa Cruz, les plages dorées d'Ain El Turck, une vie nocturne animée et la culture musicale Raï authentique.</p>
+                        <div class="trip-features">
+                            <span class="trip-feature"><i class="fas fa-fort-awesome"></i> Santa Cruz</span>
+                            <span class="trip-feature"><i class="fas fa-umbrella-beach"></i> Plages</span>
+                            <span class="trip-feature"><i class="fas fa-music"></i> Raï</span>
+                        </div>
+                        <div class="trip-footer">
+                            <span class="trip-price">Devis sur demande</span>
+                            <button class="btn btn-primary btn-sm">Détails</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ghardaia -->
+                <div class="trip-card" data-category="cultural desert" onclick="openTripModal('ghardaia')">
+                    <div class="trip-image" style="background-image: url('https://images.unsplash.com/photo-1553913861-c0a9e3a7d229?w=600');">
+                        <span class="trip-badge badge-heritage" data-fr="Patrimoine" data-ar="تراث">Patrimoine</span>
+                        <span class="trip-duration"><i class="fas fa-clock"></i> 3-4 jours</span>
+                    </div>
+                    <div class="trip-content">
+                        <p class="trip-location"><i class="fas fa-map-marker-alt"></i> Ghardaia, M'Zab</p>
+                        <h3 class="trip-title" data-fr="Ghardaia & Vallée du M'Zab" data-ar="غرداية ووادي مزاب">Ghardaia & Vallée du M'Zab</h3>
+                        <p class="trip-description" data-fr="Patrimoine mondial UNESCO, architecture unique des cinq villes fortifiées du M'Zab, culture mozabite authentique et marchés traditionnels colorés." data-ar="تراث عالمي لليونسكو، عمارة فريدة للمدن الخمس المحصنة في مزاب، ثقافة مزابية أصيلة وأسواق تقليدية ملونة.">Patrimoine mondial UNESCO, architecture unique des cinq villes fortifiées du M'Zab, culture mozabite authentique et marchés traditionnels colorés.</p>
+                        <div class="trip-features">
+                            <span class="trip-feature"><i class="fas fa-monument"></i> UNESCO</span>
+                            <span class="trip-feature"><i class="fas fa-city"></i> 5 Villes</span>
+                            <span class="trip-feature"><i class="fas fa-store"></i> Souk</span>
+                        </div>
+                        <div class="trip-footer">
+                            <span class="trip-price">Devis sur demande</span>
+                            <button class="btn btn-primary btn-sm">Détails</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Algeria Section -->
+    <section class="why-algeria">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-fr="Pourquoi Visiter l'Algérie?" data-ar="لماذا تزور الجزائر؟">Pourquoi Visiter l'Algérie?</h2>
+                <p class="section-subtitle" data-fr="La plus grande nation d'Afrique regorge de trésors insoupçonnés" data-ar="أكبر دولة في أفريقيا تزخر بكنوز لم تكتشف بعد">La plus grande nation d'Afrique regorge de trésors insoupçonnés</p>
+            </div>
+            
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-globe-africa"></i>
+                    </div>
+                    <h3 data-fr="Plus Grand Pays d'Afrique" data-ar="أكبر دولة في أفريقيا">Plus Grand Pays d'Afrique</h3>
+                    <p data-fr="2.38 millions km² de diversité géographique incroyable" data-ar="2.38 مليون كم² من التنوع الجغرافي المذهل">2.38 millions km² de diversité géographique incroyable</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3 data-fr="7 Sites UNESCO" data-ar="7 مواقع اليونسكو">7 Sites UNESCO</h3>
+                    <p data-fr="Un patrimoine mondial exceptionnel à découvrir" data-ar="تراث عالمي استثنائي للاكتشاف">Un patrimoine mondial exceptionnel à découvrir</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3 data-fr="300 Jours de Soleil" data-ar="300 يوم مشمس">300 Jours de Soleil</h3>
+                    <p data-fr="Climat idéal toute l'année pour vos aventures" data-ar="مناخ مثالي طوال العام لمغامراتك">Climat idéal toute l'année pour vos aventures</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 data-fr="Hospitalité Légendaire" data-ar="ضيافة أسطورية">Hospitalité Légendaire</h3>
+                    <p data-fr="Un accueil chaleureux vous attend partout" data-ar="استقبال حار ينتظرك في كل مكان">Un accueil chaleureux vous attend partout</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking CTA -->
+    <section class="booking-cta">
+        <div class="container">
+            <h2 data-fr="Prêt à Découvrir l'Algérie?" data-ar="هل أنت مستعد لاكتشاف الجزائر؟">Prêt à Découvrir l'Algérie?</h2>
+            <p data-fr="Contactez-nous pour un voyage personnalisé selon vos envies et votre budget" data-ar="اتصل بنا لرحلة مخصصة حسب رغباتك وميزانيتك">Contactez-nous pour un voyage personnalisé selon vos envies et votre budget</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/213549182590" class="btn btn-secondary" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    <span data-fr="Réserver via WhatsApp" data-ar="احجز عبر واتساب">Réserver via WhatsApp</span>
+                </a>
+                <a href="contact.html" class="btn btn-outline">
+                    <i class="fas fa-envelope"></i>
+                    <span data-fr="Contactez-nous" data-ar="اتصل بنا">Contactez-nous</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trip Details Modal -->
+    <div class="trip-modal" id="tripModal">
+        <div class="trip-modal-overlay" onclick="closeTripModal()"></div>
+        <div class="trip-modal-container">
+            <div class="trip-modal-header" id="tripModalHeader">
+                <button class="trip-modal-close" onclick="closeTripModal()">&times;</button>
+                <div class="trip-modal-title">
+                    <h2 id="tripModalTitle"></h2>
+                    <p id="tripModalLocation"><i class="fas fa-map-marker-alt"></i> <span></span></p>
+                </div>
+            </div>
+            <div class="trip-modal-body">
+                <div class="trip-modal-section">
+                    <h3><i class="fas fa-info-circle"></i> <span data-fr="Description" data-ar="الوصف">Description</span></h3>
+                    <p id="tripModalDescription"></p>
+                </div>
+                
+                <div class="trip-modal-section">
+                    <h3><i class="fas fa-check-circle"></i> <span data-fr="Inclus dans le voyage" data-ar="مشمول في الرحلة">Inclus dans le voyage</span></h3>
+                    <ul class="includes-list" id="tripModalIncludes"></ul>
+                </div>
+                
+                <div class="trip-modal-section">
+                    <h3><i class="fas fa-calendar-alt"></i> <span data-fr="Durée" data-ar="المدة">Durée</span></h3>
+                    <p id="tripModalDuration"></p>
+                </div>
+                
+                <button class="btn btn-primary btn-block" onclick="bookTrip()">
+                    <i class="fab fa-whatsapp"></i>
+                    <span data-fr="Réserver ce Voyage" data-ar="احجز هذه الرحلة">Réserver ce Voyage</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-logo">TRIPHORIA</h3>
+                    <p class="footer-about">Votre partenaire de confiance pour des voyages inoubliables.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Voyages Algérie</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Sahara</a></li>
+                        <li><a href="#">Tassili N'Ajjer</a></li>
+                        <li><a href="#">Hoggar</a></li>
+                        <li><a href="#">Constantine</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="hotels.html">Hôtels</a></li>
+                        <li><a href="flights.html">Vols</a></li>
+                        <li><a href="visa.html">Visa</a></li>
+                        <li><a href="omra.html">Omra</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 420 Rue Oued Kouba, Annaba</li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:213549182590">213549182590</a></li>
+                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/213549182590">213549182590</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:KMEBARKI889@GMAIL.COM">KMEBARKI889@GMAIL.COM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 TRIPHORIA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+    
+    <!-- Page Specific JavaScript -->
+    <script>
+        // Trip data
+        const tripsData = {
+            sahara: {
+                title: 'Sahara Desert Tour',
+                location: 'Taghit, Timimoun, Djanet',
+                image: 'https://images.unsplash.com/photo-1509023464722-18d996393ca8?w=800',
+                description: 'Explorez les dunes dorées infinies du Grand Erg, les oasis luxuriantes et les paysages époustouflants du Sahara algérien. Une aventure inoubliable sous les étoiles du désert avec des guides locaux expérimentés.',
+                duration: '5 à 7 jours selon le circuit choisi',
+                includes: [
+                    'Transport en 4x4 climatisé',
+                    'Hébergement en bivouac et hôtels',
+                    'Pension complète',
+                    'Guide local francophone',
+                    'Excursions dunes et oasis',
+                    'Soirées traditionnelles',
+                    'Assurance voyage',
+                    'Transferts aéroport'
+                ]
+            },
+            tassili: {
+                title: 'Tassili N\'Ajjer Adventure',
+                location: 'Djanet, Illizi',
+                image: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=800',
+                description: 'Site classé au patrimoine mondial de l\'UNESCO avec des peintures rupestres préhistoriques datant de 12 000 ans. Formations rocheuses uniques sculptées par le vent et randonnées inoubliables.',
+                duration: '7 à 10 jours',
+                includes: [
+                    'Transport en 4x4',
+                    'Camping et bivouac',
+                    'Pension complète',
+                    'Guide UNESCO certifié',
+                    'Visite peintures rupestres',
+                    'Randonnées guidées',
+                    'Matériel camping',
+                    'Assurance voyage'
+                ]
+            },
+            hoggar: {
+                title: 'Montagnes du Hoggar',
+                location: 'Tamanrasset, Assekrem',
+                image: 'https://images.unsplash.com/photo-1682686581362-7c13c2d4b88c?w=800',
+                description: 'Admirez le lever du soleil légendaire depuis l\'Assekrem, lieu mythique rendu célèbre par Charles de Foucauld. Explorez les montagnes volcaniques et rencontrez les Touaregs.',
+                duration: '5 à 8 jours',
+                includes: [
+                    'Transport 4x4',
+                    'Hébergement varié',
+                    'Pension complète',
+                    'Guide Touareg',
+                    'Lever de soleil Assekrem',
+                    'Visite Ermitage',
+                    'Rencontres locales',
+                    'Transferts'
+                ]
+            },
+            mediterranean: {
+                title: 'Côte Méditerranéenne',
+                location: 'Algiers, Tipaza, Cherchell',
+                image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800',
+                description: 'Plages magnifiques aux eaux turquoises, ruines romaines spectaculaires de Tipaza classées UNESCO, et découverte d\'Alger la Blanche avec sa casbah historique.',
+                duration: '3 à 5 jours',
+                includes: [
+                    'Transport climatisé',
+                    'Hôtels 3-4 étoiles',
+                    'Petit-déjeuner inclus',
+                    'Guide francophone',
+                    'Visite ruines Tipaza',
+                    'Tour Alger Casbah',
+                    'Temps libre plage',
+                    'Transferts'
+                ]
+            },
+            kabylie: {
+                title: 'Montagnes de Kabylie',
+                location: 'Djurdjura, Tikjda',
+                image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800',
+                description: 'Montagnes verdoyantes du parc national du Djurdjura, villages traditionnels berbères perchés sur les hauteurs et immersion dans la culture kabyle authentique.',
+                duration: '3 à 4 jours',
+                includes: [
+                    'Transport',
+                    'Hébergement gîte/hôtel',
+                    'Demi-pension',
+                    'Guide local',
+                    'Randonnées Djurdjura',
+                    'Visite villages',
+                    'Dégustation locale',
+                    'Rencontres artisans'
+                ]
+            },
+            constantine: {
+                title: 'Constantine - Cité des Ponts',
+                location: 'Constantine',
+                image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800',
+                description: 'La ville suspendue, ses ponts spectaculaires enjambant les gorges du Rhumel, le palais du Bey, la médina et une gastronomie réputée.',
+                duration: '2 à 3 jours',
+                includes: [
+                    'Transport',
+                    'Hôtel centre-ville',
+                    'Petit-déjeuner',
+                    'Guide historique',
+                    'Tour des ponts',
+                    'Visite Palais du Bey',
+                    'Médina et souks',
+                    'Dégustation Zlabia'
+                ]
+            },
+            oran: {
+                title: 'Oran & Côte Ouest',
+                location: 'Oran, Ain El Turck',
+                image: 'https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?w=800',
+                description: 'La forteresse Santa Cruz avec vue panoramique, les plages dorées d\'Ain El Turck, le front de mer animé et la culture Raï dans son berceau.',
+                duration: '2 à 4 jours',
+                includes: [
+                    'Transport',
+                    'Hôtel bord de mer',
+                    'Petit-déjeuner',
+                    'Guide local',
+                    'Visite Santa Cruz',
+                    'Excursion plages',
+                    'Soirée Raï',
+                    'Temps libre'
+                ]
+            },
+            ghardaia: {
+                title: 'Ghardaia & Vallée du M\'Zab',
+                location: 'Ghardaia, M\'Zab',
+                image: 'https://images.unsplash.com/photo-1553913861-c0a9e3a7d229?w=800',
+                description: 'Patrimoine mondial UNESCO, les cinq cités fortifiées du M\'Zab, architecture unique, culture mozabite millénaire et marchés traditionnels.',
+                duration: '3 à 4 jours',
+                includes: [
+                    'Transport',
+                    'Hôtel traditionnel',
+                    'Pension complète',
+                    'Guide agréé UNESCO',
+                    'Visite 5 villes',
+                    'Marché traditionnel',
+                    'Atelier artisanat',
+                    'Rencontres locales'
+                ]
+            }
+        };
+        
+        let currentTrip = null;
+        
+        // Filter functionality
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.dataset.filter;
+                const cards = document.querySelectorAll('.trip-card');
+                
+                cards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category.includes(filter)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Open trip modal
+        function openTripModal(tripId) {
+            currentTrip = tripsData[tripId];
+            
+            if (!currentTrip) return;
+            
+            document.getElementById('tripModalHeader').style.backgroundImage = `url('${currentTrip.image}')`;
+            document.getElementById('tripModalTitle').textContent = currentTrip.title;
+            document.getElementById('tripModalLocation').querySelector('span').textContent = currentTrip.location;
+            document.getElementById('tripModalDescription').textContent = currentTrip.description;
+            document.getElementById('tripModalDuration').textContent = currentTrip.duration;
+            
+            const includesList = document.getElementById('tripModalIncludes');
+            includesList.innerHTML = '';
+            currentTrip.includes.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = `<i class="fas fa-check"></i> ${item}`;
+                includesList.appendChild(li);
+            });
+            
+            document.getElementById('tripModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Close trip modal
+        function closeTripModal() {
+            document.getElementById('tripModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        // Book trip via WhatsApp
+        function bookTrip() {
+            if (!currentTrip) return;
+            
+            let message = `🗺️ *DEMANDE DE RÉSERVATION VOYAGE*\n\n`;
+            message += `📍 *Voyage:* ${currentTrip.title}\n`;
+            message += `📌 *Destination:* ${currentTrip.location}\n`;
+            message += `⏱️ *Durée:* ${currentTrip.duration}\n\n`;
+            message += `Je suis intéressé(e) par ce voyage. Merci de me contacter pour plus d'informations.\n\n`;
+            message += `---\n_Demande via TRIPHORIA Voyages Algérie_`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/213549182590?text=${encodedMessage}`, '_blank');
+            
+            closeTripModal();
+        }
+        
+        // Close modal on Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeTripModal();
+            }
+        });
+    </script>
+</body>
+</html>
